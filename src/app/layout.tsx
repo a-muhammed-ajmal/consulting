@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
 import { Lexend } from "next/font/google";
+import { Figtree } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Navigation } from "@/components/layout/Navigation";
@@ -8,23 +8,24 @@ import { Footer } from "@/components/layout/Footer";
 import { SITE_NAME } from "@/lib/metadata";
 import { cn } from "@/lib/utils";
 
-// Two families. Plus Jakarta Sans carries headings and display type; the
-// complete existing weight range keeps every current utility weight available.
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta-sans",
+// Two families. Lexend carries headings, titles, and display type. It loads as
+// one variable file (weight 100–900), so semibold, bold, and extrabold headings
+// each render a real weight — nothing is synthesized. Lexend has no italic, so
+// heading-face text is never set italic.
+const lexend = Lexend({
+  variable: "--font-lexend",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
   display: "swap",
 });
 
-// Lexend carries body, UI, and small text. It reads visually heavier than Plus
-// Jakarta Sans at the same weight, so body text is capped at 500 — see DESIGN.
-// Only 400 and 500 are loaded: nothing body-role may exceed 500, so heavier
-// cuts would be downloaded on every page and never drawn.
-const lexend = Lexend({
+// Figtree carries body, UI, and small text, capped at weight 500 — see DESIGN.
+// It also loads as a variable file, upright and italic: Google serves one file
+// per style whatever weights are named, and Turbopack fails the build when a
+// weight list is combined with Figtree italic. Italic is for the one footnote.
+const figtree = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-lexend",
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -63,7 +64,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn(plusJakartaSans.variable, lexend.variable, "h-full antialiased")}
+      className={cn(lexend.variable, figtree.variable, "h-full antialiased")}
     >
       <body className="min-h-full flex flex-col bg-canvas text-ink font-body">
         {/* Keyboard-only escape past the nav. Off-screen until focused; the global

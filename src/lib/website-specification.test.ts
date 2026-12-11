@@ -88,15 +88,15 @@ const RULES: readonly Rule[] = [
   {
     id: 'typeface',
     label:
-      'retired typeface — the pairing is Plus Jakarta Sans for headings and ' +
-      'display, Lexend for body, UI, and small text',
-    pattern: /Figtree|Segoe UI|Roboto Slab/,
+      'retired typeface — the pairing is Lexend for headings and ' +
+      'display, Figtree for body, UI, and small text',
+    pattern: /Segoe UI|Roboto Slab/,
   },
   {
     id: 'third-face',
     // Narrowing the retired list above must not become an open door. The
     // pairing is closed at two, so a third family named in prose fails here.
-    label: 'a third typeface — the pairing is closed at Plus Jakarta Sans and Lexend',
+    label: 'a third typeface — the pairing is closed at Lexend and Figtree',
     pattern: /\b(?:Inter|Roboto(?! Slab)|Open Sans|Montserrat|Poppins|Nunito|Raleway|Work Sans|DM Sans|Manrope|Rubik|Karla|Mulish|Heebo|Source Sans|Noto Sans|Helvetica|Georgia|Times New Roman|Verdana|Tahoma|Courier New)\b/,
   },
   {
@@ -112,7 +112,7 @@ const RULES: readonly Rule[] = [
 ];
 
 /** The two faces the pairing allows, lower-cased for comparison. */
-const APPROVED_FACES = new Set(['plus jakarta sans', 'lexend']);
+const APPROVED_FACES = new Set(['lexend', 'figtree']);
 
 /** Generic CSS keywords a stack may fall back to — never a third face. */
 const GENERIC_FALLBACKS = new Set([

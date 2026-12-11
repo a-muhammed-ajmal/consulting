@@ -162,13 +162,13 @@ Four items were open when this layer was installed. All four closed on 2026-08-2
 
 - `predictable growth`
 - `Critical 0-39`, `Developing 40-69`, `Progressing 70-100` — hyphen and en-dash forms both
-- `Figtree`, `Segoe UI`, `Roboto Slab` — the retired faces. `Lexend` was removed from this list on 2026-08-25, when it became the body face.
+- `Segoe UI`, `Roboto Slab` — the retired faces. `Lexend` was removed from this list on 2026-08-25, when it became the body face, and `Figtree` on 2026-12-11, when it became the body face.
 - a **third typeface named in prose** — any face outside the approved pair, on a line carrying no refusal wording
 - a **third typeface bound in a `font-family` declaration** — every family a stack names must be an approved face, a generic CSS fallback, or token indirection such as `var(--font-body)`
 - `Strategic Growth Architect` where not followed by `ure`
 - `%` within 40 characters of `Founder Dependency Index`
 
-**The approved pair.** Plus Jakarta Sans for headings and display; Lexend for body, UI, and small text. Nothing else. `font-mono` is Plus Jakarta Sans with tabular figures, not a third family.
+**The approved pair.** Lexend for headings and display; Figtree for body, UI, and small text. Nothing else. `font-mono` is Lexend with tabular figures, not a third family.
 
 **Two exemptions. Both narrow, both load-bearing, both verified to be no wider than they need to be.**
 

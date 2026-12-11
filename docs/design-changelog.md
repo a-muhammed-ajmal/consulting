@@ -131,3 +131,12 @@
              WCAG large text either — those eyebrows now sit below AA-normal
              with no size-based exemption. Documented as a known gap in
              brand-guidelines/SKILL.md rather than silently left stale.
+2026-12-11 — Typefaces changed on explicit owner direction. Lexend now
+             handles headings, titles, display text and font-mono numerals,
+             loaded as one variable file so 600, 700 and 800 are all real
+             weights. Figtree now handles body text, buttons, forms and small
+             text, capped at 500 (variable file, upright and italic).
+             Figtree is removed from the retired list. Plus Jakarta Sans is no
+             longer loaded. Lexend has no italic, so the diagnostic hero
+             caption is now upright. Font budget is still two faces. See
+             DESIGN §1 and WEB §9.

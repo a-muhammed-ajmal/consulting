@@ -2,7 +2,7 @@
 
 ## Core Web Vitals
 
-- **LCP** < 2.5s — optimise the critical rendering path. Plus Jakarta Sans and Lexend load via `next/font/google`, which self-hosts and avoids FOUT.
+- **LCP** < 2.5s — optimise the critical rendering path. Lexend and Figtree load via `next/font/google`, which self-hosts and avoids FOUT.
 - **CLS** < 0.1 — always give images explicit `width`/`height`, and reserve space for content that arrives late.
 - **INP** < 200ms — the responsiveness metric that replaced FID. Avoid main-thread tasks over 50ms; break up heavy client work.
 
@@ -11,14 +11,14 @@
 Two typefaces, loaded once in `src/app/layout.tsx`:
 
 ```ts
-import { Plus_Jakarta_Sans } from 'next/font/google';
 import { Lexend } from 'next/font/google';
+import { Figtree } from 'next/font/google';
 
-const plusJakartaSans = Plus_Jakarta_Sans({ variable: '--font-plus-jakarta-sans', subsets: ['latin'], weight: ['300','400','500','600','700','800'], display: 'swap' });
-const lexend = Lexend({ subsets: ['latin'], weight: ['400','500'], variable: '--font-lexend', display: 'swap' });
+const lexend = Lexend({ variable: '--font-lexend', subsets: ['latin'], display: 'swap' });
+const figtree = Figtree({ variable: '--font-figtree', subsets: ['latin'], style: ['normal','italic'], display: 'swap' });
 ```
 
-`--font-heading`, `--font-display`, and `--font-mono` resolve to `var(--font-plus-jakarta-sans)`; `--font-body` and `--font-sans` resolve to `var(--font-lexend)`. Never add a `<link>` to Google Fonts and never a CSS `@import` — `next/font` self-hosts and eliminates the round-trip. Two families are the whole budget — do not add a third, and keep each weight list as narrow as the design actually uses. Lexend loads 400 and 500 only, because no body-role text may exceed 500.
+`--font-heading`, `--font-display`, and `--font-mono` resolve to `var(--font-lexend)`; `--font-body` and `--font-sans` resolve to `var(--font-figtree)`. Never add a `<link>` to Google Fonts and never a CSS `@import` — `next/font` self-hosts and eliminates the round-trip. Two families are the whole budget — do not add a third. Both load as variable files: Google serves one file per style whatever weights are named, and a `weight` list combined with Figtree italic fails the Turbopack build. The 500 body ceiling is enforced by `npm run audit:type`, not by the loaded set.
 
 ## Rendering
 

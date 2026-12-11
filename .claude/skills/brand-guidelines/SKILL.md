@@ -1,6 +1,6 @@
 ---
 name: brand-guidelines
-description: "Applies the Muhammed Ajmal Consulting brand — \"Electric Blue & Amber\": vibrant electric blue with a fill-only amber accent on slate neutrals, Plus Jakarta Sans headings paired with Lexend body text, responsive type scale with strict mobile ceilings — to any artifact, document, or surface that should carry the look without full component engineering. Use for one-off artifacts, marketing copy, presentations, diagrams, or README banners. For building actual app components, pages, or interfaces, use frontend-design instead — it owns the complete token system and implementation rules."
+description: "Applies the Muhammed Ajmal Consulting brand — \"Electric Blue & Amber\": vibrant electric blue with a fill-only amber accent on slate neutrals, Lexend headings paired with Figtree body text, responsive type scale with strict mobile ceilings — to any artifact, document, or surface that should carry the look without full component engineering. Use for one-off artifacts, marketing copy, presentations, diagrams, or README banners. For building actual app components, pages, or interfaces, use frontend-design instead — it owns the complete token system and implementation rules."
 ---
 
 # Brand Guidelines
@@ -11,7 +11,7 @@ Quick-reference identity for anything that needs the brand look without full com
 
 ## Identity in one line
 
-**"Electric Blue & Amber" — vibrant electric blue as the primary brand colour, warm amber as the secondary accent, grounded on slate neutrals.** High-intensity technology balanced by premium warmth. Plus Jakarta Sans carries headings and display; Lexend carries body, UI, and small text — both on a responsive scale with hard mobile ceilings. Do not revert to any previous visual identity. Several were retired deliberately. DESIGN is the only current specification.
+**"Electric Blue & Amber" — vibrant electric blue as the primary brand colour, warm amber as the secondary accent, grounded on slate neutrals.** High-intensity technology balanced by premium warmth. Lexend carries headings and display; Figtree carries body, UI, and small text — both on a responsive scale with hard mobile ceilings. Do not revert to any previous visual identity. Several were retired deliberately. DESIGN is the only current specification.
 
 ---
 
@@ -55,8 +55,8 @@ Semantic status colors (not brand accents — use only for their meaning). Each 
 
 ## Typography
 
-- **Plus Jakarta Sans for headings and display; Lexend for body, UI, and small text.** No third face, and nothing in Lexend above weight 500. In the app, `--font-heading` / `--font-display` / `--font-mono` resolve to Plus Jakarta Sans and `--font-body` / `--font-sans` resolve to Lexend, where `font-mono` means tabular figures rather than a family change — never fall back to Inter or a system sans for headings.
-- Headings run semibold to bold (600–800) in Plus Jakarta Sans, with loose tracking on large display titles. Body runs regular to medium (400–500) in Lexend at `line-height: 1.5–1.625`. 500 is the body ceiling — nothing in Lexend goes above it.
+- **Lexend for headings and display; Figtree for body, UI, and small text.** No third face, and nothing in Figtree above weight 500. In the app, `--font-heading` / `--font-display` / `--font-mono` resolve to Lexend and `--font-body` / `--font-sans` resolve to Figtree, where `font-mono` means tabular figures rather than a family change — never fall back to Inter or a system sans for headings.
+- Headings run semibold to extrabold (600–800) in Lexend — it loads as one variable file, so every heading weight is real — with loose tracking on large display titles. Body runs regular to medium (400–500) in Figtree at `line-height: 1.5–1.625`. 500 is the body ceiling — nothing in Figtree goes above it.
 - Eyebrow labels are uppercase at 500 weight with no letter spacing, at the 12px micro-copy tier. They set their own colour: `accent-ink` on light surfaces, `accent` on dark bands. **Known gap:** at 12px/500-weight, eyebrow text doesn't qualify as WCAG large text (needs 18px regular or 14px bold), so `accent-ink` eyebrows on light surfaces sit at 3.8:1 against the 4.5:1 normal-text minimum — accepted as a tradeoff of the current amber value, not a compliant pattern to copy elsewhere.
 - **Strict mobile ceilings below 768px.** No heading (h1 through h4) may exceed **24px**; h1 sits at 24px, h2 at 22px, h3 at 20px, h4 at 18px. No body paragraph, list item, or form description may exceed **14px**. UI micro-copy and labels sit at **12px**.
 - **Above 768px the scale opens up** — body 16px, h4 20px, h3 24px, h2 32px, h1 48px. The ceilings are a mobile constraint, not a global cap.
@@ -100,7 +100,7 @@ An earlier version of this brand mandated a 40×40px blueprint grid on every sur
 
 | Don't | Do |
 | --- | --- |
-| ❌ A third font family — Inter, or a system sans as headings | ✅ Plus Jakarta Sans for headings and display; Lexend for body, UI, and small text |
+| ❌ A third font family — Inter, or a system sans as headings | ✅ Lexend for headings and display; Figtree for body, UI, and small text |
 | Hardcoded hex in app code | CSS custom property token |
 | A third accent color for "variety" | Blue primary, amber secondary — vary weight/size otherwise |
 | Amber `#FFCC00` as text on white or light grey (1.51:1) | `#CC6600` (`--color-accent-ink`, 3.8:1, large-text/UI only), or amber fill under dark slate text |
@@ -111,4 +111,4 @@ An earlier version of this brand mandated a 40×40px blueprint grid on every sur
 | A hardcoded `px` font-size | `--step-N`, so the mobile ceiling applies automatically |
 | Muting text with opacity | `--color-muted` |
 | Rows of identical equal-width cards | An asymmetric split with a clear focal point |
-| Brass `#C6752E`, vellum `#F6F0E2`, Fraunces, or IBM Plex | Electric blue `#0066FF` with Plus Jakarta Sans — those identities are retired |
+| Brass `#C6752E`, vellum `#F6F0E2`, Fraunces, or IBM Plex | Electric blue `#0066FF` with Lexend headings — those identities are retired |

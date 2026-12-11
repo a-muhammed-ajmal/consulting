@@ -445,8 +445,8 @@ rule and points here.
 
 Two site-level requirements sit above any component choice:
 
-- Plus Jakarta Sans and Lexend are the entire web-font budget — Plus
-  Jakarta Sans for headings and display, Lexend for body, UI, and small
+- Lexend and Figtree are the entire web-font budget — Lexend for
+  headings, titles, and display, Figtree for body, UI, and small
   text. No third face.
 
 - Every page maintains one h1, semantic heading order, visible keyboard

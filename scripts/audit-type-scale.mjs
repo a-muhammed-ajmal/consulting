@@ -8,9 +8,9 @@
  * drives a real browser and reads `getComputedStyle`.
  *
  * Asserted on every route:
- *   - headings, display type and `font-mono` resolve to Plus Jakarta Sans
- *   - all other visible content and form controls resolve to Lexend
- *   - no Lexend-rendered text exceeds font-weight 500
+ *   - headings, display type and `font-mono` resolve to Lexend
+ *   - all other visible content and form controls resolve to Figtree
+ *   - no Figtree-rendered text exceeds font-weight 500
  *
  * Asserted, below 768px:
  *   - every visible h1..h4 is <= 24px
@@ -71,11 +71,11 @@ const ROUTES = [
 const TEXT_SEL = 'p, li, button, label, a, span, dd, dt, summary, blockquote, td, th';
 const FONT_SEL = `${TEXT_SEL}, input, select, textarea`;
 
-/** Headings and display type keep Plus Jakarta Sans; everything else is Lexend. */
+/** Headings and display type take Lexend; everything else is Figtree. */
 const HEADING_SEL = 'h1, h2, h3, h4, h5, h6, .font-heading, .font-display';
-/** `font-mono` means tabular figures, so it stays on Plus Jakarta Sans. */
+/** `font-mono` means tabular figures, so it stays on the heading face, Lexend. */
 const MONO_SEL = '.font-mono';
-/** Lexend reads heavier at the same weight, so body text stops at 500. */
+/** Weight hierarchy belongs to headings, so body text stops at 500. */
 const BODY_WEIGHT_CEILING = 500;
 
 const CHROME_CANDIDATES = [
@@ -172,8 +172,8 @@ function measureInPage({ textSelector, fontSelector, headingSelector, monoSelect
   const firstFamily = (stack) => stack.split(',')[0].trim().replace(/^['"]|['"]$/g, '');
   const varFamily = (prop) => firstFamily(rootStyles.getPropertyValue(prop));
 
-  const headingFace = varFamily('--font-plus-jakarta-sans');
-  const bodyFace = varFamily('--font-lexend');
+  const headingFace = varFamily('--font-lexend');
+  const bodyFace = varFamily('--font-figtree');
   const bodyFont = getComputedStyle(document.body).fontFamily;
 
   const fontMismatches = [];
@@ -183,8 +183,8 @@ function measureInPage({ textSelector, fontSelector, headingSelector, monoSelect
     if (!visible(el) || (!isControl && !ownsText(el))) continue;
     const cs = getComputedStyle(el);
 
-    // Three roles, not one face. `font-mono` deliberately keeps Plus Jakarta
-    // Sans — it means tabular figures, not a family change — so it is checked
+    // Three roles, not one face. `font-mono` deliberately keeps the heading
+    // face — it means tabular figures, not a family change — so it is checked
     // against the heading face rather than reported as a body mismatch.
     const isMono = !!el.closest(monoSelector);
     const isHeading = !isMono && (el.matches(headingSelector) || !!el.closest(headingSelector));
@@ -202,8 +202,8 @@ function measureInPage({ textSelector, fontSelector, headingSelector, monoSelect
       });
     }
 
-    // Lexend reads heavier than Plus Jakarta Sans at the same weight, so body
-    // text is capped. Heading weights are untouched by this rule.
+    // Weight hierarchy belongs to headings, so body text is capped. Heading
+    // weights are untouched by this rule.
     if (role === 'body') {
       const weight = parseInt(cs.fontWeight, 10);
       if (Number.isFinite(weight) && weight > bodyWeightCeiling) {
@@ -284,20 +284,20 @@ async function main() {
     await page.waitForTimeout(120);
     const desktop = await page.evaluate(measureInPage, { textSelector: TEXT_SEL, fontSelector: FONT_SEL, headingSelector: HEADING_SEL, monoSelector: MONO_SEL, bodyWeightCeiling: BODY_WEIGHT_CEILING });
 
-    if (!mobile.font.heading.includes('Plus Jakarta Sans')) {
-      failures.push(`${route} does not expose the Plus Jakarta Sans font variable.`);
-    }
-    if (!mobile.font.bodyFace.includes('Lexend')) {
+    if (!mobile.font.heading.includes('Lexend')) {
       failures.push(`${route} does not expose the Lexend font variable.`);
     }
-    if (!mobile.font.body.includes('Lexend')) {
-      failures.push(`${route} body does not resolve to Lexend — got ${mobile.font.body}.`);
+    if (!mobile.font.bodyFace.includes('Figtree')) {
+      failures.push(`${route} does not expose the Figtree font variable.`);
+    }
+    if (!mobile.font.body.includes('Figtree')) {
+      failures.push(`${route} body does not resolve to Figtree — got ${mobile.font.body}.`);
     }
     for (const mismatch of mobile.font.mismatches) {
       failures.push(`${route} <${mismatch.tag}> resolves "${mismatch.text}" to ${mismatch.actualFont} instead of ${mismatch.expected} (${mismatch.role} role).`);
     }
     for (const w of mobile.font.weights) {
-      failures.push(`${route} @375  <${w.tag}> renders Lexend at weight ${w.weight} > ${BODY_WEIGHT_CEILING} — "${w.text}"`);
+      failures.push(`${route} @375  <${w.tag}> renders Figtree at weight ${w.weight} > ${BODY_WEIGHT_CEILING} — "${w.text}"`);
     }
 
     // Desktop-only elements (the stage rail markers, the sticky ToC) never
@@ -306,7 +306,7 @@ async function main() {
       failures.push(`${route} @1920 <${mismatch.tag}> resolves "${mismatch.text}" to ${mismatch.actualFont} instead of ${mismatch.expected} (${mismatch.role} role).`);
     }
     for (const w of desktop.font.weights) {
-      failures.push(`${route} @1920 <${w.tag}> renders Lexend at weight ${w.weight} > ${BODY_WEIGHT_CEILING} — "${w.text}"`);
+      failures.push(`${route} @1920 <${w.tag}> renders Figtree at weight ${w.weight} > ${BODY_WEIGHT_CEILING} — "${w.text}"`);
     }
 
     for (const h of mobile.headings.filter((x) => x.px > HEADING_CEILING)) {

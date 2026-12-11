@@ -249,7 +249,7 @@ function IntroArtwork() {
         className="absolute inset-0 h-full w-full object-cover object-top"
       />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-white/85 via-white/45 to-transparent" aria-hidden="true" />
-      <figcaption className="relative ml-auto max-w-[13rem] p-5 text-right font-heading text-[length:var(--step-0)] font-semibold italic leading-snug text-ink md:max-w-[15rem] md:p-6 md:text-[length:var(--step-3)]">
+      <figcaption className="relative ml-auto max-w-[13rem] p-5 text-right font-heading text-[length:var(--step-0)] font-semibold leading-snug text-ink md:max-w-[15rem] md:p-6 md:text-[length:var(--step-3)]">
         A stronger business. A freer founder.
       </figcaption>
     </figure>

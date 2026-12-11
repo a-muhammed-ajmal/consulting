@@ -34,7 +34,7 @@ Review `git diff HEAD` (or staged changes) across these dimensions. Output a str
 ### 4. Project conventions
 
 - Raw hex color in JSX outside the two documented exceptions (`icon.tsx`/`apple-icon.tsx`/`opengraph-image.tsx` and `src/lib/email/templates/`)? See the `frontend-design` skill.
-- Any font outside the pairing behind `font-heading` / `font-body` / `font-mono`? Plus Jakarta Sans carries headings, display and `font-mono`; Lexend carries body, UI, and small text. A third family is a finding, and so is any body-role text above weight 500. See DESIGN §1.
+- Any font outside the pairing behind `font-heading` / `font-body` / `font-mono`? Lexend carries headings, display and `font-mono`; Figtree carries body, UI, and small text. A third family is a finding, and so is any body-role text above weight 500. See DESIGN §1.
 - Below 768px: any heading (h1–h4) above 24px, or body prose (`<p>`, `<li>`) above 14px? A hardcoded `px` font-size that escapes the `--step-N` scale is a finding on its own. Text muted with opacity instead of `text-muted`?
 - `text-white` on anything other than a `bg-brand`/`bg-danger`/`bg-success`/`bg-ink`/`bg-canvas-dark` fill? Amber (`bg-accent`, `bg-amber-500`) is 1.65:1 against white — it takes `text-canvas-dark`/`text-ink`, never `text-white`, and amber may never be the text colour on a light surface (use `text-accent-ink`).
 - Forms built without `react-hook-form` + `zod` (uncontrolled inputs)?

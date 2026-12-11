@@ -48,7 +48,7 @@ on every CI run and fails on prohibited language.
 | Design audit | `playwright-core`, driving an installed Chrome |
 
 Typography is a two-face pairing loaded through `next/font/google`:
-Plus Jakarta Sans for headings and display, Lexend for body, UI, and
+Lexend for headings and display, Figtree for body, UI, and
 small text, with body-role weight capped at 500. Mobile ceilings are
 strict: below 768px no heading exceeds 24px and no body copy exceeds
 14px. The one approved exception is article body on `/insights/[slug]`,
