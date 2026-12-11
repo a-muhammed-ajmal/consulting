@@ -140,3 +140,11 @@
              longer loaded. Lexend has no italic, so the diagnostic hero
              caption is now upright. Font budget is still two faces. See
              DESIGN §1 and WEB §9.
+2026-12-11 — Single typeface on explicit owner direction. Figtree now
+             handles every role: headings, titles, display text, font-mono
+             numerals, body, buttons, forms and small text. Lexend is no
+             longer loaded. Figtree loads as one variable file (300–900,
+             upright and italic), so heading weights 600–800 are real.
+             Body-role text stays capped at 500. The diagnostic hero caption
+             is italic again. Font budget is now one face. See DESIGN §1 and
+             WEB §9.

@@ -88,15 +88,15 @@ const RULES: readonly Rule[] = [
   {
     id: 'typeface',
     label:
-      'retired typeface — the pairing is Lexend for headings and ' +
-      'display, Figtree for body, UI, and small text',
+      'retired typeface — the site uses one face, Figtree, for ' +
+      'headings, display, body, UI, and small text',
     pattern: /Segoe UI|Roboto Slab/,
   },
   {
     id: 'third-face',
     // Narrowing the retired list above must not become an open door. The
-    // pairing is closed at two, so a third family named in prose fails here.
-    label: 'a third typeface — the pairing is closed at Lexend and Figtree',
+    // site is closed at one face, so another family named in prose fails here.
+    label: 'a second typeface — the site is closed at Figtree',
     pattern: /\b(?:Inter|Roboto(?! Slab)|Open Sans|Montserrat|Poppins|Nunito|Raleway|Work Sans|DM Sans|Manrope|Rubik|Karla|Mulish|Heebo|Source Sans|Noto Sans|Helvetica|Georgia|Times New Roman|Verdana|Tahoma|Courier New)\b/,
   },
   {
@@ -111,10 +111,10 @@ const RULES: readonly Rule[] = [
   },
 ];
 
-/** The two faces the pairing allows, lower-cased for comparison. */
-const APPROVED_FACES = new Set(['lexend', 'figtree']);
+/** The one face the site allows, lower-cased for comparison. */
+const APPROVED_FACES = new Set(['figtree']);
 
-/** Generic CSS keywords a stack may fall back to — never a third face. */
+/** Generic CSS keywords a stack may fall back to — never a second face. */
 const GENERIC_FALLBACKS = new Set([
   'ui-sans-serif', 'system-ui', 'sans-serif', 'ui-serif', 'serif',
   'ui-monospace', 'monospace', 'cursive', 'fantasy', 'ui-rounded',
@@ -122,7 +122,7 @@ const GENERIC_FALLBACKS = new Set([
 ]);
 
 /**
- * The prose rule catches a third face by name. This catches one by binding:
+ * The prose rule catches a second face by name. This catches one by binding:
  * every family a `font-family:` declaration names must be an approved face, a
  * generic fallback, or token indirection such as `var(--font-body)`.
  */
@@ -136,7 +136,7 @@ function bindingViolations(rel: string, lines: readonly string[]): string[] {
       const key = name.toLowerCase();
       if (!key || key.startsWith('var(') || key.startsWith('--')) continue;
       if (APPROVED_FACES.has(key) || GENERIC_FALLBACKS.has(key)) continue;
-      out.push(`${rel}:${index + 1} — a third typeface bound in a font stack — "${name}"`);
+      out.push(`${rel}:${index + 1} — a second typeface bound in a font stack — "${name}"`);
     }
   });
   return out;
@@ -159,7 +159,7 @@ function isProhibitionStatement(line: string, matched: string): boolean {
 /**
  * The third-face rule is broader than the retired-typeface rule: it names
  * families the documents legitimately discuss in order to reject them. A line
- * that names a third face while refusing it is the rule, not a breach of it.
+ * that names a second face while refusing it is the rule, not a breach of it.
  *
  * This applies to `third-face` only. A RETIRED face reintroduced in ordinary
  * prose still fails, negation or not — that rule keeps its narrow

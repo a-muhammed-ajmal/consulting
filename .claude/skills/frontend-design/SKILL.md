@@ -1,6 +1,6 @@
 ---
 name: frontend-design
-description: Design system for muhammedajmal.com — Electric Blue & Amber on slate, Lexend for headings and Figtree for body, strict mobile type ceilings, Next.js 16 and Tailwind v4.
+description: Design system for muhammedajmal.com — Electric Blue & Amber on slate, Figtree for headings and body, strict mobile type ceilings, Next.js 16 and Tailwind v4.
 version: 1.0.0
 tags: [frontend, design-system, css, tailwind, typography]
 triggers:
@@ -26,13 +26,13 @@ The purpose is a distinct, professional identity — not generic AI output, whic
 
 ## 1. Typography
 
-**Two faces, three roles.** Lexend carries headings, titles, display type, and `font-mono`. Figtree carries body copy, UI, controls, form text, small text, and numeric body text. There is no third face. `font-mono` means tabular figures, not a family change.
+**One face, three roles.** Figtree carries headings, titles, display type, `font-mono`, body copy, UI, controls, form text, small text, and numeric body text. There is no second face. `font-mono` means tabular figures, not a family change.
 
-No Figtree-rendered text exceeds weight 500. Weight hierarchy belongs to headings, and display weight is Lexend's job.
+No body-role text exceeds weight 500. Weight hierarchy belongs to headings.
 
-Lexend loads as one variable file (weight 100–900, upright only), so `font-semibold`, `font-bold`, and `font-extrabold` each render a real weight — no heading weight is ever synthesized. Lexend has no italic: never set `italic` on heading-face text. Figtree also loads as one variable file, upright and italic — do not add a `weight` list to it: Turbopack fails the build when one is combined with Figtree italic.
+Figtree loads as one variable file (weight 300–900), upright and italic, so `font-semibold`, `font-bold`, and `font-extrabold` each render a real weight — no weight is ever synthesized. Do not add a `weight` list to it: Turbopack fails the build when one is combined with Figtree italic.
 
-Both load through `next/font/google` in `layout.tsx`, never a `<link>` tag or a CSS `@import`. They expose `--font-lexend` and `--font-figtree`; the `@theme` block maps `--font-heading` and `--font-display` onto the first, `--font-body` and `--font-sans` onto the second.
+It loads through `next/font/google` in `layout.tsx`, never a `<link>` tag or a CSS `@import`. It exposes `--font-figtree`; the `@theme` block maps `--font-heading`, `--font-display`, `--font-mono`, `--font-body`, and `--font-sans` onto it.
 
 ### Type scale
 
@@ -289,9 +289,9 @@ re-deriving a section.
 
 ## 6. Anti-patterns
 
-❌ **A third typeface.** The pairing is closed at two: Lexend for headings and display, Figtree for body and UI. Not Inter, not a system sans, not a display face for one section.
+❌ **A second typeface.** The site uses one face: Figtree for everything. Not Inter, not a system sans, not a display face for one section.
 
-❌ **Figtree above weight 500.** It reads as a heading and blurs the hierarchy. Display weight belongs to Lexend — reach for `var(--font-heading)` instead.
+❌ **Body text above weight 500.** It reads as a heading and blurs the hierarchy. For display weight, use a heading element with `var(--font-heading)` instead.
 
 ❌ **AI-slop defaults.** Inter as a heading face. Soft purple gradients behind generic floating cards.
 
@@ -353,8 +353,8 @@ Executive, analytical, practical. Bold and distinctive, not generic. Avoid "revo
 
 Before declaring any frontend work complete:
 
-- [ ] Lexend and Figtree both load via `next/font/google` in `layout.tsx` — no `<link>`, no `@import`.
-- [ ] Headings and display map to `var(--font-heading)`; body, UI, and small text map to `var(--font-body)`. No third family in any `font-family` declaration.
+- [ ] Figtree loads via `next/font/google` in `layout.tsx` — no `<link>`, no `@import`.
+- [ ] Headings and display map to `var(--font-heading)`; body, UI, and small text map to `var(--font-body)`. No second family in any `font-family` declaration.
 - [ ] No body-role text above weight 500. `npm run audit:type` asserts this per element.
 - [ ] `npm run audit:type` passes. It drives a real browser over every route at 375 / 320 / 1920px, asserts the heading and body ceilings, and fails on horizontal overflow at 320px. Run it rather than eyeballing — font sizes are inherited, so a `<p>` handed a card-title step is invisible to code review.
 - [ ] Primary actions use `#0066FF`.

@@ -163,18 +163,18 @@ Four items were open when this layer was installed. All four closed on 2026-08-2
 - `predictable growth`
 - `Critical 0-39`, `Developing 40-69`, `Progressing 70-100` — hyphen and en-dash forms both
 - `Segoe UI`, `Roboto Slab` — the retired faces. `Lexend` was removed from this list on 2026-08-25, when it became the body face, and `Figtree` on 2026-12-11, when it became the body face.
-- a **third typeface named in prose** — any face outside the approved pair, on a line carrying no refusal wording
-- a **third typeface bound in a `font-family` declaration** — every family a stack names must be an approved face, a generic CSS fallback, or token indirection such as `var(--font-body)`
+- a **second typeface named in prose** — any face other than the approved one, on a line carrying no refusal wording
+- a **second typeface bound in a `font-family` declaration** — every family a stack names must be the approved face, a generic CSS fallback, or token indirection such as `var(--font-body)`
 - `Strategic Growth Architect` where not followed by `ure`
 - `%` within 40 characters of `Founder Dependency Index`
 
-**The approved pair.** Lexend for headings and display; Figtree for body, UI, and small text. Nothing else. `font-mono` is Lexend with tabular figures, not a third family.
+**The approved face.** Figtree for everything — headings, display, body, UI, and small text. Nothing else. `font-mono` is Figtree with tabular figures, not a second family.
 
 **Two exemptions. Both narrow, both load-bearing, both verified to be no wider than they need to be.**
 
 1. **Prohibition statements.** A line that quotes a banned term inside straight double quotes *and* declares it prohibited is the rule, not a breach of it. ANCHOR §12 reads `"Predictable growth" is prohibited language.` and ANCHOR is a locked file — without this exemption the guard would fail on a document no agent is permitted to edit. Exactly two files rely on it: `docs/ANCHOR.md` and `docs/PRODUCT.md`. A retired typeface reintroduced in ordinary prose still fails.
 
-2. **Refusal wording — `third-face` only.** A line that names a third face in order to reject it is the rule, not a breach of it; the documents must be able to say "not Inter". A line matching the third-face rule is exempt when it carries refusal wording — `never`, `not`, `no`, `avoid`, `instead of`, `rather than`, `retired`, `prohibited`, `forbidden`, or ❌. This applies to `third-face` alone. A RETIRED face reintroduced in ordinary prose still fails, refusal wording or not.
+2. **Refusal wording — `third-face` only.** A line that names another face in order to reject it is the rule, not a breach of it; the documents must be able to say "not Inter". A line matching the third-face rule is exempt when it carries refusal wording — `never`, `not`, `no`, `avoid`, `instead of`, `rather than`, `retired`, `prohibited`, `forbidden`, or ❌. This applies to `third-face` alone. A RETIRED face reintroduced in ordinary prose still fails, refusal wording or not.
 
 **No path is exempt from the typeface rules.** `.design-sync/` was deleted on 2026-08-25 — it was a one-time Claude Design sync, no longer used, and its font pipeline was the only thing that ever held a path-based exemption. Nothing replaces it. A retired face anywhere on the governance surface now fails, with no file-level escape hatch.
 

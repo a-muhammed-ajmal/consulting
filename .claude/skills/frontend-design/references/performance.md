@@ -2,23 +2,21 @@
 
 ## Core Web Vitals
 
-- **LCP** < 2.5s — optimise the critical rendering path. Lexend and Figtree load via `next/font/google`, which self-hosts and avoids FOUT.
+- **LCP** < 2.5s — optimise the critical rendering path. Figtree loads via `next/font/google`, which self-hosts and avoids FOUT.
 - **CLS** < 0.1 — always give images explicit `width`/`height`, and reserve space for content that arrives late.
 - **INP** < 200ms — the responsiveness metric that replaced FID. Avoid main-thread tasks over 50ms; break up heavy client work.
 
 ## Font Loading
 
-Two typefaces, loaded once in `src/app/layout.tsx`:
+One typeface, loaded once in `src/app/layout.tsx`:
 
 ```ts
-import { Lexend } from 'next/font/google';
 import { Figtree } from 'next/font/google';
 
-const lexend = Lexend({ variable: '--font-lexend', subsets: ['latin'], display: 'swap' });
 const figtree = Figtree({ variable: '--font-figtree', subsets: ['latin'], style: ['normal','italic'], display: 'swap' });
 ```
 
-`--font-heading`, `--font-display`, and `--font-mono` resolve to `var(--font-lexend)`; `--font-body` and `--font-sans` resolve to `var(--font-figtree)`. Never add a `<link>` to Google Fonts and never a CSS `@import` — `next/font` self-hosts and eliminates the round-trip. Two families are the whole budget — do not add a third. Both load as variable files: Google serves one file per style whatever weights are named, and a `weight` list combined with Figtree italic fails the Turbopack build. The 500 body ceiling is enforced by `npm run audit:type`, not by the loaded set.
+`--font-heading`, `--font-display`, `--font-mono`, `--font-body`, and `--font-sans` all resolve to `var(--font-figtree)`. Never add a `<link>` to Google Fonts and never a CSS `@import` — `next/font` self-hosts and eliminates the round-trip. One family is the whole budget — do not add a second. It loads as a variable file: Google serves one file per style whatever weights are named, and a `weight` list combined with Figtree italic fails the Turbopack build. The 500 body ceiling is enforced by `npm run audit:type`, not by the loaded set.
 
 ## Rendering
 

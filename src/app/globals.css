@@ -15,18 +15,17 @@
    ══════════════════════════════════════════════════════════════════════════ */
 
 @theme {
-  /* ── Typography — a two-face pairing ──────────────────────────────────── */
-  /* Both families are supplied by next/font/google in layout.tsx and
-     self-hosted. Never add a <link> tag or CSS @import for either.
-     Headings, titles, and display type take Lexend; body, UI, and small
-     text take Figtree, capped at weight 500 — see DESIGN. */
-  --font-heading: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
+  /* ── Typography — one face ─────────────────────────────────────────────── */
+  /* Figtree is supplied by next/font/google in layout.tsx and self-hosted.
+     Never add a <link> tag or CSS @import for it. It carries headings,
+     titles, display, body, UI, and small text; body-role text is capped at
+     weight 500 — see DESIGN. */
+  --font-heading: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
   --font-body:    var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
   --font-sans:    var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
-  /* Mono means tabular figures, not a different typeface. It follows the
-     heading face, so display numerals match the titles they sit beside. */
-  --font-mono:    var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
+  /* Mono means tabular figures, not a different typeface. */
+  --font-mono:    var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
 
   /* ── Electric Blue scale ───────────────────────────────────────────────── */
   --color-electric-50:  #EFF6FF;

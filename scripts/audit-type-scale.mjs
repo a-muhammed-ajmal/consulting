@@ -8,9 +8,9 @@
  * drives a real browser and reads `getComputedStyle`.
  *
  * Asserted on every route:
- *   - headings, display type and `font-mono` resolve to Lexend
- *   - all other visible content and form controls resolve to Figtree
- *   - no Figtree-rendered text exceeds font-weight 500
+ *   - every visible element — headings, display type, `font-mono`, body
+ *     content and form controls — resolves to Figtree, the one face
+ *   - no body-role text exceeds font-weight 500
  *
  * Asserted, below 768px:
  *   - every visible h1..h4 is <= 24px
@@ -71,9 +71,9 @@ const ROUTES = [
 const TEXT_SEL = 'p, li, button, label, a, span, dd, dt, summary, blockquote, td, th';
 const FONT_SEL = `${TEXT_SEL}, input, select, textarea`;
 
-/** Headings and display type take Lexend; everything else is Figtree. */
+/** Heading-role selectors. One face serves every role; the roles exist for the body weight ceiling. */
 const HEADING_SEL = 'h1, h2, h3, h4, h5, h6, .font-heading, .font-display';
-/** `font-mono` means tabular figures, so it stays on the heading face, Lexend. */
+/** `font-mono` means tabular figures, so it shares the heading role. */
 const MONO_SEL = '.font-mono';
 /** Weight hierarchy belongs to headings, so body text stops at 500. */
 const BODY_WEIGHT_CEILING = 500;
@@ -172,7 +172,7 @@ function measureInPage({ textSelector, fontSelector, headingSelector, monoSelect
   const firstFamily = (stack) => stack.split(',')[0].trim().replace(/^['"]|['"]$/g, '');
   const varFamily = (prop) => firstFamily(rootStyles.getPropertyValue(prop));
 
-  const headingFace = varFamily('--font-lexend');
+  const headingFace = varFamily('--font-figtree');
   const bodyFace = varFamily('--font-figtree');
   const bodyFont = getComputedStyle(document.body).fontFamily;
 
@@ -183,9 +183,9 @@ function measureInPage({ textSelector, fontSelector, headingSelector, monoSelect
     if (!visible(el) || (!isControl && !ownsText(el))) continue;
     const cs = getComputedStyle(el);
 
-    // Three roles, not one face. `font-mono` deliberately keeps the heading
-    // face — it means tabular figures, not a family change — so it is checked
-    // against the heading face rather than reported as a body mismatch.
+    // Three roles, one face. `font-mono` shares the heading role — it means
+    // tabular figures, not a family change — so the body weight ceiling does
+    // not apply to it.
     const isMono = !!el.closest(monoSelector);
     const isHeading = !isMono && (el.matches(headingSelector) || !!el.closest(headingSelector));
     const role = isMono ? 'mono' : isHeading ? 'heading' : 'body';
@@ -284,10 +284,7 @@ async function main() {
     await page.waitForTimeout(120);
     const desktop = await page.evaluate(measureInPage, { textSelector: TEXT_SEL, fontSelector: FONT_SEL, headingSelector: HEADING_SEL, monoSelector: MONO_SEL, bodyWeightCeiling: BODY_WEIGHT_CEILING });
 
-    if (!mobile.font.heading.includes('Lexend')) {
-      failures.push(`${route} does not expose the Lexend font variable.`);
-    }
-    if (!mobile.font.bodyFace.includes('Figtree')) {
+    if (!mobile.font.heading.includes('Figtree')) {
       failures.push(`${route} does not expose the Figtree font variable.`);
     }
     if (!mobile.font.body.includes('Figtree')) {

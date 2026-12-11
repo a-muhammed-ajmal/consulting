@@ -445,9 +445,8 @@ rule and points here.
 
 Two site-level requirements sit above any component choice:
 
-- Lexend and Figtree are the entire web-font budget — Lexend for
-  headings, titles, and display, Figtree for body, UI, and small
-  text. No third face.
+- Figtree is the entire web-font budget — one face for headings,
+  titles, display, body, UI, and small text. No second face.
 
 - Every page maintains one h1, semantic heading order, visible keyboard
   focus, 44px minimum icon-control targets, no horizontal overflow at
