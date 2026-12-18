@@ -24,7 +24,7 @@ describe('page metadata', () => {
     const metadata = pageMetadata({
       title: 'Private result',
       description: 'Private.',
-      path: '/results',
+      path: '/admin',
       absoluteTitle: true,
       index: false,
     });

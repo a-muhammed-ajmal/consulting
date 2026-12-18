@@ -77,7 +77,7 @@ export function NewsletterConfirmationEmail({
 
           <Text style={{ ...bodyText, margin: "0 0 4px" }}>Muhammed Ajmal</Text>
           <Text style={{ ...bodyText, margin: "0 0 4px" }}>
-            Business Operations &amp; Growth Consultant
+            Business Consultant
           </Text>
           <Text style={{ ...bodyText, margin: "0 0 24px" }}>
             Dubai, United Arab Emirates

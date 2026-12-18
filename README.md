@@ -1,13 +1,16 @@
 # Muhammed Ajmal Consulting
 
-The public website and Business Health Check for a business operations and
-growth consulting practice serving founder-led UAE SMEs, based in Dubai.
+The public website of Muhammed Ajmal, Business Consultant, based in Dubai,
+United Arab Emirates.
 
-The site's commercial journey is a free founder-dependency self-report that
-returns a **Founder Dependency Index** out of 100 across three operating
-areas, then routes qualified visitors to a Business Clarity Audit
-conversation. Scoring, findings, and the report email are deterministic —
-no model sits between an answer and a result.
+The site presents the **Three Core Pillars of Scalability** — committed &
+competent teams, simple & sustainable AI systems, and profitable & magnetic
+strategies — and one entry point: book a conversation through /contact.
+Pricing is not published.
+
+The former Business Health Check was retired from the site on December 18,
+2026. Its paths redirect to `/`; its historic sessions stay stored and
+viewable in the protected admin area.
 
 ---
 
@@ -19,8 +22,8 @@ governing content is added to an existing document, never to a new one.
 
 | ID | File | Governs |
 | :---- | :---- | :---- |
-| ANCHOR | `docs/ANCHOR.md` | Positioning, clients, sectors, commercial path, the four frameworks, claims. **Locked — never edit.** |
-| PRODUCT | `docs/PRODUCT.md` | Business Health Check, the instrument, Business Clarity Audit |
+| ANCHOR | `docs/ANCHOR.md` | Positioning, clients, sectors, the offer, the Three Core Pillars of Scalability, claims. **Locked — never edit.** |
+| PRODUCT | `docs/PRODUCT.md` | The offer, and the retired Business Health Check instrument kept as a historic record |
 | WEB | `docs/WEBSITE.md` | Public routes, navigation, pages, publishing |
 | DESIGN | `.claude/skills/frontend-design/SKILL.md` | Colors, typography, components, accessibility |
 
@@ -92,18 +95,20 @@ it rather than reading the CSS.
 
 | Metric | Count |
 | :---- | :---- |
-| Tests | 432 passing (44 suites), 78.86% statement coverage |
+| Tests | 428 passing (43 suites), 79.5% statement coverage |
 | DB tables | 8 |
 | Migrations | 7 |
 | Routes | 19 page routes, 9 API route handlers |
 
 ---
 
-## The instrument
+## The retired instrument
 
-`FDI-1.1` is the sole active version for new sessions, with question set
-`FDI-QS-1.1` and qualification configuration `FDI-QF-2.1`. Every session
-stamps five version keys and resolves through the versions stamped on it.
+The Business Health Check took its last session on December 18, 2026. It is
+kept as a historic record. `FDI-1.1` was the last active version, with
+question set `FDI-QS-1.1` and qualification configuration `FDI-QF-2.1`.
+Every session stamped five version keys and resolves through the versions
+stamped on it.
 
 `FDI-1.0` is historic-only and remains resolvable. Six completed sessions
 carry that stamp and were delivered by email. Its configuration, question
@@ -111,4 +116,4 @@ set, golden fixture, and reproducibility test are kept in
 `src/lib/fdi/` and must never be migrated, rescored, or deleted — a
 committed golden fixture fails CI if any stored score would change.
 
-Full definitions in PRODUCT.
+Full definitions in PRODUCT, Part A.

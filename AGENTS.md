@@ -1,7 +1,11 @@
 <!-- BEGIN:nextjs-agent-rules -->
+
 # This is NOT the Next.js you know
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
 <!-- END:nextjs-agent-rules -->
 
 @.claude/skills/frontend-design/SKILL.md
@@ -11,7 +15,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 # Project Constitution
 
 ## Project
-A B2B consulting website and business diagnostic tool for Ajmal's consulting practice. It generates leads via an interactive quiz, captures emails, and manages prospects through an admin dashboard.
+The B2B consulting website for Ajmal's practice. It presents the Three Core Pillars of Scalability, invites visitors to book a conversation through a contact form, Calendly, or WhatsApp, runs an opt-in newsletter, and keeps a protected admin dashboard for inquiries and historic Business Health Check records. The public quiz was retired on December 18, 2026; its four paths redirect to `/` from `next.config.ts`.
 
 ## Tech Stack
 | Layer | Library / Version |
@@ -31,23 +35,29 @@ A B2B consulting website and business diagnostic tool for Ajmal's consulting pra
 ```
 src/
   app/              # Next.js App Router — one folder per route
-    api/            # Route handlers (route.ts convention)
-    admin/          # Protected admin dashboard
+    api/            # Route handlers (route.ts convention): contact, newsletter, admin
+    admin/          # Protected admin dashboard, incl. historic FDI sessions
     insights/       # Blog/article pages
-    diagnostic/     # Quiz flow
+    services/       # The Three Core Pillars of Scalability
     page.tsx        # Home
   components/
     ui/             # Section, PageHero, Button, Surface + SectionHeader
-    layout/         # Navigation, Footer
-    quiz/           # QuestionCard, OptionButton, ProgressBar
+    layout/         # Navigation, Footer, ConversationCta (Book a Conversation)
+    home/           # PillarsVisual, SequenceRail
     contact/        # ContactForm, CalendlyWidget
-    lead/           # LeadCaptureForm
+    admin/          # AdminSignOut, FdiTestStatusForm
     newsletter/     # NewsletterForm
     insights/       # ArticleToc
   lib/
     supabase/       # server.ts (createAdminClient) — server-only, service-role
-    email/templates/# React Email templates (DiagnosticReport, ContactNotification)
-    fdi/            # ACTIVE instrument — config, questions, scoring, bands, findings
+    email/templates/# React Email templates (ContactNotification, Newsletter*,
+                    #   FdiReport — historic, kept with the retired instrument)
+    scalability.ts  # The Three Core Pillars text from ANCHOR §10 — single source
+    whatsapp.ts     # WhatsApp prefill and link builder
+    contact/        # Inquiry types (active and retired labels)
+    fdi/            # RETIRED public instrument, kept as the historic record
+                    #   (PRODUCT Part A) — config, questions, scoring, bands, findings
+    fdi-server/     # Persistence and validation for historic FDI sessions (admin)
     scoring.ts      # RETIRED (ten-question diagnostic). Survives only for
                     #   DIMENSION_META in the admin historic-lead view
     questions.ts    # RETIRED (ten-question diagnostic). No importer remains
@@ -97,7 +107,8 @@ Route list and page purposes are governed by WEB. Do not restate them here.
 - Supabase: `createAdminClient()` uses the service-role key (bypasses RLS) — Route Handlers and Server Components only. `server.ts` imports `server-only`, so a client-side import fails the build rather than shipping a broken client
 - Email templates are React components rendered via `@react-email/render` before sending through Resend
 - Admin auth is cookie-based (not Supabase Auth) — see `src/lib/adminAuth.ts`
-- `NEXT_PUBLIC_WHATSAPP_NUMBER` is optional and public by design. When set to the business E.164 number, it exposes a prefilled Business Clarity Audit WhatsApp link; omit it to hide the secondary message route.
+- `NEXT_PUBLIC_WHATSAPP_NUMBER` is optional and public by design. When set to the business E.164 number, it exposes a WhatsApp link prefilled with the message in WEB §5; omit it to hide the secondary message route.
+- Historic Business Health Check data stays stored. Never delete, migrate, rescore, or edit historic instrument versions, sessions, Supabase tables, rows, or migrations. Keep `src/lib/fdi/`, its tests, and the protected admin views of historic sessions working.
 
 ## Rule Zero — verify, never assume
 

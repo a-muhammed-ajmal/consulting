@@ -29,7 +29,7 @@ const VALID = {
   email: 'dana@acme.ae',
   phone: '+971500000000',
   companyName: 'Acme Trading',
-  inquiryType: 'health-check-followup',
+  inquiryType: 'teams',
   message: 'We would like to discuss where operations still depend on me.',
 };
 
@@ -117,13 +117,36 @@ describe('POST /api/contact', () => {
 
     const { subject, replyTo } = mockSend.mock.calls[0][0];
     expect(subject).toBe(
-      'New inquiry — Dana Okonkwo, Acme Trading — Following up on my Business Health Check result',
+      'New inquiry — Dana Okonkwo, Acme Trading — Committed & Competent Teams',
     );
     expect(subject).not.toMatch(/enquiry/i);
-    expect(subject).not.toContain('health-check-followup');
+    expect(subject).not.toContain('teams —');
     // The reply destination is the visitor, not the sending mailbox.
     expect(replyTo).toBe('dana@acme.ae');
   });
+
+  it.each(['teams', 'ai-systems', 'strategies', 'other'])(
+    'accepts the active inquiry type %s',
+    async (inquiryType) => {
+      supabaseWith({ data: { id: `row-${inquiryType}` }, error: null });
+
+      const response = await POST(request({ ...VALID, inquiryType }));
+
+      expect(response.status).toBe(200);
+    },
+  );
+
+  it.each(['health-check-followup', 'clarity-audit-question', 'operating-question'])(
+    'rejects the retired inquiry type %s for new submissions',
+    async (inquiryType) => {
+      supabaseWith({ data: { id: 'row-retired' }, error: null });
+
+      const response = await POST(request({ ...VALID, inquiryType }));
+
+      expect(response.status).toBe(400);
+      expect(mockSend).not.toHaveBeenCalled();
+    },
+  );
 
   it('rejects an unrecognised inquiry type before storing or sending', async () => {
     supabaseWith({ data: { id: 'row-5' }, error: null });

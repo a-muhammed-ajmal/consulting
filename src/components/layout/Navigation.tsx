@@ -9,8 +9,8 @@ import { Button } from "@/components/ui/Button";
 import { BrandLockup } from "@/components/layout/BrandLogo";
 
 const navLinks = [
-  { href: "/#founder-trap", label: "Founder Trap" },
-  { href: "/services", label: "How It Works" },
+  { href: "/#pillars", label: "Approach" },
+  { href: "/services", label: "Services" },
   { href: "/insights", label: "Insights" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -19,7 +19,7 @@ const navLinks = [
 /**
  * Whether a nav link points at the page currently being viewed.
  *
- * Hash links ("/#founder-trap") are sections of the homepage, not routes, so they are
+ * Hash links ("/#pillars") are sections of the homepage, not routes, so they are
  * never marked current — the section a visitor happens to be scrolled to is not a
  * navigation state. /insights matches its article and category children.
  */
@@ -33,8 +33,6 @@ export function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith("/admin");
-  const isDiagnostic = pathname?.startsWith("/diagnostic");
-  const isResults = pathname?.startsWith("/results");
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 10);
@@ -42,7 +40,7 @@ export function Navigation() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  if (isAdmin || isDiagnostic) return null;
+  if (isAdmin) return null;
 
   return (
     <nav className={cn("sticky top-0 z-50 border-b border-line bg-white/80 px-4 py-3 text-ink backdrop-blur-md backdrop-saturate-150 transition-all duration-200 md:px-6", scrolled && "border-line-strong shadow-2")}>
@@ -69,7 +67,7 @@ export function Navigation() {
         </div>
 
         <div className="flex items-center gap-3">
-          {!isResults && <Button href="/diagnostic" className="hidden px-4 py-2 sm:inline-flex">Start the Business Health Check →</Button>}
+          <Button href="/contact" className="hidden px-4 py-2 sm:inline-flex">Book a Conversation →</Button>
           <button type="button" onClick={() => setMobileOpen((open) => !open)} className="tap-target inline-flex items-center justify-center text-ink transition-colors hover:text-brand-ink lg:hidden" aria-label="Toggle menu" aria-expanded={mobileOpen}>
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -82,7 +80,7 @@ export function Navigation() {
             {link.label}
           </Link>
         ))}
-        {!isResults && <Button href="/diagnostic" className="mt-3 w-full" onClick={() => setMobileOpen(false)}>Start the Business Health Check →</Button>}
+        <Button href="/contact" className="mt-3 w-full" onClick={() => setMobileOpen(false)}>Book a Conversation →</Button>
       </div>
     </nav>
   );

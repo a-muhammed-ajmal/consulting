@@ -1,19 +1,25 @@
 /**
- * Section graphics for the home page.
+ * Section graphics for the public pages.
  *
- * All three are CSS/flex compositions rather than SVG on purpose: every one of
- * them carries real labels, and text inside a scaled <svg> shrinks below the
- * legible floor on a 375px screen. Bars and rails scale; the type does not.
+ * CSS/flex compositions rather than SVG on purpose: each carries real labels,
+ * and text inside a scaled <svg> shrinks below the legible floor on a 375px
+ * screen. Rails scale; the type does not.
  */
 
-const GROWTH_FORMULA = ["Vision", "Strategy", "Systems", "People", "Execution", "Accountability"];
-
-export function GrowthFormulaRail() {
+/**
+ * A short ordered sequence on a horizontal rail — Strategy → Systems →
+ * Execution on Home, and how an engagement starts on /services. The arrow is
+ * carried in the accessible label so a screen reader hears the direction once.
+ */
+export function SequenceRail({ steps, label }: { steps: readonly string[]; label: string }) {
   return (
-    <ol className="relative mx-auto flex max-w-5xl flex-wrap justify-center gap-x-4 gap-y-7 sm:flex-nowrap">
+    <ol
+      className="relative mx-auto flex max-w-3xl flex-wrap justify-center gap-x-4 gap-y-7 sm:flex-nowrap"
+      aria-label={label}
+    >
       {/* The rail the markers sit on. Hidden until the row stops wrapping. */}
       <span className="absolute left-6 right-6 top-5 hidden h-px bg-line sm:block" aria-hidden="true" />
-      {GROWTH_FORMULA.map((step, index) => (
+      {steps.map((step, index) => (
         <li
           key={step}
           className="stage-reveal relative z-10 flex basis-1/3 flex-col items-center gap-2 sm:basis-0 sm:flex-1"
@@ -25,41 +31,6 @@ export function GrowthFormulaRail() {
             0{index + 1}
           </span>
           <span className="text-center font-heading text-xs font-bold text-ink">{step}</span>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-const ARCHITECTURE_LAYERS = ["Founder", "Team", "Systems", "Automation", "Data", "Scale"];
-
-/* Mobile reads as growing horizontal bars; from `sm` it stands up into an
-   ascending column chart. One markup tree, so screen readers hear it once. */
-const LAYER_BAR = [
-  "w-1/4 bg-brand/30 sm:h-12",
-  "w-2/5 bg-brand/45 sm:h-16",
-  "w-1/2 bg-brand/60 sm:h-20",
-  "w-3/5 bg-brand/75 sm:h-24",
-  "w-4/5 bg-brand sm:h-28",
-  "w-full bg-accent sm:h-32",
-];
-
-export function ArchitectureLadder() {
-  return (
-    <ol className="mx-auto flex max-w-4xl flex-col gap-4 sm:flex-row sm:items-end sm:gap-3">
-      {ARCHITECTURE_LAYERS.map((layer, index) => (
-        <li
-          key={layer}
-          className="stage-reveal flex items-center gap-3 sm:flex-1 sm:flex-col-reverse sm:items-stretch sm:gap-2"
-        >
-          <span className="flex w-28 shrink-0 items-baseline gap-2 sm:w-auto sm:justify-center">
-            <span className="font-mono text-xs text-muted">0{index + 1}</span>
-            <span className="font-heading text-xs font-bold text-ink">{layer}</span>
-          </span>
-          <span
-            className={`h-2.5 rounded-full sm:w-full sm:rounded-b-none sm:rounded-t-lg ${LAYER_BAR[index]}`}
-            aria-hidden="true"
-          />
         </li>
       ))}
     </ol>

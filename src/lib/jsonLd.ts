@@ -21,7 +21,7 @@ export function personAndServiceJsonLd() {
         "@type": "Person",
         "@id": `${SITE_URL}/about#person`,
         name: "Muhammed Ajmal",
-        jobTitle: "Business Operations & Growth Consultant",
+        jobTitle: "Business Consultant",
         url: `${SITE_URL}/about`,
         image: AUTHOR_HEADSHOT_URL,
         knowsLanguage: ["English", "Arabic", "Hindi", "Malayalam", "Tamil", "Kannada"],
@@ -35,7 +35,7 @@ export function personAndServiceJsonLd() {
         url: SITE_URL,
         logo: `${SITE_URL}/logos/muhammedajmalcom-mark-512.png`,
         description:
-          "Business operations and growth consultancy for founder-led UAE SMEs, applying systems thinking, execution, and applied AI to reduce founder dependency.",
+          "Business consultancy helping SMEs build a successful and scalable business through strategy, teams, systems and AI implementation.",
         areaServed: ["United Arab Emirates"],
         founder: { "@id": `${SITE_URL}/about#person` },
         provider: { "@id": `${SITE_URL}/about#person` },
@@ -45,33 +45,33 @@ export function personAndServiceJsonLd() {
 }
 
 /**
- * The five-stage commercial path as a Service with an OfferCatalog. Used on /services.
+ * The one offer as a Service, with the Three Core Pillars of Scalability as its
+ * OfferCatalog. Used on /services.
  *
- * No price, no aggregateRating and no offer availability: fees are scoped only after the
- * Audit (Anchor §6 "Sprint and Build"), so publishing any figure here would be a claim
- * the practice cannot support.
+ * No price, no aggregateRating and no offer availability: pricing is not published
+ * (ANCHOR §8, "Contact for pricing"), so any figure here would be a claim.
  */
-export function serviceJsonLd(stages: readonly { name: string; description: string }[]) {
+export function serviceJsonLd(pillars: readonly { name: string; description: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": `${SITE_URL}/services#service`,
-    name: "Business operations and growth consulting",
-    serviceType: "Business operations and growth consulting",
+    name: "Business consulting",
+    serviceType: "Business consulting",
     description:
-      "A single evidence-led progression for founder-led UAE SMEs, from a free founder-dependency self-report through to an ongoing operating retainer.",
+      "Helping SMEs build a successful and scalable business through the Three Core Pillars of Scalability: committed & competent teams, simple & sustainable AI systems, and profitable & magnetic strategies.",
     provider: { "@id": `${SITE_URL}#service` },
     areaServed: ["United Arab Emirates"],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Commercial path",
-      itemListElement: stages.map((stage, index) => ({
+      name: "The Three Core Pillars of Scalability",
+      itemListElement: pillars.map((pillar, index) => ({
         "@type": "ListItem",
         position: index + 1,
         item: {
           "@type": "Service",
-          name: stage.name,
-          description: stage.description,
+          name: pillar.name,
+          description: pillar.description,
         },
       })),
     },

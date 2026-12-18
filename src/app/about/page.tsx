@@ -1,8 +1,7 @@
 import Image from "next/image";
-import { ArrowRight, Check, ExternalLink } from "lucide-react";
+import { Check, ExternalLink } from "lucide-react";
+import { BookConversationButton, ConversationCTABand } from "@/components/layout/ConversationCta";
 import { Accordion } from "@/components/ui/Accordion";
-import { Button } from "@/components/ui/Button";
-import { CTABand } from "@/components/ui/CTABand";
 import { StageRail } from "@/components/ui/StageRail";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
@@ -10,11 +9,12 @@ import { SectionHeader } from "@/components/ui/Surface";
 import { cn } from "@/lib/utils";
 import { AUTHOR_HEADSHOT, pageMetadata } from "@/lib/metadata";
 import { jsonLdScript, personAndServiceJsonLd } from "@/lib/jsonLd";
+import { POSITIONING, PUBLIC_TITLE } from "@/lib/scalability";
 
 export const metadata = pageMetadata({
-  title: "About Muhammed Ajmal | Business Operations & Growth Consultant",
+  title: "About Muhammed Ajmal | Business Consultant",
   absoluteTitle: true,
-  description: "Muhammed Ajmal is a Dubai-based Business Operations & Growth Consultant helping founder-led UAE SMEs build stronger systems, ownership, visibility, and execution.",
+  description: "Muhammed Ajmal is a Dubai-based Business Consultant helping SMEs build a successful and scalable business through profitable & magnetic strategies, simple & sustainable AI-powered systems, and committed & competent teams.",
   path: "/about",
 });
 
@@ -79,7 +79,7 @@ function Headshot() {
         />
         <div className="glass-panel absolute inset-x-4 bottom-4 rounded-2xl p-4">
           <p className="font-heading text-[length:var(--step-0)] font-bold text-ink">Muhammed Ajmal</p>
-          <p className="mt-1 font-body text-xs text-brand-ink">Business Operations &amp; Growth Consultant</p>
+          <p className="mt-1 font-body text-xs text-brand-ink">{PUBLIC_TITLE}</p>
         </div>
       </div>
     </div>
@@ -93,14 +93,9 @@ export default function AboutPage() {
 
       <PageHero
         eyebrow="About Muhammed Ajmal"
-        title="Business Operations & Growth Consultant"
-        lead="Dubai, United Arab Emirates. Helping founder-led UAE SMEs move important operating responsibility into clear roles, usable systems, and visible management information."
-        actions={
-          <Button href="/diagnostic">
-            Start the Business Health Check
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Button>
-        }
+        title={PUBLIC_TITLE}
+        lead={`Dubai, United Arab Emirates. ${POSITIONING}`}
+        actions={<BookConversationButton />}
         aside={<Headshot />}
         signals={principles.map(([title, body]) => (
           <div key={title}>
@@ -119,9 +114,8 @@ export default function AboutPage() {
             </h2>
           </div>
           <div className="space-y-5 font-body text-[length:var(--step-0)] leading-relaxed text-muted lg:col-span-7">
-            <p>Muhammed helps founder-led UAE SMEs move important operating responsibility into clear roles, usable systems, and visible management information.</p>
+            <p>{POSITIONING}</p>
             <p>The work is grounded in business management, systems thinking, and practical execution. Applied AI is used as an enabling capability—where it improves capacity, speed, or visibility—not as a product in itself.</p>
-            <p>The focus is to reduce founder dependency by improving decision speed, execution consistency, and operational visibility.</p>
           </div>
         </div>
       </Section>
@@ -193,20 +187,7 @@ export default function AboutPage() {
         <Accordion className="mt-10" items={boundaries.map(({ question, answer }) => ({ question, answer }))} />
       </Section>
 
-      <CTABand
-        eyebrow="Start with clarity"
-        title="See where your business still depends on you."
-        body="The Business Health Check is a free founder-dependency self-report returning your Founder Dependency Index."
-        actions={
-          <Button href="/diagnostic" variant="accent">
-            Start the Business Health Check
-            {/* WEB §5 fixes the label including the arrow. The icon is decorative,
-                so the glyph is restated here for the accessible name only. */}
-            <span className="sr-only"> →</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Button>
-        }
-      />
+      <ConversationCTABand />
     </>
   );
 }

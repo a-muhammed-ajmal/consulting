@@ -157,6 +157,15 @@ function isProhibitionStatement(line: string, matched: string): boolean {
 }
 
 /**
+ * ANCHOR §12 now reads `Never promise or guarantee predictable growth.` — the
+ * claim rule stated as a refusal, unquoted. Exempt only a sentence that refuses
+ * to promise or guarantee it; the bare phrase in ordinary prose still fails.
+ */
+function isClaimRefusal(line: string): boolean {
+  return /\bnever\s+(?:promise|guarantee)(?:\s+or\s+(?:promise|guarantee))?\s+predictable growth\b/i.test(line);
+}
+
+/**
  * The third-face rule is broader than the retired-typeface rule: it names
  * families the documents legitimately discuss in order to reject them. A line
  * that names a second face while refusing it is the rule, not a breach of it.
@@ -181,6 +190,7 @@ function scan(): string[] {
         const hit = rule.pattern.exec(line);
         if (!hit) return;
         if (isProhibitionStatement(line, hit[0])) return;
+        if (rule.id === 'claim' && isClaimRefusal(line)) return;
         if (rule.id === 'third-face' && isRefusalStatement(line)) return;
         violations.push(`${rel}:${index + 1} — ${rule.label} — "${hit[0]}"`);
       });
@@ -195,10 +205,11 @@ function scan(): string[] {
 // ─────────────────────────────────────────────────────────────────────────────
 
 describe('WEB — the public website specification', () => {
-  it('records the canonical routes and the two 308 aliases', () => {
-    expect(website).toContain('Two aliases exist and return HTTP 308:');
-    expect(website).toContain('| `/diagnostic/fdi` | `/diagnostic` |');
-    expect(website).toContain('| `/results/fdi` | `/results` |');
+  it('records the four retired paths and their 308 redirects to home', () => {
+    expect(website).toContain('Four retired paths return HTTP 308 to `/`:');
+    for (const path of ['/diagnostic', '/diagnostic/fdi', '/results', '/results/fdi']) {
+      expect(website).toContain(`| \`${path}\` | \`/\` |`);
+    }
   });
 
   it('registers the 404/500 fallback below the register, not as a route', () => {
@@ -214,9 +225,17 @@ describe('WEB — the public website specification', () => {
     expect(website).toContain('it carries no offer, no lead capture, and no claim');
   });
 
-  it('fixes the two approved call-to-action labels', () => {
-    expect(website).toContain('Start the Business Health Check →');
-    expect(website).toContain('Discuss a Business Clarity Audit');
+  it('fixes the single approved call-to-action label and the pricing line', () => {
+    expect(website).toContain('The single primary CTA label is exactly **Book a Conversation →**');
+    expect(website).toContain('**Contact for pricing.**');
+    expect(website).not.toContain('Start the Business Health Check →');
+    expect(website).not.toContain('Discuss a Business Clarity Audit');
+  });
+
+  it('states the locked positioning sentence word for word', () => {
+    expect(website.replace(/\s+/g, ' ')).toContain(
+      'I help SMEs build a successful and scalable business by implementing profitable & magnetic strategies, simple & sustainable AI-powered systems, and committed & competent teams.',
+    );
   });
 
   it('excludes retired presentation and route claims', () => {
@@ -228,8 +247,20 @@ describe('WEB — the public website specification', () => {
   });
 });
 
-describe('PRODUCT — the active FDI contract', () => {
-  it('stamps the active version set on every new session', () => {
+describe('PRODUCT — the offer', () => {
+  it('defines one offer, a conversation entry point, and unpublished pricing', () => {
+    expect(product).toContain('One simple offer. No stages and no menu.');
+    expect(product).toContain('| Entry point | A conversation booked through /contact — Calendly, form, or WhatsApp |');
+    expect(product).toContain('| Pricing | Not published. "Contact for pricing" |');
+  });
+});
+
+describe('PRODUCT — the retired FDI historic record', () => {
+  it('keeps the instrument under the retired heading', () => {
+    expect(product).toContain('# Part A — Retired — historic instrument record');
+  });
+
+  it('keeps the version set historic sessions were stamped with', () => {
     expect(product).toContain('| Instrument | FDI-1.1 |');
     expect(product).toContain('| Question set | FDI-QS-1.1 |');
     expect(product).toContain('| Qualification configuration | FDI-QF-2.1 |');

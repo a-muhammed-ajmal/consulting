@@ -2,9 +2,9 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { ArticleToc, type TocItem } from "@/components/insights/ArticleToc";
-import { Button } from "@/components/ui/Button";
+import { BookConversationButton } from "@/components/layout/ConversationCta";
 import { CardGrid, CardGridItem } from "@/components/ui/CardGrid";
 import { CTABand } from "@/components/ui/CTABand";
 import { Section } from "@/components/ui/Section";
@@ -14,12 +14,28 @@ import { AUTHOR_HEADSHOT, pageMetadata } from "@/lib/metadata";
 import { ARTICLES, getArticle, getReadingTime } from "@/lib/articles";
 import { formatDate } from "@/lib/utils";
 
-const sectionIds = {
-  founderTrap: "founder-trap",
-  next: "what-to-examine-next",
-  payoff: "business-with-more-than-one-operating-centre",
-  start: "where-to-start",
-};
+/** Section anchors come from the headings, so every article gets its own. */
+function anchorId(heading: string): string {
+  return heading
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function PointList({ points }: { points?: string[] }) {
+  if (!points?.length) return null;
+  return (
+    <ul className="space-y-2">
+      {points.map((point) => (
+        <li key={point} className="flex gap-2 font-body text-[length:var(--step-0)] leading-relaxed text-ink">
+          <span className="text-brand-ink" aria-hidden="true">→</span>
+          {point}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function generateStaticParams() {
   return ARTICLES.map((article) => ({ slug: article.slug }));
@@ -46,6 +62,12 @@ export default async function InsightArticlePage({ params }: { params: Promise<{
       return byCategory !== 0 ? byCategory : new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
     })
     .slice(0, 3);
+  const sectionIds = {
+    founderTrap: anchorId(article.founderTrap.heading),
+    next: anchorId(article.theFix.heading),
+    payoff: anchorId(article.payoff.heading),
+    start: article.whereToStart ? anchorId(article.whereToStart.heading) : "",
+  };
   const toc: TocItem[] = [
     { id: sectionIds.founderTrap, label: article.founderTrap.heading },
     { id: sectionIds.next, label: article.theFix.heading },
@@ -75,6 +97,7 @@ export default async function InsightArticlePage({ params }: { params: Promise<{
             {article.intro.map((paragraph) => <p key={paragraph} className="font-body text-[length:var(--step-0)] leading-relaxed text-ink">{paragraph}</p>)}
             <h2 id={sectionIds.founderTrap} className="scroll-mt-24 pt-4 font-heading text-[length:var(--step-4)] font-extrabold text-ink">{article.founderTrap.heading}</h2>
             <p className="font-body text-[length:var(--step-0)] leading-relaxed text-ink">{article.founderTrap.body}</p>
+            <PointList points={article.founderTrap.points} />
 
             <h2 id={sectionIds.next} className="scroll-mt-24 pt-4 font-heading text-[length:var(--step-4)] font-extrabold text-ink">{article.theFix.heading}</h2>
             <p className="font-body text-[length:var(--step-0)] leading-relaxed text-ink">{article.theFix.body}</p>
@@ -90,7 +113,7 @@ export default async function InsightArticlePage({ params }: { params: Promise<{
                         <p className="mt-2 font-body text-[length:var(--step-0)] leading-relaxed text-muted">{stage.body}</p>
                       </div>
                     </div>
-                    {stage.practice && <div className="mt-5"><p className="font-body text-xs font-medium uppercase text-ink">What this looks like in practice</p><ul className="mt-3 space-y-2">{stage.practice.map((practice) => <li key={practice} className="flex gap-2 font-body text-[length:var(--step-0)] leading-relaxed text-ink"><span className="text-brand-ink" aria-hidden="true">→</span>{practice}</li>)}</ul></div>}
+                    {stage.practice && <div className="mt-5"><p className="font-body text-xs font-medium uppercase text-ink">{article.theFix.practiceLabel ?? "What this looks like in practice"}</p><ul className="mt-3 space-y-2">{stage.practice.map((practice) => <li key={practice} className="flex gap-2 font-body text-[length:var(--step-0)] leading-relaxed text-ink"><span className="text-brand-ink" aria-hidden="true">→</span>{practice}</li>)}</ul></div>}
                   </div>
                 </li>
               ))}
@@ -98,6 +121,7 @@ export default async function InsightArticlePage({ params }: { params: Promise<{
 
             <h2 id={sectionIds.payoff} className="scroll-mt-24 pt-4 font-heading text-[length:var(--step-4)] font-extrabold text-ink">{article.payoff.heading}</h2>
             <p className="font-body text-[length:var(--step-0)] leading-relaxed text-ink">{article.payoff.body}</p>
+            <PointList points={article.payoff.points} />
             <blockquote className="glass-panel rounded-2xl bg-brand-tint p-6 font-heading text-[length:var(--step-1)] font-semibold leading-relaxed text-ink">{article.payoff.pullQuote}</blockquote>
 
             {article.whereToStart && <><h2 id={sectionIds.start} className="scroll-mt-24 pt-4 font-heading text-[length:var(--step-4)] font-extrabold text-ink">{article.whereToStart.heading}</h2>{article.whereToStart.body.map((paragraph) => <p key={paragraph} className="font-body text-[length:var(--step-0)] leading-relaxed text-ink">{paragraph}</p>)}</>}
@@ -139,18 +163,10 @@ export default async function InsightArticlePage({ params }: { params: Promise<{
       )}
 
       <CTABand
-        eyebrow="Start with clarity"
+        eyebrow="Next step"
         title={article.cta.heading}
         body={article.cta.body}
-        actions={
-          <Button href="/diagnostic" variant="accent">
-            Start the Business Health Check
-            {/* WEB §5 fixes the label including the arrow. The icon is decorative,
-                so the glyph is restated here for the accessible name only. */}
-            <span className="sr-only"> →</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Button>
-        }
+        actions={<BookConversationButton variant="accent" />}
       />
     </article>
   );

@@ -10,7 +10,7 @@ import {
   Preview,
   Link,
 } from "@react-email/components";
-import { inquiryTypeLabel } from "@/lib/contact/inquiry-types";
+import { inquiryTypeLabel } from "@/lib/contact/inquiry-labels";
 
 /**
  * Internal notification for a new contact inquiry.
@@ -135,7 +135,7 @@ export function ContactNotificationEmail({
 
           <Hr style={{ borderColor: "#E2E8F0", margin: "24px 0 16px" }} />
           <Text style={{ color: "#475569", fontSize: "11px", textAlign: "center" }}>
-            Muhammed Ajmal Consulting · Dubai, United Arab Emirates · Strategic Growth Architecture
+            Muhammed Ajmal Consulting · Dubai, United Arab Emirates · Business Consultant
           </Text>
         </Container>
       </Body>

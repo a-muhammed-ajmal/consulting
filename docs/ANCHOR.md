@@ -20,7 +20,7 @@ Document ID: ANCHOR · Version 1.1
 | Element     | Standard                                                   |
 |:----------- |:---------------------------------------------------------- |
 | Public name | Muhammed Ajmal                                             |
-| Title       | Business Operations & Growth Consultant                    |
+| Title       | Business Consultant                                        |
 | Brand       | Muhammed Ajmal Consulting                                  |
 | Base        | Dubai, United Arab Emirates                                |
 | Category    | Business operations and growth consultancy that applies AI |
@@ -181,115 +181,67 @@ Diagnose → Design → Build → Optimize → Scale
 
 ## 8. Commercial path
 
-One progression, never a menu. The diagnostic cannot be skipped. Internal labels never appear in public copy.
+One simple offer. No stages and no menu.
 
-| Internal                | Public offer               | Commitment       |
-|:----------------------- |:-------------------------- |:---------------- |
-| Free Diagnostic         | Business Health Check      | Time only        |
-| Audit                   | Business Clarity Audit     | Small paid       |
-| Sprint                  | Focused Improvement Sprint | Project fee      |
-| Operating System Build  | Business System Build      | Major engagement |
-| Growth Partner Retainer | Growth Partner Retainer    | Monthly          |
+| Element     | Standard                                                                                                                                                     |
+|:----------- |:------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Offer       | Helping SMEs build a successful and scalable business through the Three Core Pillars of Scalability — strategy, teams, systems and AI implementation |
+| Entry point | A conversation booked through /contact — Calendly, form, or WhatsApp                                                                                         |
+| Pricing     | Not published. "Contact for pricing"                                                                                                                         |
 
 ---
 
 ## 9. Measurable promise
 
-Reduce founder dependency by improving decision speed, execution consistency, and operational visibility.
+The Core Objective. Build a business that:
 
-| Variable               | Self-report captures                   | Audit verifies             |
-|:---------------------- |:-------------------------------------- |:-------------------------- |
-| Decision speed         | Decision Speed component score         | Cycle-time sample          |
-| Execution consistency  | Execution Consistency component score  | SOP adherence, rework rate |
-| Operational visibility | Operational Visibility component score | Dashboard coverage         |
-| Founder dependency     | Founder Dependency Index               | Full evidence review       |
+- Grows predictably
+- Operates without constant founder intervention
+- Is measurable, improvable, and eventually transferable (sellable or delegable)
 
 ---
 
-## 10. The four frameworks
+## 10. The framework
 
-The register is closed at four. Offers are not frameworks: Business Health Check, Business Clarity Audit, Focused Improvement Sprint, Business System Build, and Growth Partner Retainer are commercial stages only. Strategy, systems, people, and applied AI are areas of work, not framework names.
+The public framework is the Three Core Pillars of Scalability with its guiding principle. Offers are not frameworks. Strategy, systems, people, and applied AI are areas of work, not framework names.
 
-| #   | Framework                     | Type            | Answers                            |
-|:--- |:----------------------------- |:--------------- |:---------------------------------- |
-| 1   | Founder Trap                  | Diagnostic lens | What is the pattern?               |
-| 2   | Founder Dependency Index      | Measurement     | How much of it is there?           |
-| 3   | Growth Formula                | Sequence        | In what order do we fix it?        |
-| 4   | Strategic Growth Architecture | Architecture    | Where does responsibility move to? |
+### 10.1 The intent shift
 
-### 10.1 Founder Trap
+Before systems, teams, or strategies, a scalable business starts with an intent shift.
 
-The diagnostic lens for the pattern in which growth and day-to-day work rely too heavily on the founder.
+| From                                                  | To                                                                   |
+|:----------------------------------------------------- |:-------------------------------------------------------------------- |
+| Survival, month-to-month, founder-dependent, reactive | Designed growth, AI-enabled, system-dependent, team-driven, proactive |
 
-Public framing: **The Founder Trap is a pattern of observable dependency — not a judgment on the founder.**
+### 10.2 Guiding principle
 
-| #   | Symptom                     | Line                                |
-|:--- |:--------------------------- |:----------------------------------- |
-| 01  | Approval bottlenecks        | Work waits for a founder decision   |
-| 02  | Knowledge trapped in people | Critical know-how is not accessible |
-| 03  | Firefighting                | Urgent issues replace planned work  |
-| 04  | Inconsistent execution      | Standards change by person or day   |
+Owner-driven → System-driven → Team-enabled
 
-Rule: it is intellectual property and a lens. It is not the identity of the practice.
+- The owner defines direction and standards.
+- Systems encode those standards into repeatable workflows.
+- Teams operate and improve those systems.
 
-### 10.2 Founder Dependency Index
+Strategy → Systems → Execution
 
-The measurement framework. Converts founder dependency into a 0–100 index across three components.
+### 10.3 The Three Core Pillars of Scalability
 
-| Component              | Question it answers                                                          |
-|:---------------------- |:---------------------------------------------------------------------------- |
-| Decision Speed         | Do decisions and work continue when the founder is unavailable?              |
-| Execution Consistency  | Does recurring work reach a consistent standard without founder supervision? |
-| Operational Visibility | Can the founder see what is happening without chasing updates?               |
+A scalable business rests on three integrated pillars.
 
-The full instrument, scoring, bands, findings, and result rules live in PRODUCT.
+| #   | Pillar                            | Components                                                                                                                          |
+|:--- |:--------------------------------- |:----------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Committed & Competent Teams       | A.S.K.-Based Hiring · Role Clarity and Expectations · Empowerment and Authority · Performance Ecosystem · Scientific Appraisals      |
+| 2   | Simple & Sustainable AI Systems   | S.M.A.R.T. Goals at Every Level · Centralized Data and Automation · Process Documentation and SOPs · The Meeting Rhythm · AI Integration |
+| 3   | Profitable & Magnetic Strategies  | The 80/20 Marketing Rule · Clear Positioning · Cross-Functional Optimization · Offer and Pricing Strategy                            |
 
-Rules of use:
+Closing line: **Each pillar reinforces the others. A weakness in one creates friction across all.**
 
-- Full name on first reference.
-- An index out of 100, never a percentage.
-- A high index is the adverse result. Band names must never read as praise.
-- Never called a benchmark, validated diagnosis, or comprehensive health score.
-- It shows where dependency appears. Only the Business Clarity Audit may claim to identify the binding constraint.
+AI is added only after the process is clear. People review AI output and make the final decisions.
 
-### 10.3 Growth Formula
+### 10.4 Retired frameworks
 
-The sequence. Vision → Strategy → Systems → People → Execution → Accountability
+Founder Trap, Founder Dependency Index, Growth Formula, and Strategic Growth Architecture are retired from public use. None of them appears in public copy.
 
-| Step           | Meaning                                             |
-|:-------------- |:--------------------------------------------------- |
-| Vision         | Direction is clear and written down                 |
-| Strategy       | Priorities and positioning are decided, not assumed |
-| Systems        | Work happens through process, not memory            |
-| People         | Roles own outcomes, not just tasks                  |
-| Execution      | The standard holds when the founder is absent       |
-| Accountability | Progress is visible without chasing                 |
-
-### 10.4 Strategic Growth Architecture
-
-The architecture. Founder → Team → Systems → Automation → Data → Scale
-
-| Layer         | Meaning                                                   |
-|:------------- |:--------------------------------------------------------- |
-| 01 Founder    | Clear direction, not every decision                       |
-| 02 Team       | Ownership sits with named roles                           |
-| 03 Systems    | Repeatable work runs through process                      |
-| 04 Automation | Applied AI and automation, once the process is understood |
-| 05 Data       | Status is visible without asking                          |
-| 06 Scale      | Capacity, offers, or markets extend                       |
-
-Closing line: **The architecture is progressive: each layer gives the next one a stronger foundation.**
-
-Applied AI lives inside the Automation layer and supports the other layers where useful. It is never the product.
-
-### 10.5 How the four work together
-
-| Step                  | Framework used                |
-|:--------------------- |:----------------------------- |
-| Recognize the pattern | Founder Trap                  |
-| Measure it            | Founder Dependency Index      |
-| Order the fix         | Growth Formula                |
-| Move responsibility   | Strategic Growth Architecture |
+The Founder Dependency Index remains only as the record for historic Business Health Check sessions. That record lives in PRODUCT.
 
 ---
 
@@ -313,7 +265,7 @@ Delivery principle: Simple · Practical · Sustainable
 - Claim the mechanism, never the magnitude.
 - No revenue, profit, or growth guarantees.
 - No percentage or multiple claims without a documented client result.
-- "Predictable growth" is prohibited language.
+- "Grows predictably" may appear only as the stated objective. Never promise or guarantee predictable growth.
 - Anonymize client references: "a Dubai-based trading company, AED 4,000,000 revenue, 18 staff."
 - No testimonial, client logo, case study, or results section until real evidence exists.
 - Never invent metrics, scores, readings, certifications, awards, partnerships, customer counts, or geographic claims. Where evidence has not been supplied, mark it and leave it unfilled rather than writing a plausible placeholder.
@@ -327,8 +279,6 @@ Delivery principle: Simple · Practical · Sustainable
 | "Build us a website?"        | No. Out of scope.                     |
 | "Just set up the AI bot?"    | Only after the process is defined.    |
 | "Motivation and mindset?"    | No. Structure, not mindset.           |
-| "Cheaper as a one-off task?" | No. The ladder is the product.        |
-| "Skip the diagnostic?"       | No. Diagnosis is the first principle. |
 
 ---
 
@@ -338,7 +288,7 @@ Every new offer, framework, service, or message must pass all five. Any "no" mea
 
 1. Serves building a successful and scalable business?
 2. Fits inside Strategy, Systems, People, or Applied AI?
-3. Avoids creating a fifth framework?
+3. Fits the Three Core Pillars of Scalability?
 4. Keeps AI an enabler, not the product?
 5. Survives the claims rules without evidence?
 
@@ -361,7 +311,7 @@ Every new offer, framework, service, or message must pass all five. Any "no" mea
 | Document ID | Document              | Governs                                                       |
 |:----------- |:--------------------- |:------------------------------------------------------------- |
 | ANCHOR      | Anchor Document       | Positioning, clients, commercial path, frameworks, claims     |
-| PRODUCT     | Product Specification | Business Health Check, the instrument, Business Clarity Audit |
+| PRODUCT     | Product Specification | The offer, and the retired Business Health Check instrument kept as a historic record |
 | WEB         | Website               | Public routes, navigation, page content, publishing           |
 | DESIGN      | Frontend Design Skill | Colors, typography, components, accessibility                 |
 
@@ -371,7 +321,7 @@ The register is closed at four documents. New governing content is added to an e
 
 ## 16. Governance
 
-- The framework register is closed at four and cannot be reopened.
+- The public framework is the Three Core Pillars of Scalability with its guiding principle.
 - The measurable promise cannot be widened without client evidence.
 - Any change to the diagnostic instrument — questions, weights, bands, thresholds, item count, response scale, or rounding — requires a new registered version, never an edit to an existing one.
 - Every completed session resolves under the instrument version recorded on it. Sessions are never silently rescored.

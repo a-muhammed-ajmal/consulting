@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { ContactNotificationEmail } from "@/lib/email/templates/ContactNotification";
-import { inquiryTypeLabel, isInquiryTypeValue } from "@/lib/contact/inquiry-types";
+import { inquiryTypeLabel } from "@/lib/contact/inquiry-labels";
+import { isInquiryTypeValue } from "@/lib/contact/inquiry-types";
 import { enforcePublicFormLimits } from "@/lib/rateLimit";
 import { Resend } from "resend";
 import { z } from "zod";

@@ -1,17 +1,15 @@
-import { ArrowRight } from "lucide-react";
 import { CalendlyWidget } from "@/components/contact/CalendlyWidget";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { Button } from "@/components/ui/Button";
-import { CTABand } from "@/components/ui/CTABand";
 import { Surface } from "@/components/ui/Surface";
-import { WHATSAPP_AUDIT_LINK } from "@/lib/env";
+import { WHATSAPP_LINK } from "@/lib/env";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Contact",
-  description: "Start with the Business Health Check or contact Muhammed Ajmal Consulting. Built for founder-led UAE SMEs with operating changes to make.",
+  description: "Book a conversation with Muhammed Ajmal, Business Consultant in Dubai. Send an inquiry, book a time, or message on WhatsApp. Contact for pricing.",
   path: "/contact",
 });
 
@@ -19,15 +17,9 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Get started"
-        title="Start with the Business Health Check."
-        lead="It is the practical first step for founders who want a focused view of where daily operations may still depend on them."
-        actions={
-          <Button href="/diagnostic">
-            Start the Business Health Check
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Button>
-        }
+        eyebrow="Contact"
+        title="Book a conversation."
+        lead={`Send an inquiry, ${WHATSAPP_LINK ? "book a time, or message on WhatsApp" : "or book a time"}. We agree what to fix first, then work across the pillars. Contact for pricing.`}
         note="Built for founder-led UAE businesses with AED 1,000,000 to AED 10,000,000 annual revenue, 5–50 employees, and operating changes the founder can approve."
       />
 
@@ -47,7 +39,7 @@ export default function ContactPage() {
           <div className="lg:col-span-5">
             <h2 className="heading-reveal font-heading text-[length:var(--step-4)] font-extrabold text-ink">Book a conversation</h2>
             <p className="mt-2 font-body text-[length:var(--step-0)] leading-relaxed text-muted">
-              Come with a specific operating question, or your Founder Dependency Index result if you have completed the Business Health Check.
+              Pick a time that suits you and come with the question you most want to solve.
             </p>
             <div className="mt-6">
               <CalendlyWidget />
@@ -63,13 +55,12 @@ export default function ContactPage() {
               <ul className="space-y-2 font-body text-[length:var(--step-0)] leading-relaxed text-ink">
                 <li>The operating problem as you see it today.</li>
                 <li>What you have already tried.</li>
-                <li>Your Founder Dependency Index result, if you have one.</li>
               </ul>
             </Surface>
 
-            {WHATSAPP_AUDIT_LINK && (
+            {WHATSAPP_LINK && (
               <div className="mt-4">
-                <Button href={WHATSAPP_AUDIT_LINK} external variant="quiet" fullWidth>
+                <Button href={WHATSAPP_LINK} external variant="quiet" fullWidth>
                   Message on WhatsApp
                 </Button>
               </div>
@@ -77,21 +68,6 @@ export default function ContactPage() {
           </div>
         </div>
       </Section>
-
-      <CTABand
-        eyebrow="A lighter first step"
-        title="Not ready to talk? Start with the check."
-        body="The Business Health Check is free and private, and returns your Founder Dependency Index in 12 questions."
-        actions={
-          <Button href="/diagnostic" variant="accent">
-            Start the Business Health Check
-            {/* WEB §5 fixes the label including the arrow. The icon is decorative,
-                so the glyph is restated here for the accessible name only. */}
-            <span className="sr-only"> →</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Button>
-        }
-      />
     </>
   );
 }

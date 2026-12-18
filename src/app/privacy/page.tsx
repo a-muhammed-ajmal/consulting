@@ -15,21 +15,30 @@ export const metadata = pageMetadata({
   path: '/privacy',
 });
 
-const LAST_UPDATED = '10 September 2026';
+const LAST_UPDATED = '18 December 2026';
+/** The date the public self-assessment stopped collecting data. */
+const SELF_ASSESSMENT_CLOSED = '18 December 2026';
 const PRIVACY_EMAIL = 'privacy@muhammedajmal.com';
 
 const dataCollected: { item: string; detail: string }[] = [
-  { item: 'Name', detail: 'To address you and personalise your diagnostic report.' },
-  { item: 'Email address', detail: 'To send your report, respond to inquiries, and — if you opt in — send newsletters.' },
-  { item: 'Mobile number', detail: 'To follow up on your inquiry or diagnostic result.' },
-  { item: 'Company name', detail: 'To contextualise your diagnostic and any conversation that follows.' },
-  { item: 'Business details', detail: 'Optional. Sector, number of employees, revenue band (a range, not an exact figure), and how long the business has operated. Skipping them does not affect your result.' },
-  { item: 'Business Health Check answers', detail: 'Your responses to the 12 self-report questions, used only to calculate your Founder Dependency Index and deterministic findings.' },
+  { item: 'Name', detail: 'To address you and respond to your inquiry.' },
+  { item: 'Email address', detail: 'To respond to inquiries and — if you opt in — send newsletters.' },
+  { item: 'Mobile number', detail: 'To follow up on your inquiry.' },
+  { item: 'Company name', detail: 'To understand your business before any conversation that follows.' },
+  { item: 'Inquiry type and message', detail: 'What you choose to tell us about what you want to discuss.' },
+];
+
+/* Collected by the 12-question self-assessment until it closed. Kept only as
+   stored historic records; the site no longer asks for any of this. */
+const historicSelfAssessmentData: string[] = [
+  'Name, email address, mobile number, and company name.',
+  'Optional business details: sector, number of employees, revenue band (a range, not an exact figure), and how long the business had operated.',
+  'Answers to the 12 self-report questions, used only to calculate the result and its deterministic findings.',
 ];
 
 const processors: { name: string; role: string; location: string }[] = [
   { name: 'Supabase', role: 'Database hosting — stores your submissions.', location: 'Servers outside the UAE' },
-  { name: 'Resend', role: 'Email delivery — sends your report and our replies.', location: 'Servers outside the UAE' },
+  { name: 'Resend', role: 'Email delivery — sends our replies and, if you opt in, the newsletter.', location: 'Servers outside the UAE' },
   { name: 'Vercel', role: 'Website hosting, infrastructure, and site-usage analytics.', location: 'Servers outside the UAE' },
   { name: 'Cloudflare', role: 'DNS, network security, content delivery, and related request logs.', location: 'Global network, including locations outside the UAE' },
   { name: 'Calendly', role: 'Consultation scheduling, if you choose to book a call.', location: 'Servers outside the UAE' },
@@ -62,6 +71,7 @@ function Section({ heading, children }: { heading: string; children: React.React
 /* Mirrors the section order below. A heading added there must be added here. */
 const TOC_HEADINGS = [
   'What data we collect',
+  'Self-assessment records',
   'Why we collect it',
   'Our lawful basis',
   'Third parties who process your data',
@@ -104,7 +114,7 @@ export default function PrivacyPage() {
           </div>
 
           <Section heading="What data we collect">
-            <p>When you use the diagnostic, contact form, or newsletter, we may collect:</p>
+            <p>When you use the contact form or newsletter, we may collect:</p>
             <ul className="space-y-2">
               {dataCollected.map((d) => (
                 <li key={d.item} className="flex gap-3">
@@ -115,20 +125,42 @@ export default function PrivacyPage() {
             </ul>
           </Section>
 
+          <Section heading="Self-assessment records">
+            <p>
+              Until {SELF_ASSESSMENT_CLOSED}, this website offered a free 12-question self-assessment of
+              how much a business relied on its founder. People who completed it gave us:
+            </p>
+            <ul className="space-y-2">
+              {historicSelfAssessmentData.map((item) => (
+                <li key={item} className="flex gap-3">
+                  <span className="text-brand-ink font-medium mt-0.5 flex-shrink-0">•</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p>
+              The self-assessment no longer collects data. Records it collected before it closed
+              remain stored, are reachable only through a password-protected admin area, and are deleted on the schedule under
+              &ldquo;How long we keep it&rdquo;. You can ask for access, correction, or deletion of
+              those records in the same way as any other personal data.
+            </p>
+          </Section>
+
           <Section heading="Why we collect it">
             <p>
-              We use your data to generate and send your diagnostic report, to respond to inquiries you
-              send us, and — only if you opt in — to send occasional insights by email. We do not sell
-              your data, and we do not share it for advertising.
+              We use your data to respond to inquiries you send us and — only if you opt in — to send
+              occasional insights by email. We do not sell your data, and we do not share it for
+              advertising.
             </p>
           </Section>
 
           <Section heading="Our lawful basis">
             <p>
-              For the diagnostic and the newsletter, our basis is your <strong className="text-ink">consent</strong>,
-              given when you submit your details. For contact inquiries, we process your data to take the
-              steps you have asked us to take — namely, to respond to you. You can withdraw consent at
-              any time using the contact details below.
+              For the newsletter, our basis is your <strong className="text-ink">consent</strong>, given when you
+              subscribe. For contact inquiries, we process your data to take the steps you have asked us to
+              take — namely, to respond to you. Self-assessment records were collected with the consent
+              given when they were submitted. You can withdraw consent at any time using the contact details
+              below.
             </p>
           </Section>
 
@@ -155,8 +187,9 @@ export default function PrivacyPage() {
 
           <Section heading="How long we keep it">
             <p>
-              Incomplete diagnostic attempts are deleted after 30 days. Completed diagnostic records,
-              contact inquiries, and historic lead records are deleted 24 months after submission.
+              Incomplete self-assessment attempts are deleted 30 days after they were started.
+              Completed self-assessment records, contact inquiries, and historic lead records are
+              deleted 24 months after submission.
               Active newsletter subscriptions are retained until you unsubscribe; unsubscribed records are
               deleted after 30 days. Expired admin sessions and temporary rate-limit records are also removed
               automatically. You may ask us to delete eligible personal data sooner.

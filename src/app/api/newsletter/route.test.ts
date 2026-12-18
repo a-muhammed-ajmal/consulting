@@ -118,7 +118,7 @@ describe('POST /api/newsletter', () => {
       'I share practical notes on reducing founder dependency, strengthening operating systems, and keeping execution consistent when there is something useful to send.',
       'You can unsubscribe at any time using the link below.',
       'Muhammed Ajmal',
-      'Business Operations & Growth Consultant',
+      'Business Consultant',
       'Dubai, United Arab Emirates',
     ]) {
       expect(text).toContain(line);

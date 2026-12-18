@@ -57,13 +57,10 @@ const ROUTES = [
   '/contact',
   '/insights',
   '/insights/founder-trap',
+  '/insights/building-a-successful-and-scalable-business',
   '/insights/category/founder-led-operations',
   '/privacy',
-  '/diagnostic',
-  '/results',
   '/unsubscribe?status=success',
-  '/diagnostic/fdi',
-  '/results/fdi',
   '/admin',
 ];
 
@@ -232,14 +229,14 @@ async function main() {
   let server = null;
 
   if (!EXTERNAL_BASE) {
-    console.log('› building (NEXT_PUBLIC_FDI_ENABLED=true, so the flagged routes are audited too)');
-    await run('npm', ['run', 'build'], { NEXT_PUBLIC_FDI_ENABLED: 'true' });
+    console.log('› building');
+    await run('npm', ['run', 'build']);
     console.log('› starting server');
     server = spawn('npm', ['run', 'start'], {
       stdio: 'ignore',
       shell: process.platform === 'win32',
       detached: process.platform !== 'win32',
-      env: { ...process.env, NEXT_PUBLIC_FDI_ENABLED: 'true', PORT: String(PORT) },
+      env: { ...process.env, PORT: String(PORT) },
     });
   }
 

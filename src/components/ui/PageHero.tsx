@@ -23,17 +23,16 @@ type PageHeroProps = {
   tone?: "white" | "light" | "tint";
   /** Eyebrow colour. Amber is the accent voice; blue is the default. */
   accent?: "brand" | "amber";
-  /** Ambient radials. On by default; Privacy and the flow turn them off. */
+  /** Ambient radials. On by default; Privacy turns them off. */
   orbs?: boolean;
   /**
    * The rotating spoke figure behind the copy. Off by default — it is a
-   * marketing device, and the diagnostic flow and admin are deliberately quiet.
+   * marketing device, and Privacy and admin are deliberately quiet.
    */
   spokeArc?: boolean;
   /**
    * Optional 3-up row of glass cards under the actions. A separate slot from
-   * `aside`: a route may use either, and the Diagnostic entry uses `aside` for
-   * the empty IndexScale.
+   * `aside`: a route may use either.
    */
   signals?: ReactNode[];
 };

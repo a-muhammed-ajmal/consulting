@@ -1,14 +1,85 @@
 # Product Specification
 
-**The Business Health Check and the Business Clarity Audit.**
+**The offer, and the retired Business Health Check kept as a historic record.**
 
-Document ID: PRODUCT · Version 1.0
+Document ID: PRODUCT · Version 1.1
 
 Governed by ANCHOR. Where this document and ANCHOR disagree, ANCHOR governs.
 
 ---
 
-# Part A — Business Health Check
+# The offer
+
+## O1. What is offered
+
+One simple offer. No stages and no menu.
+
+| Element | Wording |
+| :---- | :---- |
+| Public title | Business Consultant |
+| Positioning | I help SMEs build a successful and scalable business by implementing profitable & magnetic strategies, simple & sustainable AI-powered systems, and committed & competent teams. |
+| Offer | Helping SMEs build a successful and scalable business through the Three Core Pillars of Scalability — strategy, teams, systems and AI implementation |
+| Entry point | A conversation booked through /contact — Calendly, form, or WhatsApp |
+| Pricing | Not published. "Contact for pricing" |
+
+The positioning sentence is locked. Use it exactly.
+
+---
+
+## O2. The Three Core Pillars of Scalability
+
+The offer works across three integrated pillars, defined word for word in ANCHOR §10.3:
+
+| Pillar | Name |
+| :---- | :---- |
+| 1 | Committed & Competent Teams |
+| 2 | Simple & Sustainable AI Systems |
+| 3 | Profitable & Magnetic Strategies |
+
+The guiding principle, the intent shift, and every pillar component are defined in ANCHOR §10. This document does not restate them. The website reads them from one source, `src/lib/scalability.ts`.
+
+AI is added only after the process is clear. People review AI output and make the final decisions.
+
+---
+
+## O3. How we start
+
+| Step | What happens |
+| :---- | :---- |
+| 1 | Book a conversation |
+| 2 | Agree what to fix first |
+| 3 | Work across the pillars |
+
+The conversation is the entry point. It is not free consulting, an audit, or a diagnosis. Nothing has to be completed before it.
+
+---
+
+## O4. Pricing
+
+Pricing is never published. Public copy says exactly "Contact for pricing." No price, fee, stage, duration, or timeline appears on any public surface.
+
+---
+
+## O5. Claims
+
+Claim the mechanism, never an unsupported magnitude. No revenue, profit, or growth guarantees. No percentage or multiple claims without documented client evidence. No client logos, testimonials, case studies, or results sections until real evidence exists. Anonymize client references. Full rules in ANCHOR §12.
+
+---
+
+## O6. Current implementation status
+
+As of December 18, 2026, the website presents this offer: the Three Core Pillars of Scalability on Home and Services, one conversation entry point on /contact, and "Contact for pricing." The Business Health Check and the five-stage path are retired from every public page.
+
+---
+
+# Part A — Retired — historic instrument record
+
+The Business Health Check was the public founder-dependency self-report. It collected sessions until December 18, 2026, when it was removed from the website. It is kept here as the record that historic sessions resolve against.
+
+Historic Business Health Check data stays stored. Never delete, migrate, rescore, or edit a historic instrument version, session, Supabase table, row, or migration. `src/lib/fdi/`, its tests, and the protected admin views of historic sessions stay working.
+
+The frozen blocks below are kept word for word: the A1 scope line, the A6 band definitions, and the A10 limitation.
+
 
 ## A1. What it is
 
@@ -24,9 +95,9 @@ Mandatory scope line, wherever the offer name appears without its explanation:
 
 ---
 
-## A2. Active version set
+## A2. Last active version set
 
-Every new session created from `/diagnostic` records five stamps:
+Every session created from `/diagnostic` until December 18, 2026 recorded five stamps:
 
 | Stamp | Value |
 | :---- | :---- |
@@ -36,13 +107,15 @@ Every new session created from `/diagnostic` records five stamps:
 | Scoring model | FDI-SM-1.0 |
 | Band configuration | FDI-BC-1.0 |
 
-FDI-1.1 is the sole active version for new sessions. An unknown or mismatched version is rejected. It is never silently interpreted as FDI-1.1.
+FDI-1.1 was the last active version. No new sessions are created. An unknown or mismatched version is rejected. It is never silently interpreted as FDI-1.1.
 
 Stamps are stored on `public.fdi_sessions`. The version column is `diagnostic_version`; `instrument` holds the constant `FDI`, not the version.
 
 ---
 
 ## A3. The journey
+
+The journey as it ran until the instrument was retired.
 
 | Step | What happens |
 | :---- | :---- |
@@ -343,6 +416,8 @@ Every blank field records an explicit reason: `revenue_not_provided`, `team_size
 
 ## A10. Result page
 
+The result page as it ran until the instrument was retired. The public `/results` route now redirects to `/`.
+
 | Element | Content |
 | :---- | :---- |
 | Header | Eyebrow: Founder Dependency Index. Score: {score} / 100. Band label in full |
@@ -362,7 +437,7 @@ Every blank field records an explicit reason: `revenue_not_provided`, `team_size
 
 ## A11. Report email
 
-Sent through Resend the moment the founder submits the final screen.
+Sent through Resend the moment the founder submitted the final screen. No report email has been sent since the instrument was retired. The template stays with this record.
 
 | Element | Rule |
 | :---- | :---- |
@@ -408,7 +483,9 @@ No model, prompt, generative summary, or commercial-fit language may change the 
 
 ---
 
-# Part B — Business Clarity Audit
+# Part B — Retired — Business Clarity Audit record
+
+The Business Clarity Audit was the paid stage that followed the Business Health Check in the five-stage path. It was retired from public use on December 18, 2026, with the rest of that path. It is kept here as a record only. It is not offered, priced, or described on any public surface.
 
 ## B1. Purpose
 
@@ -569,10 +646,8 @@ Full rules in ANCHOR §12.
 
 ---
 
-## B13. Current implementation status
+## B13. Record status
 
-As of August 29, 2026, the Business Health Check is implemented and production-verified as the deterministic founder-dependency self-report defined in Part A. The active version rules, scoring, findings, qualification separation, and report behavior remain governed by the registered version set.
-
-The Business Clarity Audit is operational as the first paid diagnostic stage. Its commercial standard, evidence-sufficiency rule, symptom/cause/binding-constraint rule, immediate next-stage rule, standard proposal, Operating Conversation guide, standard report, delivery controls, onboarding templates, and fictional end-to-end workflow test are complete. The next priority is acquisition and real-client delivery, not further generic Audit design.
+Both records in Parts A and B are closed. As of December 18, 2026, the Business Health Check takes no new sessions, and neither the Business Health Check nor the Business Clarity Audit is offered publicly. The deterministic instrument code, its version stamps, and its stored sessions remain as described in Part A.
 
 END OF PRODUCT SPECIFICATION

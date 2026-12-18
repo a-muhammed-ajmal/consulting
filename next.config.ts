@@ -29,6 +29,18 @@ const securityHeaders = [
 ];
 
 /**
+ * The retired Business Health Check routes. Old LinkedIn posts and emails still link to
+ * /diagnostic, so each one returns a permanent 308 to the home page rather than a 404.
+ * Historic sessions stay readable in /admin; only the public pages are gone.
+ */
+export const RETIRED_ROUTE_REDIRECTS = [
+  { source: '/diagnostic', destination: '/', permanent: true },
+  { source: '/diagnostic/fdi', destination: '/', permanent: true },
+  { source: '/results', destination: '/', permanent: true },
+  { source: '/results/fdi', destination: '/', permanent: true },
+] as const;
+
+/**
  * Build-time guard for the booking link.
  *
  * Next loads .env* files before evaluating this config, so this runs on every
@@ -55,6 +67,9 @@ export default function nextConfig(phase: string): NextConfig {
   return {
     async headers() {
       return [{ source: '/:path*', headers: securityHeaders }];
+    },
+    async redirects() {
+      return RETIRED_ROUTE_REDIRECTS.map((redirect) => ({ ...redirect }));
     },
   };
 }

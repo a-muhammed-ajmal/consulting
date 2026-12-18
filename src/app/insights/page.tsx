@@ -1,10 +1,9 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { ConversationCTABand } from '@/components/layout/ConversationCta';
 import { NewsletterForm } from '@/components/newsletter/NewsletterForm';
-import { Button } from '@/components/ui/Button';
 import { CardGrid, CardGridItem } from '@/components/ui/CardGrid';
 import { Chip } from '@/components/ui/Chip';
-import { CTABand } from '@/components/ui/CTABand';
 import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Section';
 import { Surface, SectionHeader } from '@/components/ui/Surface';
@@ -15,7 +14,7 @@ import { ARTICLES, CATEGORIES, getReadingTime, type Article } from '@/lib/articl
 export const metadata = pageMetadata({
   title: 'Insights for Founder-Led UAE SMEs | Muhammed Ajmal Consulting',
   absoluteTitle: true,
-  description: 'Practical insights on founder dependency, operating systems, ownership, visibility, and applied AI for founder-led UAE SMEs.',
+  description: 'Practical insight on building a successful and scalable business: committed & competent teams, simple & sustainable AI systems, and profitable & magnetic strategies.',
   path: '/insights',
 });
 
@@ -92,7 +91,7 @@ export default function InsightsPage() {
       <PageHero
         eyebrow="Practical thinking"
         title="Insights"
-        lead="Practical insight on founder dependency, stronger operating systems, and applied AI for founder-led UAE SMEs."
+        lead="Practical insight on building a successful and scalable business — teams, systems, AI implementation, and strategy."
       />
 
       {/*
@@ -169,20 +168,7 @@ export default function InsightsPage() {
         </div>
       </Section>
 
-      <CTABand
-        eyebrow="Start with clarity"
-        title="Reading is a start. Measuring is better."
-        body="The Business Health Check returns your Founder Dependency Index across decision speed, execution consistency, and operational visibility."
-        actions={
-          <Button href="/diagnostic" variant="accent">
-            Start the Business Health Check
-            {/* WEB §5 fixes the label including the arrow. The icon is decorative,
-                so the glyph is restated here for the accessible name only. */}
-            <span className="sr-only"> →</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Button>
-        }
-      />
+      <ConversationCTABand eyebrow="Next step" title="Reading is a start. A conversation is better." />
     </>
   );
 }

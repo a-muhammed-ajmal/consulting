@@ -57,7 +57,7 @@ export default async function AdminFdiPage() {
     <div className="min-h-screen bg-canvas-light">
       <nav className="border-b border-line bg-white text-ink px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-4"><Link href="/admin/leads" className="text-xs text-muted hover:text-brand-ink">← Legacy leads</Link><span className="flex items-center gap-2 font-heading font-bold text-[length:var(--step-0)]"><BrandMark className="h-7 w-7" />FDI Consultant Workspace</span></div>
-        <div className="flex items-center gap-4"><Link href="/diagnostic?testMode=true" className="text-xs text-brand-ink hover:text-brand">Start Test Mode</Link><AdminSignOut /></div>
+        <div className="flex items-center gap-4"><AdminSignOut /></div>
       </nav>
       <section className="max-w-7xl mx-auto px-4 py-8">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4"><div><p className="eyebrow text-brand-ink">Founder Dependency Index</p><h1 className="font-heading font-extrabold text-ink text-[length:var(--step-3)] mt-2">FDI sessions</h1><p className="font-body text-[length:var(--step-0)] text-muted mt-2">Live and test records are separated. BHC qualification is consultant-only and separate from acquisition-sector priority.</p></div></div>

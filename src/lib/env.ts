@@ -16,7 +16,7 @@
  */
 
 import { resolveCalendlyLink } from "./calendly";
-import { resolveWhatsAppAuditLink } from "./whatsapp";
+import { resolveWhatsAppLink } from "./whatsapp";
 
 /**
  * The practice's Calendly booking URL. Guaranteed to be a valid https://calendly.com URL
@@ -34,7 +34,7 @@ export const CALENDLY_LINK = resolveCalendlyLink(
  * Optional direct-message route for people who want to ask a question before
  * booking. It is omitted from the UI until the business WhatsApp number is configured.
  */
-export const WHATSAPP_AUDIT_LINK = resolveWhatsAppAuditLink(
+export const WHATSAPP_LINK = resolveWhatsAppLink(
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER,
 );
 

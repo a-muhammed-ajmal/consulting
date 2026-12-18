@@ -2,14 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight } from "lucide-react";
 import { NewsletterForm } from "@/components/newsletter/NewsletterForm";
-import { Button } from "@/components/ui/Button";
 import { BrandLockup } from "@/components/layout/BrandLogo";
+import { BookConversationButton } from "@/components/layout/ConversationCta";
 
 const links = [
-  { href: "/#founder-trap", label: "Founder Trap" },
-  { href: "/services", label: "How It Works" },
+  { href: "/#pillars", label: "Approach" },
+  { href: "/services", label: "Services" },
   { href: "/insights", label: "Insights" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -19,9 +18,8 @@ const links = [
 export function Footer() {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith("/admin");
-  const isDiagnostic = pathname?.startsWith("/diagnostic");
 
-  if (isAdmin || isDiagnostic) return null;
+  if (isAdmin) return null;
 
   return (
     <footer className="relative overflow-hidden border-t border-line bg-canvas-light px-6 py-14 text-ink">
@@ -50,7 +48,7 @@ export function Footer() {
             {/* WEB §5 fixes this descriptor word for word, including the location
                 clause. It is one sentence, not a descriptor plus a city line. */}
             <p className="mt-4 max-w-xs font-body text-[length:var(--step-0)] leading-relaxed text-muted">
-              Business Operations & Growth Consulting for founder-led UAE SMEs, based in Dubai, United Arab Emirates.
+              Helping SMEs build a successful and scalable business — based in Dubai, United Arab Emirates.
             </p>
           </div>
 
@@ -74,16 +72,7 @@ export function Footer() {
 
           <div className="md:col-span-4">
             <p className="mb-3 font-heading text-xs font-semibold uppercase text-brand-ink">Start here</p>
-            <Button href="/diagnostic">
-              Start the Business Health Check
-              {/* WEB §5 fixes the label including the arrow. The icon is decorative,
-                  so the glyph is restated here for the accessible name only. */}
-              <span className="sr-only"> →</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Button>
-            <p className="mt-3 font-body text-xs text-muted">
-              Free. Private. A focused founder-dependency self-report.
-            </p>
+            <BookConversationButton />
           </div>
         </div>
 

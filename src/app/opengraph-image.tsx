@@ -8,7 +8,7 @@ import { join } from 'node:path';
 // (--color-brand #0066FF, --color-accent #FFCC00, --color-ink #000033,
 //  --color-muted #475569, --color-brand-tint #E6F0FF).
 
-export const alt = 'Muhammed Ajmal · Business Operations & Growth Consultant';
+export const alt = 'Muhammed Ajmal · Business Consultant';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -58,14 +58,14 @@ export default async function OpengraphImage() {
             letterSpacing: '-2px',
           }}
         >
-          Build a business that grows beyond the founder.
+          Build a successful and scalable business.
         </div>
 
         {/* Footer */}
         <div style={{ display: 'flex', alignItems: 'center' }}>
           <div style={{ width: 48, height: 4, background: '#0066FF', marginRight: 20 }} />
           <span style={{ color: '#475569', fontSize: 24, fontWeight: 600 }}>
-            Business Operations &amp; Growth Consultant · Dubai, UAE
+            Business Consultant · Dubai, UAE
           </span>
         </div>
       </div>

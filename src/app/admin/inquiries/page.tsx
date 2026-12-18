@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { requireAdminAuth } from '@/lib/adminAuth';
 import { createAdminClient } from '@/lib/supabase/server';
-import { inquiryTypeLabel } from '@/lib/contact/inquiry-types';
+import { inquiryTypeLabel } from '@/lib/contact/inquiry-labels';
 import { BrandMark } from '@/components/layout/BrandLogo';
 import { AdminSignOut } from '@/components/admin/AdminSignOut';
 

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
  * Form control primitives.
  *
  * Two near-identical field recipes had drifted apart in `ContactForm` and
- * `FdiDiagnosticFlow`; this is the single one. Font size is deliberately not
+ * the retired quiz flow; this is the single one. Font size is deliberately not
  * set here — `globals.css` pins `input, select, textarea` to 16px unlayered,
  * which outranks any Tailwind utility and is what stops iOS zooming the
  * viewport on focus.

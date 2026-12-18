@@ -4,8 +4,8 @@ ID, never by filename. The register is closed at four.
 
 | ID | File | Governs |
 | :---- | :---- | :---- |
-| ANCHOR | `docs/ANCHOR.md` | Positioning, clients, sectors, commercial path, the four frameworks, claims. **Locked — never edit.** |
-| PRODUCT | `docs/PRODUCT.md` | Business Health Check, the instrument, Business Clarity Audit |
+| ANCHOR | `docs/ANCHOR.md` | Positioning, clients, sectors, the offer, the Three Core Pillars of Scalability, claims. **Locked — never edit.** |
+| PRODUCT | `docs/PRODUCT.md` | The offer, and the retired Business Health Check instrument kept as a historic record |
 | WEB | `docs/WEBSITE.md` | Public routes, navigation, pages, publishing |
 | DESIGN | `.claude/skills/frontend-design/SKILL.md` | Colors, typography, components, accessibility |
 

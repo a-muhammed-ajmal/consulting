@@ -16,7 +16,7 @@ export const AUTHOR_HEADSHOT = {
   src: "/images/muhammed-ajmal.jpg",
   width: 1440,
   height: 1440,
-  alt: "Muhammed Ajmal, Business Operations and Growth Consultant, Dubai",
+  alt: "Muhammed Ajmal, Business Consultant, Dubai",
 } as const;
 
 /** Absolute form — schema.org image fields must not be relative. */
@@ -33,7 +33,7 @@ interface PageMetadataOptions {
   type?: "website" | "article";
   /** Override the og/twitter title. Defaults to the branded title. */
   ogTitle?: string;
-  /** Set false on pages that should not be indexed (e.g. results, admin). */
+  /** Set false on pages that should not be indexed (e.g. admin). */
   index?: boolean;
 }
 

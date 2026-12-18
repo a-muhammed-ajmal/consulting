@@ -16,8 +16,9 @@
  * extractor stops matching, it throws rather than asserting against an empty
  * expectation that would pass silently.
  *
- * WEB governs the footer descriptor. PRODUCT governs the diagnostic, the result
- * page, and the report email.
+ * WEB governs the footer descriptor, the positioning statement, the WhatsApp
+ * prefill, and the inquiry reasons. PRODUCT governs the historic report email
+ * kept with the retired instrument record.
  */
 
 import { readFileSync } from 'node:fs';
@@ -26,6 +27,9 @@ import { join } from 'node:path';
 import { FDI_1_1_CONFIG } from './fdi/config';
 import { bandFor } from './fdi/bands';
 import { renderPresentation } from './fdi/report';
+import { INQUIRY_TYPES } from './contact/inquiry-types';
+import { POSITIONING } from './scalability';
+import { WHATSAPP_MESSAGE } from './whatsapp';
 
 const ROOT = process.cwd();
 
@@ -37,10 +41,7 @@ const WEB = read('docs', 'WEBSITE.md');
 const PRODUCT = read('docs', 'PRODUCT.md');
 
 const footerSource = read('src', 'components', 'layout', 'Footer.tsx');
-const flowSource = read('src', 'components', 'fdi', 'FdiDiagnosticFlow.tsx');
-const resultsSource = read('src', 'components', 'fdi', 'FdiResults.tsx');
 const emailSource = read('src', 'lib', 'email', 'templates', 'FdiReport.tsx');
-const submitSource = read('src', 'app', 'api', 'fdi', 'submit', 'route.ts');
 
 // ─────────────────────────────────────────────────────────────────────────────
 // READING THE DOCUMENTS
@@ -73,35 +74,6 @@ function requireCapture(pattern: RegExp, corpus: string, what: string): string {
 }
 
 /**
- * Reads the data rows of the markdown table that follows `heading`.
- *
- * The `:----` separator is the boundary: everything before it is the header,
- * everything after it until the first non-table line is data. Keying off the
- * separator rather than a row count is what stops a header being read as data.
- */
-function tableRows(corpus: string, heading: string, columns: number): string[][] {
-  const start = corpus.indexOf(heading);
-  if (start === -1) throw new Error(`Could not find "${heading}" in the governing document.`);
-  const rows: string[][] = [];
-  let pastSeparator = false;
-  for (const line of corpus.slice(start + heading.length).split('\n')) {
-    if (!line.startsWith('|')) {
-      if (pastSeparator && rows.length > 0) break;
-      continue;
-    }
-    const cells = line.split('|').slice(1, -1).map(normalise);
-    if (cells.length === columns && cells.every((cell) => /^:?-+:?$/.test(cell))) {
-      pastSeparator = true;
-      continue;
-    }
-    if (!pastSeparator || cells.length !== columns) continue;
-    rows.push(cells);
-  }
-  if (rows.length === 0) throw new Error(`No rows found under "${heading}".`);
-  return rows;
-}
-
-/**
  * Strips JSX tags without inserting a separator, so `our <a …>Privacy Policy</a>.`
  * reads back as `our Privacy Policy.` with the period still attached.
  */
@@ -131,47 +103,52 @@ describe('WEB §5 — the footer descriptor', () => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// PRODUCT §A3 — DIAGNOSTIC INTRO
+// WEB §2 — POSITIONING, §5 — WHATSAPP, §8 — INQUIRY REASONS
 // ─────────────────────────────────────────────────────────────────────────────
 
-describe('PRODUCT §A3 — the three intro cards', () => {
-  const cards = tableRows(PRODUCT, '### Intro screen cards', 2);
+describe('WEB §2 — the locked positioning statement', () => {
+  const positioning = requireCapture(
+    /Positioning statement, used exactly: \*([^*]+)\*/,
+    WEB,
+    'the positioning statement',
+  );
 
-  it('reads all three from the document', () => {
-    expect(cards).toHaveLength(3);
+  it('is the sentence every page reads from the shared source', () => {
+    expect(normalise(POSITIONING)).toBe(positioning);
+  });
+});
+
+describe('WEB §5 — the WhatsApp prefill', () => {
+  const prefill = requireCapture(
+    /Its prefilled message is exactly: \*([^*]+)\*/,
+    WEB,
+    'the WhatsApp prefill',
+  );
+
+  it('is the message the link actually carries', () => {
+    expect(normalise(WHATSAPP_MESSAGE)).toBe(prefill);
+  });
+});
+
+describe('WEB §8 — the four inquiry reasons', () => {
+  const block = requireCapture(
+    /four reasons for contact:\s*\n\n((?:- [^\n]+\n)+)/,
+    WEB,
+    'the inquiry reasons',
+  );
+  const reasons = block.split(/\s*- /).map((reason) => reason.trim()).filter(Boolean);
+
+  it('reads four reasons from the document', () => {
+    expect(reasons).toHaveLength(4);
   });
 
-  it.each(cards)('card "%s" carries its documented line exactly', (title, line) => {
-    // Asserted as the quoted literal so a trailing period cannot slip back in.
-    expect(flowSource).toContain(`'${title}', '${line}'`);
+  it('matches the form, in order', () => {
+    expect(INQUIRY_TYPES.map((type) => type.label)).toEqual(reasons);
   });
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// PRODUCT §A9 — FINAL SCREEN
-// ─────────────────────────────────────────────────────────────────────────────
-
-describe('PRODUCT §A9 — the final screen', () => {
-  const fields = tableRows(PRODUCT, '| Field | Status | Label |', 3);
-
-  it('reads all eight fields from the document', () => {
-    expect(fields).toHaveLength(8);
-    expect(fields.filter(([, status]) => status === 'Required')).toHaveLength(4);
-    expect(fields.filter(([, status]) => status === 'Optional')).toHaveLength(4);
-  });
-
-  it.each(fields)('%s renders the documented label', (_field, _status, label) => {
-    expect(flowSource).toContain(`>${label}</label>`);
-  });
-
-  it('carries the documented privacy footer line, comma included', () => {
-    const footerLine = requireCapture(/Footer line: \*([^*]+)\*/, PRODUCT, 'the §A9 footer line');
-    expect(visibleText(flowSource)).toContain(footerLine);
-  });
-});
-
-// ─────────────────────────────────────────────────────────────────────────────
-// PRODUCT §A10 — RESULT PAGE
+// PRODUCT §A10 — THE HISTORIC REPORT EMAIL
 // ─────────────────────────────────────────────────────────────────────────────
 
 describe('PRODUCT §A10 — the limitation', () => {
@@ -181,19 +158,12 @@ describe('PRODUCT §A10 — the limitation', () => {
     'the §A10 limitation',
   );
 
-  it('is the string the active instrument actually carries', () => {
+  it('is the string the instrument actually carries', () => {
     expect(normalise(FDI_1_1_CONFIG.limitationCopy)).toBe(limitation);
   });
 
-  it('is rendered on the result page and in the report email', () => {
-    expect(resultsSource).toContain('{report.limitation}');
+  it('is rendered in the historic report email before its next step', () => {
     expect(emailSource).toContain('{report.limitation}');
-  });
-
-  it('precedes the next step on both surfaces, as §A10 orders it', () => {
-    expect(resultsSource.indexOf('{report.limitation}')).toBeLessThan(
-      resultsSource.indexOf('Next step: Business Clarity Audit'),
-    );
     expect(emailSource.indexOf('{report.limitation}')).toBeLessThan(
       emailSource.indexOf('Discuss a Business Clarity Audit'),
     );
@@ -201,15 +171,11 @@ describe('PRODUCT §A10 — the limitation', () => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// PRODUCT §A11 — REPORT EMAIL
+// PRODUCT §A11 — REPORT EMAIL SUBJECT
 // ─────────────────────────────────────────────────────────────────────────────
 
 describe('PRODUCT §A11 — the report email subject', () => {
   const format = requireCapture(/\n\| Subject \| ([^|]+) \|/, PRODUCT, 'the §A11 subject format');
-
-  it('builds from the instrument template rather than a local concatenation', () => {
-    expect(submitSource).toContain('subject: `Your ${report.index.presentation}`');
-  });
 
   it.each(FDI_1_1_CONFIG.bands.map((band) => band.minInclusive))(
     'renders the documented format at a score of %i',

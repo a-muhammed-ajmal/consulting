@@ -55,7 +55,7 @@ Where an engineering file describes product behavior, it points to the Document 
 
 **Two defects in `AGENTS.md` were fixed on 2026-08-24. Neither may return:**
 
-- The architecture map must label `lib/scoring.ts` and `lib/questions.ts` as **retired** — both belong to the ten-question diagnostic. Verified: `scoring.ts` survives only for `DIMENSION_META` in the admin historic-lead view, and nothing imports `questions.ts` at all. `lib/fdi/` is the active path.
+- The architecture map must label `lib/scoring.ts` and `lib/questions.ts` as **retired** — both belong to the ten-question diagnostic. Verified: `scoring.ts` survives only for `DIMENSION_META` in the admin historic-lead view, and nothing imports `questions.ts` at all. `lib/fdi/` is the retired public instrument, kept as the historic record that stored sessions resolve against.
 - The Design System section must stay a pointer to DESIGN plus a one-line identity statement. It must never again reproduce the token table, the type scale, or the utility class list.
 
 ---

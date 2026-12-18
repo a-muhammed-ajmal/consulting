@@ -1,18 +1,18 @@
 /**
- * Builds an optional click-to-chat link for the Business Clarity Audit.
+ * Builds an optional click-to-chat link for booking a conversation.
  *
  * The number is intentionally supplied through a public environment variable rather
  * than embedded in source. A WhatsApp link is safe to expose, but the business must
- * explicitly choose the number that receives qualified audit enquiries.
+ * explicitly choose the number that receives these messages.
  */
-export const AUDIT_WHATSAPP_MESSAGE =
-  'Hello Muhammed, I have completed the Business Health Check and would like to discuss a Business Clarity Audit.';
+export const WHATSAPP_MESSAGE =
+  "Hi Ajmal, I'd like to talk about building a successful and scalable business.";
 
 /**
  * Returns null when WhatsApp has not been configured, so Calendly remains a fully
  * working standalone conversion path. Any configured value must be an E.164 number.
  */
-export function resolveWhatsAppAuditLink(raw: string | undefined | null): string | null {
+export function resolveWhatsAppLink(raw: string | undefined | null): string | null {
   if (!raw || raw.trim() === '' || raw.trim() === 'undefined') return null;
 
   const phone = raw.trim().replace(/[()\s+-]/g, '');
@@ -22,5 +22,5 @@ export function resolveWhatsAppAuditLink(raw: string | undefined | null): string
     );
   }
 
-  return `https://wa.me/${phone}?text=${encodeURIComponent(AUDIT_WHATSAPP_MESSAGE)}`;
+  return `https://wa.me/${phone}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 }

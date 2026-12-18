@@ -7,8 +7,12 @@
  * live here rather than being duplicated across the form, the route, and the
  * template.
  *
- * WEB §6 — these are inquiry categories, not an offer menu. A visitor may ask
- * about the Business Clarity Audit without having been offered it.
+ * WEB §8 Contact — the three pillars plus "Something else". These are reasons
+ * for getting in touch, not an offer menu.
+ *
+ * This module is imported by the client form, so it carries the active values
+ * only. Labels for retired values live in `inquiry-labels.ts`, which only
+ * server code imports.
  */
 
 export interface InquiryType {
@@ -17,23 +21,12 @@ export interface InquiryType {
 }
 
 export const INQUIRY_TYPES: readonly InquiryType[] = [
-  { value: 'health-check-followup', label: 'Following up on my Business Health Check result' },
-  { value: 'clarity-audit-question', label: 'A question about the Business Clarity Audit' },
-  { value: 'operating-question', label: 'A specific operating question' },
+  { value: 'teams', label: 'Committed & Competent Teams' },
+  { value: 'ai-systems', label: 'Simple & Sustainable AI Systems' },
+  { value: 'strategies', label: 'Profitable & Magnetic Strategies' },
   { value: 'other', label: 'Something else' },
 ];
 
 export function isInquiryTypeValue(value: string): boolean {
   return INQUIRY_TYPES.some((type) => type.value === value);
-}
-
-/**
- * Historic rows may carry slugs from the retired six-service list. New public
- * submissions are restricted to the active values above, but an unknown value
- * can still appear when an historic row is rendered.
- * It falls back to the raw stored value rather than throwing or showing blank —
- * a subject line reading the slug is still better than one reading "undefined".
- */
-export function inquiryTypeLabel(value: string): string {
-  return INQUIRY_TYPES.find((type) => type.value === value)?.label ?? value;
 }

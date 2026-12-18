@@ -8,7 +8,7 @@ import { Chip } from "@/components/ui/Chip";
  * -50%, so the second copy arrives where the first began and the loop has no
  * visible seam. Only the first copy is exposed to assistive tech.
  *
- * Home and Diagnostic only, per frontend.md §2.2.
+ * Home only, per frontend.md §2.2. Not mounted in the current release.
  */
 export function TrustMarquee({ items }: { items: ReactNode[] }) {
   return (

@@ -31,15 +31,15 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.muhammedajmal.com"),
   title: {
     default:
-      "Muhammed Ajmal Consulting | Business Operations & Growth Consultant",
+      "Muhammed Ajmal Consulting | Business Consultant",
     template: "%s | Muhammed Ajmal Consulting",
   },
   description:
-    "Business operations and growth consulting for founder-led UAE SMEs. Build systems, ownership, visibility, and consistent execution that reduce founder dependency.",
+    "Business Consultant in Dubai helping SMEs build a successful and scalable business through profitable & magnetic strategies, simple & sustainable AI-powered systems, and committed & competent teams.",
   openGraph: {
-    title: "Build a business that grows beyond the founder | Muhammed Ajmal Consulting",
+    title: "Build a successful and scalable business | Muhammed Ajmal Consulting",
     description:
-      "Business operations and growth consulting for founder-led UAE SMEs.",
+      "Helping SMEs build a successful and scalable business through strategy, teams, systems and AI implementation.",
     url: "https://www.muhammedajmal.com",
     siteName: SITE_NAME,
     type: "website",

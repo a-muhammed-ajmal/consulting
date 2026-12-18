@@ -2,7 +2,7 @@
 
 **The public website specification for Muhammed Ajmal Consulting.**
 
-Document ID: WEB · Version 1.0
+Document ID: WEB · Version 1.1
 
 ## 1. Governing authority
 
@@ -11,13 +11,12 @@ decisions conflict:
 
 1.  Explicit approved owner direction for the current release.
 
-2.  ANCHOR — positioning, commercial path, framework register, claims
-    governance.
+2.  ANCHOR — positioning, offer, framework register, claims governance.
 
 3.  WEB — this document, for the public website.
 
-4.  PRODUCT — the Business Health Check instrument and the Business
-    Clarity Audit.
+4.  PRODUCT — the offer, and the retired Business Health Check kept as a
+    historic instrument record.
 
 5.  DESIGN — colors, typography, components, accessibility.
 
@@ -32,24 +31,25 @@ framework and never appears in public copy.
 
 ## 2. Purpose and positioning
 
-Muhammed Ajmal is a Business Operations & Growth Consultant based in
-Dubai, United Arab Emirates.
+Muhammed Ajmal is a Business Consultant based in Dubai, United Arab
+Emirates.
 
-The site helps founder-led UAE SMEs understand founder dependency, start
-with a focused self-report, and move through one evidence-led commercial
-path when there is a real operating need.
+The site helps SMEs understand what a successful and scalable business
+needs, and invites a conversation when there is a real need.
 
-Positioning statement: *Muhammed Ajmal Consulting helps founder-led UAE
-SMEs build successful, scalable businesses by reducing founder
-dependency through stronger systems, clearer ownership, useful
-visibility, and consistent execution.*
+Positioning statement, used exactly: *I help SMEs build a successful and
+scalable business by implementing profitable & magnetic strategies,
+simple & sustainable AI-powered systems, and committed & competent
+teams.*
 
 The public promise is the mechanism, not a guaranteed result. The site
-must not promise revenue, profit, percentage improvement, guaranteed
-growth, or that growth can be made predictable.
+must not promise revenue, profit, percentage improvement, or guaranteed
+growth. "Grows predictably" appears only as part of the stated core
+objective in ANCHOR §9, never as a promise.
 
-Applied AI is an enabler used after the underlying work is understood.
-It is never the lead offer and never a substitute for process design.
+Applied AI is part of the second pillar and is added only after the
+process is clear. People review AI output and make the final decisions.
+It is never a substitute for process design.
 
 The primary audience is founder-led UAE businesses that can approve
 operating changes through a founder decision-maker and sit broadly
@@ -59,23 +59,23 @@ guarantee or an exclusionary claim.
 
 ## 3. Public intellectual property
 
-The site may present exactly four frameworks, defined in ANCHOR §10:
+The site presents one framework: the **Three Core Pillars of
+Scalability** with its guiding principle, defined in ANCHOR §10.
 
-- **Founder Trap** — the observable pattern in which too much work,
-  knowledge, and growth rely on the founder.
+- **Committed & Competent Teams**
+- **Simple & Sustainable AI Systems**
+- **Profitable & Magnetic Strategies**
 
-- **Founder Dependency Index** — the 0–100 measure of reported founder
-  dependency returned through the Business Health Check.
+Guiding principle: Owner-driven → System-driven → Team-enabled, then
+Strategy → Systems → Execution.
 
-- **Growth Formula** — Vision → Strategy → Systems → People → Execution
-  → Accountability.
+Pillar names, component names, and their wording come from ANCHOR §10
+only. The site reads them from one source, `src/lib/scalability.ts`, so
+a page cannot drift from another.
 
-- **Strategic Growth Architecture** — Founder → Team → Systems →
-  Automation → Data → Scale.
-
-The Business Health Check and every paid offer are offers, not
-frameworks. Strategy, systems, people, and applied AI are areas of work,
-not framework names.
+The four frameworks retired on December 18, 2026 never appear in public
+copy. Offers are not frameworks. Strategy, systems, people, and applied
+AI are areas of work, not framework names.
 
 ## 4. Route register
 
@@ -83,10 +83,8 @@ not framework names.
 |-----------------------------|--------------------------------------------------------------------|
 | /                           | Home                                                               |
 | /about                      | Muhammed Ajmal and the delivery approach                           |
-| /services                   | The single commercial path                                         |
-| /diagnostic                 | The Business Health Check                                          |
-| /results                    | The browser-private result for a completed Business Health Check   |
-| /contact                    | Inquiry form and Operating Conversation booking                    |
+| /services                   | The Three Core Pillars of Scalability and how we start             |
+| /contact                    | Inquiry form, conversation booking, and WhatsApp                   |
 | /insights                   | Articles index                                                     |
 | /insights/\[slug\]          | Individual article                                                 |
 | /insights/category/\[slug\] | Category-filtered index                                            |
@@ -94,15 +92,17 @@ not framework names.
 | /unsubscribe                | Newsletter unsubscribe confirmation                                |
 | /admin                      | Protected internal administration — not a public marketing surface |
 
-Two aliases exist and return HTTP 308:
+Four retired paths return HTTP 308 to `/`:
 
-| **Alias**       | **Canonical** |
+| **Retired path** | **Redirects to** |
 |-----------------|---------------|
-| `/diagnostic/fdi` | `/diagnostic` |
-| `/results/fdi` | `/results` |
+| `/diagnostic` | `/` |
+| `/diagnostic/fdi` | `/` |
+| `/results` | `/` |
+| `/results/fdi` | `/` |
 
-Alias layouts are noindex. They are not alternate public pages. Public
-components link to the canonical route directly.
+The redirects are permanent and live in `next.config.ts`. No retired path
+is in the sitemap, and no public component links to one.
 
 One fallback exists and is not a route:
 
@@ -113,30 +113,26 @@ One fallback exists and is not a route:
 
 The fallback is noindex, absent from the sitemap, and absent from navigation. It is not a landing surface: it carries no offer, no lead capture, and no claim. It returns the visitor to a registered route.
 
-The public site exposes no /api/submit route, no feature-flag fallback,
-and no AI-generated report path. Protected administrative access to
-stored lead data remains available.
+The public site exposes no quiz API, no /api/submit route, no
+feature-flag fallback, and no AI-generated report path. Protected
+administrative access to stored historic records remains available.
 
 ## 5. Navigation, footer, and calls to action
 
-Main navigation contains exactly: Founder Trap (/#founder-trap), How It
-Works (/services), Insights (/insights), About (/about), Contact
-(/contact).
+Main navigation contains exactly: Approach (/#pillars), Services
+(/services), Insights (/insights), About (/about), Contact (/contact).
 
-The single primary navigation CTA label is exactly **Start the Business Health Check →** and its destination is /diagnostic. The visual button
-may render the arrow glyph; its accessible name retains the complete
-label. Desktop and mobile use identical wording. The `/results` route is
-the deliberate exception: once a founder is already viewing a completed
-result, the navigation CTA is hidden on both desktop and mobile so the
-result handoff is not interrupted.
+The single primary CTA label is exactly **Book a Conversation →** and its
+destination is /contact. The visual button may render the arrow glyph;
+its accessible name retains the complete label. Desktop and mobile use
+identical wording on every public route.
 
 The site renders no fixed or sticky CTA bar at any viewport width. Calls
 to action stay inside the normal document flow on desktop, tablet, and
 mobile.
 
-The footer repeats the core navigation, Privacy, the Business Health
-Check CTA, and this descriptor: *Business Operations & Growth Consulting
-for founder-led UAE SMEs, based in Dubai, United Arab Emirates.*
+The footer repeats the core navigation, Privacy, the Book a Conversation
+CTA, and this descriptor: *Helping SMEs build a successful and scalable business — based in Dubai, United Arab Emirates.*
 
 The footer newsletter is factual and opt-in. It must not imply a
 delivery frequency or content volume that has not been approved. A new
@@ -148,185 +144,109 @@ address sends the subscriber confirmation again. Re-submitting an address
 that is already actively subscribed succeeds without sending either email
 again.
 
-The post-result CTA is exactly **Discuss a Business Clarity Audit** and
-links to the configured Calendly booking URL. Where a business WhatsApp
-number is configured, **Message on WhatsApp** may appear as a secondary
-prefilled inquiry link.
+Where a business WhatsApp number is configured, **Message on WhatsApp**
+may appear as a secondary link. Its prefilled message is exactly: *Hi
+Ajmal, I'd like to talk about building a successful and scalable
+business.*
 
-Neither result CTA sends a completed founder to /contact, restarts the
-check, or requires an AI report.
-
-**Operating Conversation.** The configured Calendly event is named
-**Operating Conversation**. It is a short pre-Audit conversation that may
-lead to the Business Clarity Audit; it is not the Audit itself and does
-not diagnose root cause or determine the binding constraint. Its public
-description directs founders to complete the Business Health Check first
-and states that the conversation discusses reported symptoms and context,
-not diagnosis. The public booking control uses the configured event at
+**Conversation booking.** The booking control on /contact opens the
+configured Calendly event at
 `https://calendly.com/muhammed-ajmal-consulting/operating-conversation`.
+It is a conversation to agree what to fix first. It is not free
+consulting, an audit, or a diagnosis. The event's own description is
+edited in Calendly, outside this repository, and must not direct anyone
+to the retired Business Health Check.
 
-## 6. The commercial path on the site
+## 6. The offer on the site
 
-The public path is a required sequence, not a menu. Stage definitions
-live in ANCHOR §8.
+One simple offer. No stages and no menu. The offer is defined in
+ANCHOR §8 and PRODUCT.
 
-1.  **Business Health Check** — a free founder-dependency self-report
-    returning the Founder Dependency Index.
+How we start:
 
-2.  **Business Clarity Audit** — an operating audit testing reported
-    patterns against operating evidence.
+1.  **Book a conversation.**
 
-3.  **Focused Improvement Sprint** — a tightly scoped improvement
-    addressing the binding constraint.
+2.  **Agree what to fix first.**
 
-4.  **Business System Build** — the broader operating-system build where
-    evidence supports it.
+3.  **Work across the pillars.**
 
-5.  **Growth Partner Retainer** — ongoing operating support once
-    foundations are in place.
+Pricing is never published. Public copy says exactly **Contact for
+pricing.** No stage names, prices, fees, durations, or timelines appear
+on any public page.
 
-The Business Clarity Audit is not a statutory, financial, tax,
-compliance, or legal audit. It examines operating evidence: records,
-workflows, dashboards, decision samples, SOPs, roles, and rework.
+## 7. Retired public routes
 
-## 7. The Business Health Check on the site
+The Business Health Check, its result pages, and its public API were
+removed from the site on December 18, 2026. Section 4 lists the four
+retired paths and their redirects.
 
-The Business Health Check is the customer-facing entry offer. It is a
-focused founder-dependency self-report, not a broad financial, tax,
-legal, compliance, or whole-business assessment.
+Historic Business Health Check data stays stored. The instrument code
+in `src/lib/fdi/`, its tests, and the protected admin views of historic
+sessions remain working. PRODUCT holds the instrument as a historic
+record. No historic version, session, table, row, or migration is
+deleted, migrated, rescored, or edited.
 
-It asks 12 questions, four each across Decision Speed, Execution
-Consistency, and Operational Visibility. It returns a Founder Dependency
-Index out of 100, one 0–100 component score per operating area,
-deterministic findings drawn from the respondent's answers, and a direct
-next step.
-
-The instrument, question wording, scoring, bands, findings,
-qualification, and report email are defined in PRODUCT. This document
-does not restate them.
-
-Two rules bind the public presentation:
-
-- Scores display on the 0–100 scale. Never as a percentage, and never
-  with a % symbol near the index.
-
-- A high index is the adverse result. Band labels must never read as
-  praise.
-
-Required limitation, reproduced word for word wherever a result appears:
-
-> This result is based on founder self-report. It identifies where
-> dependency appears. It does not prove why it exists, the operational
-> root cause, the single binding constraint, or what intervention will
-> fix it.
-
-The results page is reached directly at /results after a successful
-submission. It reads the deterministic report stored in the current
-browser session. Where no valid browser report is present, it directs
-the visitor to start a new Business Health Check. It never reconstructs
-a report from a different session.
+Privacy discloses the historic data in the past tense: what was
+collected, that collection ended on December 18, 2026, and the
+retention schedule that still applies to it.
 
 ## 8. Page requirements
 
 ### Home — /
 
-Reading order: hero · Growth Formula · Founder Trap · Business Health
-Check and Founder Dependency Index · five-stage commercial path ·
-operating scope · Strategic Growth Architecture · target profile ·
-closing Business Health Check CTA.
+Reading order: hero · the intent shift · core objective · guiding
+principle · the Three Core Pillars (section id `pillars`) · who it is for
+· closing Book a Conversation CTA.
 
-Required hero: build a business that grows beyond the founder. Support
-copy explains the systems, ownership, visibility, and consistent
-execution that reduce founder dependency. Primary CTA starts the
-Business Health Check; secondary CTA explains how the practice works.
+Required hero: **Build a successful and scalable business.** The support
+line is the positioning statement in section 2, word for word. Primary
+CTA **Book a Conversation →**; secondary **See the approach** → /#pillars.
 
-The Business Health Check presentation names its three operating areas
-and its self-report boundary. The target-profile revenue line uses the
-full wording **AED 1,000,000 to AED 10,000,000**; abbreviations such as
-AED 1M–10M are not used.
+The pillars section shows the three pillars with their components in
+short form, then: *Each pillar reinforces the others. A weakness in one
+creates friction across all.*
+
+The target-profile revenue line uses the full wording **AED 1,000,000 to
+AED 10,000,000**; abbreviations such as AED 1M–10M are not used.
 
 Primary sector language names trading and distribution, real estate and
 property services, and specialty contracting and technical services.
-These acquisition sectors do not replace or redefine the separate
-qualification taxonomy governed by PRODUCT.
+These acquisition sectors do not redefine client qualification in
+ANCHOR §3.
 
-Do not render score-like graphics, fabricated readings, unsupported band
-names, or a home-page index meter. The previous empty 0–50–100 scale and
-its "awaiting your answers" caption are not permitted.
+Do not render score-like graphics, index meters, fabricated readings, or
+band names.
 
 ### Services — /services
 
-Explains one evidence-led progression. Shows self-report → evidence →
-root cause and priority assessment, then the five stages in order.
+One section per pillar, using only ANCHOR §10 text, in this order:
+Committed & Competent Teams, Simple & Sustainable AI Systems, Profitable
+& Magnetic Strategies. The AI Integration component states: *People
+review AI output and make the final decisions.*
 
-Explains that the Business Health Check suggests where to examine and
-the Business Clarity Audit tests operating evidence. Public questions and
-labels use **Business Health Check**, never the internal label
-"diagnostic". Ends with the Business Health Check CTA.
-
-### Diagnostic — /diagnostic
-
-The only public diagnostic page. States the 12-question scope,
-progress-saving behavior, the self-report boundary, the privacy link,
-and the limitation before contact information is collected.
-
-Name, email, company, and phone are required. Optional business details
-never change the result.
-
-Test mode is protected by authenticated admin access and is visibly
-marked as a test record.
-
-The opening section carries three owner-approved lines that appear in no
-other document. They were approved as written on September 19, 2026, and
-are recorded here so a later pass does not read them as unsupported
-claims and remove them.
-
-| Placement | Approved line |
-| :---- | :---- |
-| Opening panel | A stronger business. A freer founder. |
-| Assurance | Free — No obligation |
-| Assurance | Takes 5 minutes — 12 focused questions |
-| Assurance | Private — Your information is confidential |
-
-"Takes 5 minutes" is an approved expectation for the respondent, not a
-measured figure. It is never presented as a result, a benchmark, or a
-claim about the business.
-
-The opening panel carries a generated photograph, not a photograph of a
-client, an employee, or the consultant. It stands as illustration only
-and is never captioned or implied to depict a real engagement.
-
-The three operating components are stated once, in the section that
-follows the opening one. The opening section does not restate them.
-
-No number, band label, filled meter, or sample reading appears anywhere
-before the founder has answered.
-
-### Results — /results
-
-A browser-private report. Shows the overall score, band label, three
-component scores, deterministic observations, concentration, any
-severe-component alert, the limitation, and the Business Clarity Audit
-CTA.
-
-The email report uses the same deterministic content and the same CTA
-route.
+Then **How we start** — book a conversation, agree what to fix first,
+work across the pillars — and **Contact for pricing.** No stages, prices,
+or timelines. Ends with the Book a Conversation CTA.
 
 ### Contact — /contact
 
-The page provides two contact mechanisms: a working inquiry form and a
-booking control for the Operating Conversation. The page does not present
-a menu of standalone consulting services and does not advertise a free
-consultation stage.
+The page provides three contact mechanisms: a working inquiry form, a
+conversation booking control, and WhatsApp where configured. It does not
+present a menu of standalone services, advertise a free consultation,
+or ask visitors to complete anything first.
 
 The inquiry form uses US English and the heading **Send an inquiry**. The
 submit button is **Send Inquiry**. The inquiry-type field contains exactly
-four neutral reasons for contact:
+four reasons for contact:
 
-- Following up on my Business Health Check result
-- A question about the Business Clarity Audit
-- A specific operating question
+- Committed & Competent Teams
+- Simple & Sustainable AI Systems
+- Profitable & Magnetic Strategies
 - Something else
+
+Inquiries stored under a retired inquiry type keep their readable label
+in admin and notifications. New submissions with a retired type are
+rejected.
 
 The target-profile revenue wording is **AED 1,000,000 to AED 10,000,000**.
 
@@ -341,14 +261,14 @@ fails. A notification failure does not delete the stored inquiry and does
 not ask the visitor to resubmit an inquiry that was already captured.
 
 The booking section is headed **Book a conversation** and opens the
-configured Operating Conversation event. It does not claim that the
-conversation is free consulting, an Audit, a diagnostic, or a strategy
-session.
+configured Calendly event. It does not claim that the conversation is
+free consulting, an audit, a diagnosis, or a strategy session.
 
 ### About — /about
 
-Establishes the consultant's operating approach: management knowledge,
-systems thinking, execution, and applied AI.
+Title: **Business Consultant**. The positioning lines use the
+positioning statement in section 2. The factual biography, credentials,
+principles, and working approach stay as approved.
 
 Invents no qualifications, testimonials, client results, logos,
 certifications, or geographic claims beyond approved factual identity
@@ -356,13 +276,17 @@ and location.
 
 ### Insights — /insights, article, and category routes
 
-Insights teach operating problems and mechanisms before selling an
-offer.
+Insights teach operating problems and mechanisms before inviting a
+conversation. Every call to action is **Book a Conversation →**.
 
 Article metadata, dates, author identity, categories, summaries, read
 times, and calls to action are factual and come from the article
 registry. Do not invent article counts, readership, business results, or
 authority signals.
+
+The article **Building a Successful and Scalable Business** is built only
+from ANCHOR §10 text, read from `src/lib/scalability.ts`. It adds no
+facts.
 
 **Approved type exception.** Article body copy on /insights/\[slug\]
 renders at 16px on mobile rather than the 14px site ceiling. This is the
@@ -372,10 +296,13 @@ DESIGN. No other route may claim this exception.
 
 ### Privacy — /privacy and unsubscribe — /unsubscribe
 
-Privacy content describes the actual data collected, deterministic
-diagnostic use, processors, cross-border processing, retention, contact
-channel, and rights. Review it whenever processors, retention, consent,
-or data practices change.
+Privacy content describes the actual data collected, processors,
+cross-border processing, retention, contact channel, and rights. It
+describes the historic Business Health Check data in the past tense, as
+the "12-question self-assessment", without the retired offer name:
+collected until December 18, 2026, no longer collected, still stored
+under the retention schedule. Review it whenever processors, retention,
+consent, or data practices change.
 
 The implemented application-retention schedule is: incomplete FDI attempts,
 30 days; completed FDI sessions, contact inquiries, and historic diagnostic
@@ -398,9 +325,9 @@ subscriber UI must not display a successful subscription.
 ### Not found and error fallback
 
 Factual and brief. States that the page does not exist, offers Home and
-the Business Health Check as the two ways forward, and may list
-registered routes as likely destinations. The error boundary states that
-something failed and offers a retry.
+Book a Conversation as the two ways forward, and may list registered
+routes as likely destinations. The error boundary states that something
+failed and offers a retry.
 
 Neither surface invents a reason, apologises at length, captures an
 email, or presents an offer. Both use the standard page shell so a
@@ -408,7 +335,7 @@ visitor who lands there is still on the site.
 
 ### Administration — /admin and protected subroutes
 
-Password- and cookie-protected internal tools provide access to current
+Password- and cookie-protected internal tools provide access to historic
 Founder Dependency Index sessions, stored inquiries, and historic lead
 records. They are not public marketing pages, are noindex, do not appear in
 the sitemap, and are not linked from public navigation.
@@ -427,8 +354,8 @@ Historic lead records created under superseded diagnostic logic may be
 retained, but they must be clearly treated as legacy data. Historic
 percentage "health" values and historic constraint labels are not Founder
 Dependency Index results and must never be interpreted under the current
-Business Health Check rules. Current FDI sessions use the current PRODUCT
-terminology and version stamps.
+Business Health Check rules. FDI sessions keep the PRODUCT terminology
+and the version stamps recorded on them.
 
 Internal diagnostic labels and database fields used in administration are
 not public copy.
@@ -469,9 +396,9 @@ headers. The policy permits only the origins required by the site and its
 configured Calendly, Vercel Analytics, and Cloudflare Web Analytics
 integrations.
 
-FDI session tokens are signed with `FDI_SESSION_SIGNING_SECRET` when it is
-configured. The existing service-role-key fallback preserves issued-token
-compatibility while deployments adopt the dedicated secret.
+The public quiz no longer issues FDI session tokens. The signing code in
+`src/lib/fdi-server/` and `FDI_SESSION_SIGNING_SECRET` remain with the
+historic instrument record and are not used by any public route.
 
 The production Calendly destination is provided through
 `NEXT_PUBLIC_CALENDLY_LINK`. Because `NEXT_PUBLIC_` values are embedded in
@@ -500,8 +427,8 @@ Do not publish raw implementation terms, inactive route names, database
 field names, or version labels in customer-facing copy unless the
 version context is specifically required.
 
-Use truthful JSON-LD for Person, ProfessionalService, the service path,
-FAQ, and articles where relevant. Do not publish aggregate ratings,
+Use truthful JSON-LD for Person, ProfessionalService, the Three Core
+Pillars service catalog, and articles where relevant. Do not publish aggregate ratings,
 reviews, customer counts, prices, employee counts, certifications,
 testimonials, client logos, or performance statistics unless approved
 and verifiable.
@@ -510,62 +437,55 @@ and verifiable.
 
 Run before every release.
 
-- All public diagnostic links use /diagnostic; the completed flow uses
-  /results.
+- The four retired paths — /diagnostic, /diagnostic/fdi, /results, and
+  /results/fdi — return HTTP 308 to `/`, and none is in the sitemap.
 
-  /diagnostic/fdi and /results/fdi return HTTP 308 to canonical routes.
+- No public page, metadata field, JSON-LD block, or the Open Graph image
+  names the Business Health Check, a retired framework, or a stage of
+  the retired five-stage path.
 
-  New sessions stamp the active instrument version set defined in
-  PRODUCT.
+- Every primary CTA reads **Book a Conversation →** and opens /contact,
+  identically on desktop and mobile.
 
-  No historic session record has changed.
+- /services presents the three pillars from ANCHOR §10, How we start,
+  and **Contact for pricing.** No price, stage, or timeline appears.
 
-  Scoring, findings, qualification, report email, and email_sent
-  behavior remain deterministic.
+- No historic session record has changed. `src/lib/fdi/` and its tests
+  pass, and the protected admin views of historic sessions load.
 
-  A completed session resolves the question, scoring, band, and
-  qualification versions stamped on that session. An FDI-1.0 result is
-  never rescored as FDI-1.1.
+- /contact presents a working inquiry form with the four approved inquiry
+  reasons, a working conversation booking control, and WhatsApp only when
+  a valid configuration is present.
 
-  /contact presents a working inquiry form with the four approved inquiry
-  reasons and a working booking control for Operating Conversation.
-
-  A stored inquiry remains stored if the owner notification fails;
+- A stored inquiry remains stored if the owner notification fails;
   `email_sent` and `email_error` record the send outcome, Reply-To resolves
   to the visitor, and the readable inquiry label appears in the
   notification.
 
-  A fresh newsletter subscription stores successfully, sends the
+- A fresh newsletter subscription stores successfully, sends the
   subscriber confirmation and owner notification, and includes a working
   unsubscribe link. An already-active resubmission sends no duplicate
   emails. A forced database-write failure does not display subscription
   success.
 
-  The Business Clarity Audit CTA opens the configured Operating
-  Conversation event. WhatsApp appears only when a valid configuration is
-  present.
+- No fixed or sticky CTA bar appears on any route or viewport.
 
-  The primary navigation CTA is absent on `/results` on both desktop and
-  mobile.
-
-  No fixed or sticky CTA bar appears on any route or viewport.
-
-  `/admin` and protected admin subroutes remain authenticated, noindex,
+- `/admin` and protected admin subroutes remain authenticated, noindex,
   absent from the sitemap, and absent from public navigation.
 
-  No AI-generated report path, no public /api/submit, no feature-flag
-  fallback.
+- No AI-generated report path, no public quiz API, no public /api/submit,
+  no feature-flag fallback.
 
-  No invented index meter, band name, or performance claim.
+- No invented index meter, band name, price, or performance claim.
 
-  npm run audit:type passes — responsive type scale, mobile overflow,
+- npm run audit:type passes — responsive type scale, mobile overflow,
   and global font-family checks, including the /insights/\[slug\]
   exception.
 
-  Lint, coverage, production build, browser type audit, route checks,
-  and a production-style result-delivery check all pass.
+- Lint, coverage, production build, browser type audit, and route checks
+  all pass.
 
-  Release verification uses the canonical live production URLs directly.
+- Release verification uses the canonical live production URLs directly.
   Search-engine snippets and cached crawls may lag behind deployment and
   are not treated as proof that the current live page is wrong. Where a
   stale indexed copy remains after a verified release, request reindexing
@@ -573,13 +493,16 @@ Run before every release.
 
 ## 12. Current implementation status
 
-As of September 11, 2026, the release includes the public website, contact
-and newsletter flows, Operating Conversation booking, protected
-administration, canonical redirects, deterministic Business Health Check,
-site-wide security headers, hashed and revocable admin sessions, and an
-application-data retention job. The release has passed the publishing checks
-above, every committed migration is applied to the consulting production
-project, and the scheduled retention job is active.
+As of December 18, 2026, the release presents the Three Core Pillars of
+Scalability as the single public framework and a conversation as the
+single entry point. The Business Health Check, its result pages, and its
+public API are removed; their four paths redirect to `/`. Contact,
+newsletter, conversation booking, protected administration, site-wide
+security headers, hashed and revocable admin sessions, and the
+application-data retention job carry over unchanged.
+
+Open item outside this repository: the Calendly event description is
+edited in Calendly and must stop referring to the Business Health Check.
 
 Completed website work is not reopened as planning work unless a new
 verified defect, approved owner change, processor/data-practice change, or
