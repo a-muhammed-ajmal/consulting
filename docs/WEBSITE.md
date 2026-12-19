@@ -104,6 +104,14 @@ Four retired paths return HTTP 308 to `/`:
 The redirects are permanent and live in `next.config.ts`. No retired path
 is in the sitemap, and no public component links to one.
 
+One moved article returns HTTP 308 to its current URL:
+
+| **Old path** | **Redirects to** |
+|-----------------|---------------|
+| `/insights/founder-trap` | `/insights/building-beyond-founder-dependency` |
+
+The old path is not in the sitemap, and no public component links to it.
+
 One fallback exists and is not a route:
 
 | **Fallback**  | **Serves**                                                     |
@@ -439,6 +447,10 @@ Run before every release.
 
 - The four retired paths — /diagnostic, /diagnostic/fdi, /results, and
   /results/fdi — return HTTP 308 to `/`, and none is in the sitemap.
+
+- /insights/founder-trap returns HTTP 308 to
+  /insights/building-beyond-founder-dependency, and only the new URL is
+  in the sitemap.
 
 - No public page, metadata field, JSON-LD block, or the Open Graph image
   names the Business Health Check, a retired framework, or a stage of

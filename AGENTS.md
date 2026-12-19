@@ -43,7 +43,7 @@ src/
   components/
     ui/             # Section, PageHero, Button, Surface + SectionHeader
     layout/         # Navigation, Footer, ConversationCta (Book a Conversation)
-    home/           # PillarsVisual, SequenceRail
+    home/           # SequenceRail
     contact/        # ContactForm, CalendlyWidget
     admin/          # AdminSignOut, FdiTestStatusForm
     newsletter/     # NewsletterForm
@@ -88,9 +88,8 @@ type scale, or the utility class list — duplication is what let three wrong fo
 survive months of review.
 
 **"Electric Blue & Amber"** — vibrant electric blue on slate neutrals with a fill-only
-amber accent, two typefaces — Plus Jakarta Sans for headings and display, Lexend for
-body, controls, and numeric text — on a responsive type scale with hard mobile
-ceilings.
+amber accent, one typeface — Figtree for headings, display, body, controls, and
+numeric text — on a responsive type scale with hard mobile ceilings.
 
 Do not revert to any previous visual identity. Several were retired deliberately. DESIGN
 is the only current specification.

@@ -22,7 +22,7 @@ const credentials = [
   "Google AI Professional Certificate 2026 — Credential: SCSUP9BBKX10",
   "AI for Brainstorming and Planning — Google (2026)",
   "Business Development Foundations — LinkedIn (2024)",
-  "Mastering Project Management — LinkedIn (2024)",
+  "Mastering Project Management with Asana — LinkedIn (2024)",
   "Basics of Business Consulting — Alison (2024)",
   "Advanced Diploma in Digital Marketing — Digimark Academy (2022)",
 ];
@@ -97,12 +97,6 @@ export default function AboutPage() {
         lead={`Dubai, United Arab Emirates. ${POSITIONING}`}
         actions={<BookConversationButton />}
         aside={<Headshot />}
-        signals={principles.map(([title, body]) => (
-          <div key={title}>
-            <h2 className="font-heading text-[length:var(--step-1)] font-bold text-ink">{title}</h2>
-            <p className="mt-1 font-body text-[length:var(--step--1)] leading-relaxed text-muted">{body}</p>
-          </div>
-        ))}
       />
 
       <Section tone="tint" width="wide" orbs>
@@ -114,7 +108,6 @@ export default function AboutPage() {
             </h2>
           </div>
           <div className="space-y-5 font-body text-[length:var(--step-0)] leading-relaxed text-muted lg:col-span-7">
-            <p>{POSITIONING}</p>
             <p>The work is grounded in business management, systems thinking, and practical execution. Applied AI is used as an enabling capability—where it improves capacity, speed, or visibility—not as a product in itself.</p>
           </div>
         </div>

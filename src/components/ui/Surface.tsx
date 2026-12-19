@@ -79,7 +79,7 @@ type SectionHeaderProps = {
   title: ReactNode;
   description?: ReactNode;
   accent?: SectionAccent;
-  /** Left is the house default — centred blocks on every section read as a template. */
+  /** Left is the house default — centered blocks on every section read as a template. */
   align?: "left" | "center";
   className?: string;
 };

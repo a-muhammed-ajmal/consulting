@@ -56,7 +56,7 @@ const ROUTES = [
   '/services',
   '/contact',
   '/insights',
-  '/insights/founder-trap',
+  '/insights/building-beyond-founder-dependency',
   '/insights/building-a-successful-and-scalable-business',
   '/insights/category/founder-led-operations',
   '/privacy',

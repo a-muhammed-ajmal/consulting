@@ -110,7 +110,9 @@ export default async function InsightArticlePage({ params }: { params: Promise<{
                       <span className="font-heading text-[length:var(--step-0)] font-extrabold leading-none text-brand-ink md:hidden">{stage.n}</span>
                       <div>
                         <h3 className="font-heading text-[length:var(--step-0)] font-bold text-ink">{stage.name}</h3>
-                        <p className="mt-2 font-body text-[length:var(--step-0)] leading-relaxed text-muted">{stage.body}</p>
+                        {stage.body ? (
+                          <p className="mt-2 font-body text-[length:var(--step-0)] leading-relaxed text-muted">{stage.body}</p>
+                        ) : null}
                       </div>
                     </div>
                     {stage.practice && <div className="mt-5"><p className="font-body text-xs font-medium uppercase text-ink">{article.theFix.practiceLabel ?? "What this looks like in practice"}</p><ul className="mt-3 space-y-2">{stage.practice.map((practice) => <li key={practice} className="flex gap-2 font-body text-[length:var(--step-0)] leading-relaxed text-ink"><span className="text-brand-ink" aria-hidden="true">→</span>{practice}</li>)}</ul></div>}

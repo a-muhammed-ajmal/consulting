@@ -14,7 +14,8 @@ import {
 export interface ArticleStage {
   n: string;
   name: string;
-  body: string;
+  /** Optional: a stage whose only intro line would repeat its name has none. */
+  body?: string;
   practice?: string[];
   ask?: string;
 }
@@ -56,6 +57,15 @@ function componentLine(component: PillarComponent): string {
   return `${component.name} — ${text}`;
 }
 
+/** "Survival, month-to-month, …" — the source text's sentence case. The first
+ *  item keeps its capital; later items drop theirs unless they open with an
+ *  acronym such as "AI". */
+function sentenceCaseList(items: readonly string[]): string {
+  return items
+    .map((item, index) => (index === 0 ? item : item.replace(/^[A-Z](?=[a-z])/, (letter) => letter.toLowerCase())))
+    .join(", ");
+}
+
 export const CATEGORIES = [
   {
     name: "Founder-Led Operations",
@@ -66,9 +76,9 @@ export const CATEGORIES = [
 
 export const ARTICLES: Article[] = [
   {
-    slug: "founder-trap",
+    slug: "building-beyond-founder-dependency",
     title: "Building Beyond Founder Dependency",
-    metaTitle: "Founder Dependency in Founder-Led UAE SMEs",
+    metaTitle: "Building Beyond Founder Dependency",
     description: "How founder-led UAE SMEs can spot dependence on the founder and strengthen systems, ownership, visibility, and consistent execution.",
     category: "Founder-Led Operations",
     categorySlug: "founder-led-operations",
@@ -115,7 +125,7 @@ export const ARTICLES: Article[] = [
       ],
     },
     payoff: {
-      heading: "A business with more than one operating centre",
+      heading: "A business with more than one operating center",
       body: "The aim is not to remove the founder from the business. It is to make founder involvement more intentional: direction, high-value decisions, and leadership rather than continual operational rescue.",
       pullQuote: "The strongest operating systems make good work easier to see, own, and repeat.",
     },
@@ -141,8 +151,8 @@ export const ARTICLES: Article[] = [
     author: AUTHOR,
     intro: [
       INTENT_SHIFT.lead,
-      `From: ${INTENT_SHIFT.from.join(", ")}.`,
-      `To: ${INTENT_SHIFT.to.join(", ")}.`,
+      `From: ${sentenceCaseList(INTENT_SHIFT.from)}.`,
+      `To: ${sentenceCaseList(INTENT_SHIFT.to)}.`,
     ],
     founderTrap: {
       heading: "Core objective",
@@ -156,7 +166,7 @@ export const ARTICLES: Article[] = [
       stages: PILLARS.map((pillar) => ({
         n: pillar.number,
         name: pillar.name,
-        body: pillar.summary ?? pillar.heading,
+        body: pillar.summary,
         practice: pillar.components.map(componentLine),
       })),
     },
@@ -190,7 +200,7 @@ export function articleFullText(article: Article): string {
     ...(article.founderTrap.points ?? []),
     article.theFix.heading,
     article.theFix.body,
-    ...article.theFix.stages.flatMap((stage) => [stage.name, stage.body, ...(stage.practice ?? []), stage.ask ?? ""]),
+    ...article.theFix.stages.flatMap((stage) => [stage.name, stage.body ?? "", ...(stage.practice ?? []), stage.ask ?? ""]),
     article.payoff.heading,
     article.payoff.body,
     ...(article.payoff.points ?? []),

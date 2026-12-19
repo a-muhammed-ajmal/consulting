@@ -7,7 +7,7 @@ import { Section } from "@/components/ui/Section";
  *
  * Deliberately asymmetric: with an `aside` it splits 7/5, and without one the
  * copy runs to 8 of 12 columns so the measure stays readable and the ambient
- * orb has room on the right. Centred hero blocks are what made every page here
+ * orb has room on the right. Centered hero blocks are what made every page here
  * read as the same template, so this component does not offer that option.
  */
 type PageHeroProps = {

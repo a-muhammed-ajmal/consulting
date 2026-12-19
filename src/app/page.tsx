@@ -1,5 +1,4 @@
 import { ArrowRight, BarChart3, CircleCheck, Minus, TrendingUp, Users } from "lucide-react";
-import { PillarsVisual } from "@/components/home/SystemVisuals";
 import { SequenceRail } from "@/components/home/Graphics";
 import { BookConversationButton, ConversationCTABand } from "@/components/layout/ConversationCta";
 import { Button } from "@/components/ui/Button";
@@ -67,7 +66,6 @@ export default function HomePage() {
             </Button>
           </>
         }
-        aside={<PillarsVisual />}
       />
 
       {/* 2. The intent shift — ANCHOR §10.1 */}

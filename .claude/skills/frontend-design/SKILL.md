@@ -54,7 +54,7 @@ Enforcing the ceilings in the scale means every call site inherits them. This is
 
 ### Inputs stay at 16px
 
-`input`, `select`, and `textarea` are pinned to `font-size: 16px` at every width. Below 16px, iOS Safari zooms the viewport on focus, which breaks the diagnostic, lead capture, and contact forms.
+`input`, `select`, and `textarea` are pinned to `font-size: 16px` at every width. Below 16px, iOS Safari zooms the viewport on focus, which breaks the contact, newsletter, and admin forms.
 
 On mobile this puts 16px inputs beside 14px body copy. Expected, not a bug.
 
@@ -258,7 +258,7 @@ For the canonical hero and navigation pattern, read `src/components/ui/PageHero.
 
 Components use PascalCase filenames, named exports, explicit prop interfaces, and `cn()` from `src/lib/utils.ts`. Prefer server components; keep `"use client"` boundaries small.
 
-Control heights: `<Button>` is 44px. `min-h-[48px]` and `min-h-[52px]` appear on some admin and diagnostic forms. Those three are the whole ladder — reuse one, do not introduce a fourth. A `<Textarea>` is not a control height: it floors at 92px because it is a typing surface, not a target.
+Control heights: `<Button>` is 44px. `min-h-[48px]` and `min-h-[52px]` appear on the contact, booking, newsletter, and admin actions. Those three are the whole ladder — reuse one, do not introduce a fourth. A `<Textarea>` is not a control height: it floors at 92px because it is a typing surface, not a target.
 
 ---
 
@@ -275,8 +275,7 @@ re-deriving a section.
 | `<Accordion>` | Single-open. Animates `grid-template-rows: 0fr → 1fr` — the one sanctioned layout-property animation, because `height` cannot transition from `auto` |
 | `<Carousel>` | Stepped 3-up, `translate3d`. Never auto-advances |
 | `<CTABand>` | The closing dark band. `.eyebrow` resolves to amber inside `.bg-canvas-dark` unaided |
-| `<TrustMarquee>` | Home and Diagnostic only |
-| `<IndexScale>` / `<IndexBandList>` | `src/components/fdi/`. Reads bands from the active FDI config — never restates them. See §7 |
+| `<TrustMarquee>` | Not used on any current page. Its Home and Diagnostic uses were removed |
 
 ## 5. Layout and motion
 

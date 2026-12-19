@@ -270,7 +270,7 @@ h1, h2, h3, p { overflow-wrap: break-word; }
 }
 
 /* Eight spokes: a 6deg mark every 45deg, masked back to an annulus so the
-   centre stays clear of the headline. */
+   center stays clear of the headline. */
 .spoke-arc {
   background: repeating-conic-gradient(
     from 0deg,
@@ -493,7 +493,7 @@ html { scroll-behavior: smooth; }
   .stage-marker {
     display: flex;
     position: absolute;
-    /* Pull back out of the rail's 64px padding so the marker centres on the
+    /* Pull back out of the rail's 64px padding so the marker centers on the
        connector line at 21px, instead of landing on top of the card title. */
     left: -64px;
     top: 18px;

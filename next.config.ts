@@ -41,6 +41,19 @@ export const RETIRED_ROUTE_REDIRECTS = [
 ] as const;
 
 /**
+ * Moved articles. The founder-dependency article was published at
+ * /insights/founder-trap; it now lives at a URL that matches its title, and the old
+ * URL returns a permanent 308 so existing links keep working.
+ */
+export const MOVED_ARTICLE_REDIRECTS = [
+  {
+    source: '/insights/founder-trap',
+    destination: '/insights/building-beyond-founder-dependency',
+    permanent: true,
+  },
+] as const;
+
+/**
  * Build-time guard for the booking link.
  *
  * Next loads .env* files before evaluating this config, so this runs on every
@@ -69,7 +82,7 @@ export default function nextConfig(phase: string): NextConfig {
       return [{ source: '/:path*', headers: securityHeaders }];
     },
     async redirects() {
-      return RETIRED_ROUTE_REDIRECTS.map((redirect) => ({ ...redirect }));
+      return [...RETIRED_ROUTE_REDIRECTS, ...MOVED_ARTICLE_REDIRECTS].map((redirect) => ({ ...redirect }));
     },
   };
 }

@@ -15,15 +15,15 @@ export const metadata = pageMetadata({
   path: '/privacy',
 });
 
-const LAST_UPDATED = '18 December 2026';
+const LAST_UPDATED = 'December 18, 2026';
 /** The date the public self-assessment stopped collecting data. */
-const SELF_ASSESSMENT_CLOSED = '18 December 2026';
+const SELF_ASSESSMENT_CLOSED = 'December 18, 2026';
 const PRIVACY_EMAIL = 'privacy@muhammedajmal.com';
 
 const dataCollected: { item: string; detail: string }[] = [
   { item: 'Name', detail: 'To address you and respond to your inquiry.' },
   { item: 'Email address', detail: 'To respond to inquiries and — if you opt in — send newsletters.' },
-  { item: 'Mobile number', detail: 'To follow up on your inquiry.' },
+  { item: 'Phone number', detail: 'To follow up on your inquiry.' },
   { item: 'Company name', detail: 'To understand your business before any conversation that follows.' },
   { item: 'Inquiry type and message', detail: 'What you choose to tell us about what you want to discuss.' },
 ];

@@ -1,6 +1,6 @@
 # Anchor Document
 
-**Muhammed Ajmal Consulting — Business Operations & Growth Authority.**  
+**Muhammed Ajmal Consulting — Business Consultant.**  
 This document overrides any conflicting statement in any other file.
 
 Document ID: ANCHOR · Version 1.1
@@ -23,7 +23,7 @@ Document ID: ANCHOR · Version 1.1
 | Title       | Business Consultant                                        |
 | Brand       | Muhammed Ajmal Consulting                                  |
 | Base        | Dubai, United Arab Emirates                                |
-| Category    | Business operations and growth consultancy that applies AI |
+| Category    | Business consultancy that applies AI                       |
 | Site        | muhammedajmal.com                                          |
 
 ---
