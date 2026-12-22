@@ -95,7 +95,7 @@ it rather than reading the CSS.
 
 | Metric | Count |
 | :---- | :---- |
-| Tests | 432 passing (43 suites), 79.58% statement coverage |
+| Tests | 432 passing (43 suites), 79.51% statement coverage |
 | DB tables | 8 |
 | Migrations | 7 |
 | Routes | 15 page routes, 6 API route handlers |

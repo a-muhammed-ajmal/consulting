@@ -7,7 +7,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/Surface";
 import { cn } from "@/lib/utils";
-import { AUTHOR_HEADSHOT, pageMetadata } from "@/lib/metadata";
+import { ABOUT_PORTRAIT, pageMetadata } from "@/lib/metadata";
 import { jsonLdScript, personAndServiceJsonLd } from "@/lib/jsonLd";
 import { POSITIONING, PUBLIC_TITLE } from "@/lib/scalability";
 
@@ -70,11 +70,11 @@ function Headshot() {
       <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-2 border-t-2 border-accent" aria-hidden="true" />
       <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-brand-tint shadow-3">
         <Image
-          src={AUTHOR_HEADSHOT.src}
-          alt={AUTHOR_HEADSHOT.alt}
+          src={ABOUT_PORTRAIT.src}
+          alt={ABOUT_PORTRAIT.alt}
           fill
           priority
-          sizes="(min-width: 1024px) 32vw, 100vw"
+          sizes="(min-width: 432px) 384px, calc(100vw - 48px)"
           className="object-cover"
         />
         <div className="glass-panel absolute inset-x-4 bottom-4 rounded-2xl p-4">

@@ -19,6 +19,16 @@ export const AUTHOR_HEADSHOT = {
   alt: "Muhammed Ajmal, Business Consultant, Dubai",
 } as const;
 
+/**
+ * The /about hero portrait. Cut to the same 4:5 ratio as its frame so nothing is cropped
+ * at any width. Separate from AUTHOR_HEADSHOT, whose tight square framing is what stays
+ * legible in the 64px article byline.
+ */
+export const ABOUT_PORTRAIT = {
+  src: "/images/muhammed-ajmal-about.jpg",
+  alt: AUTHOR_HEADSHOT.alt,
+} as const;
+
 /** Absolute form — schema.org image fields must not be relative. */
 export const AUTHOR_HEADSHOT_URL = `${SITE_URL}${AUTHOR_HEADSHOT.src}`;
 
