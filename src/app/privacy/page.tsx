@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { ArticleToc, type TocItem } from '@/components/insights/ArticleToc';
 import { PageHero } from '@/components/ui/PageHero';
 import { pageMetadata } from '@/lib/metadata';
+import { PHOTOS } from '@/lib/photos';
 
 export const metadata = pageMetadata({
   title: 'Privacy Policy',
@@ -92,6 +93,7 @@ export default function PrivacyPage() {
         title="Privacy Policy"
         lead={`Last updated: ${LAST_UPDATED}`}
         orbs={false}
+        photo={PHOTOS.recordsShelf}
       />
 
       {/* No orbs, no spoke arc, no marquee on this route (frontend.md §3.10). */}

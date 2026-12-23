@@ -4,8 +4,11 @@ import { Button } from "@/components/ui/Button";
 import { Surface } from "@/components/ui/Surface";
 import { WHATSAPP_LINK } from "@/lib/env";
 import { PageHero } from "@/components/ui/PageHero";
+import { PhotoFrame } from "@/components/ui/PhotoFrame";
 import { Section } from "@/components/ui/Section";
 import { pageMetadata } from "@/lib/metadata";
+import { PHOTOS } from "@/lib/photos";
+import { PUBLIC_TITLE } from "@/lib/scalability";
 
 export const metadata = pageMetadata({
   title: "Contact",
@@ -21,6 +24,7 @@ export default function ContactPage() {
         title="Book a conversation."
         lead={`Send an inquiry, ${WHATSAPP_LINK ? "book a time, or message on WhatsApp" : "or book a time"}. We agree what to fix first, then work across the pillars. Contact for pricing.`}
         note="Built for founder-led UAE businesses with AED 1,000,000 to AED 10,000,000 annual revenue, 5–50 employees, and operating changes the founder can approve."
+        photo={PHOTOS.conversationChairs}
       />
 
       {/* 7/5 split rather than two equal halves: the enquiry form is the primary
@@ -41,6 +45,16 @@ export default function ContactPage() {
             <p className="mt-2 font-body text-[length:var(--step-0)] leading-relaxed text-muted">
               Pick a time that suits you and come with the question you most want to solve.
             </p>
+            <PhotoFrame
+              photo={PHOTOS.founderWide}
+              sizes="(min-width: 1024px) 36vw, calc(100vw - 48px)"
+              className="mt-6 shadow-2"
+            >
+              <div className="glass-panel absolute bottom-3 left-3 rounded-xl px-4 py-2.5">
+                <p className="font-heading text-[length:var(--step-0)] font-bold text-ink">Muhammed Ajmal</p>
+                <p className="font-body text-xs text-brand-ink">{PUBLIC_TITLE}</p>
+              </div>
+            </PhotoFrame>
             <div className="mt-6">
               <CalendlyWidget />
             </div>

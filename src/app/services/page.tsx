@@ -1,10 +1,14 @@
 import { SequenceRail } from "@/components/home/Graphics";
 import { BookConversationButton, ConversationCTABand } from "@/components/layout/ConversationCta";
+import { IconTile } from "@/components/ui/IconTile";
 import { PageHero } from "@/components/ui/PageHero";
+import { PhotoFrame } from "@/components/ui/PhotoFrame";
+import { PILLAR_COMPONENT_ICONS } from "@/components/ui/pillarIcons";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/Surface";
 import { pageMetadata } from "@/lib/metadata";
 import { jsonLdScript, serviceJsonLd } from "@/lib/jsonLd";
+import { PHOTOS, PILLAR_PHOTOS } from "@/lib/photos";
 import {
   HOW_WE_START,
   PILLARS,
@@ -24,6 +28,16 @@ export const metadata = pageMetadata({
 /* Alternating bands so each pillar reads as its own section. */
 const PILLAR_TONES = ["tint", "white", "tint"] as const;
 
+function ComponentIcon({ name }: { name: string }) {
+  const Icon = PILLAR_COMPONENT_ICONS[name];
+  if (!Icon) return null;
+  return (
+    <IconTile>
+      <Icon className="h-4 w-4" strokeWidth={2.25} />
+    </IconTile>
+  );
+}
+
 /**
  * One pillar and its components, worded exactly as the source text gives them.
  * A component carries only what the text states: an opening line, its points,
@@ -31,9 +45,10 @@ const PILLAR_TONES = ["tint", "white", "tint"] as const;
  */
 function PillarSection({ pillar, tone }: { pillar: Pillar; tone: (typeof PILLAR_TONES)[number] }) {
   return (
-    <Section id={pillar.id} tone={tone} width="wide" orbs={tone === "tint"}>
+    // `overflow-clip`, not hidden: a hidden ancestor would stop the left column sticking.
+    <Section id={pillar.id} tone={tone} width="wide" orbs={tone === "tint"} className="overflow-clip">
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-4">
+        <div className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
           <p className="eyebrow mb-3">Pillar {pillar.number}</p>
           <h2 className="heading-reveal font-heading text-[length:var(--step-4)] font-extrabold leading-tight text-ink">
             {pillar.name}
@@ -41,6 +56,11 @@ function PillarSection({ pillar, tone }: { pillar: Pillar; tone: (typeof PILLAR_
           {pillar.summary ? (
             <p className="mt-4 font-body text-[length:var(--step-0)] leading-relaxed text-muted">{pillar.summary}</p>
           ) : null}
+          <PhotoFrame
+            photo={PILLAR_PHOTOS[pillar.id]}
+            sizes="(min-width: 1024px) 30vw, calc(100vw - 48px)"
+            className="mt-8 rounded-3xl shadow-2 lg:aspect-[5/4]"
+          />
         </div>
         <ol className="stage-rail lg:col-span-8">
           {pillar.components.map((component, index) => (
@@ -49,7 +69,10 @@ function PillarSection({ pillar, tone }: { pillar: Pillar; tone: (typeof PILLAR_
                 0{index + 1}
               </span>
               <div className="stage-card rounded-2xl bg-white p-6 shadow-1">
-                <h3 className="font-heading text-[length:var(--step-2)] font-bold text-ink">{component.name}</h3>
+                <div className="flex items-center gap-3">
+                  <ComponentIcon name={component.name} />
+                  <h3 className="font-heading text-[length:var(--step-2)] font-bold text-ink">{component.name}</h3>
+                </div>
                 {component.lead ? (
                   <p className="mt-3 font-body text-[length:var(--step-0)] leading-relaxed text-ink">{component.lead}</p>
                 ) : null}
@@ -104,6 +127,7 @@ export default function ServicesPage() {
         title="The Three Core Pillars of Scalability."
         lead={`${PILLARS_LEAD} ${PILLARS_CLOSING}`}
         actions={<BookConversationButton />}
+        photo={PHOTOS.threeColumns}
       />
 
       {PILLARS.map((pillar, index) => (
@@ -111,12 +135,21 @@ export default function ServicesPage() {
       ))}
 
       {/* No stages, prices, or timelines — ANCHOR §8. */}
-      <Section tone="light" width="narrow" divided>
-        <SectionHeader eyebrow="Getting started" title="How we start" />
-        <div className="mt-12">
-          <SequenceRail steps={HOW_WE_START} label={HOW_WE_START.join(" → ")} />
+      <Section tone="light" width="wide" divided>
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <PhotoFrame
+            photo={PHOTOS.conversationChairs}
+            sizes="(min-width: 1024px) 36vw, calc(100vw - 48px)"
+            className="rounded-3xl shadow-2 lg:col-span-5"
+          />
+          <div className="lg:col-span-7">
+            <SectionHeader eyebrow="Getting started" title="How we start" />
+            <div className="mt-10">
+              <SequenceRail steps={HOW_WE_START} label={HOW_WE_START.join(" → ")} />
+            </div>
+            <h3 className="mt-10 font-heading text-[length:var(--step-2)] font-bold text-ink">{PRICING_LINE}</h3>
+          </div>
         </div>
-        <h3 className="mt-12 font-heading text-[length:var(--step-2)] font-bold text-ink">{PRICING_LINE}</h3>
       </Section>
 
       <ConversationCTABand />

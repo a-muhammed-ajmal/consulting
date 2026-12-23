@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { Button } from '@/components/ui/Button';
+import { PhotoFrame } from '@/components/ui/PhotoFrame';
+import { PHOTOS } from '@/lib/photos';
 
 export const metadata: Metadata = {
   title: 'Unsubscribe',
@@ -37,6 +39,7 @@ export default async function UnsubscribePage({
         <div className="orb orb-amber absolute -bottom-40 -left-32 h-96 w-96" />
       </div>
       <div className="glass-panel relative z-10 w-full max-w-md rounded-2xl p-8">
+        <PhotoFrame photo={PHOTOS.deskOrganised} decorative sizes="(min-width: 512px) 384px, calc(100vw - 112px)" className="mb-6 aspect-[16/9]" />
         <h1 className="mb-3 font-heading text-[length:var(--step-4)] font-extrabold text-ink">{message.heading}</h1>
         <p className="mb-7 font-body text-[length:var(--step-0)] leading-relaxed text-muted">{message.body}</p>
         <div className="flex flex-col gap-3 sm:flex-row">

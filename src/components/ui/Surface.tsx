@@ -21,6 +21,8 @@ type SurfaceProps = HTMLAttributes<HTMLElement> & {
    * onto the two regions, so a card without a header renders exactly as before.
    */
   header?: ReactNode;
+  /** Edge-to-edge picture above the header and body. Clips to the card corners. */
+  media?: ReactNode;
 };
 
 export function Surface({
@@ -29,14 +31,15 @@ export function Surface({
   interactive = false,
   raised = false,
   header,
+  media,
   className,
   ...props
 }: SurfaceProps) {
   const shell = cn(
     "rounded-2xl",
-    // With a header the strip runs to the card edge, so the padding moves
-    // inward and the corners have to clip it.
-    header ? "overflow-hidden" : "p-6",
+    // A header or picture runs to the card edge, so the padding moves inward
+    // and the corners have to clip it.
+    header || media ? "overflow-hidden" : "p-6",
     tone !== "glass" && "border",
     tone === "default" && "border-line bg-white shadow-1",
     tone === "muted" && "border-line bg-brand-tint",
@@ -46,7 +49,7 @@ export function Surface({
     className,
   );
 
-  if (!header) {
+  if (!header && !media) {
     return (
       <section className={shell} {...props}>
         {children}
@@ -56,9 +59,12 @@ export function Surface({
 
   return (
     <section className={shell} {...props}>
-      <div className="flex items-center gap-3 border-b border-line bg-brand-tint px-6 py-4">
-        {header}
-      </div>
+      {media}
+      {header ? (
+        <div className="flex items-center gap-3 border-b border-line bg-brand-tint px-6 py-4">
+          {header}
+        </div>
+      ) : null}
       <div className="p-6">{children}</div>
     </section>
   );

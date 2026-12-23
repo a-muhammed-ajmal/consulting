@@ -1,0 +1,35 @@
+import {
+  Bot,
+  CalendarClock,
+  ClipboardCheck,
+  Crosshair,
+  Database,
+  FileText,
+  Gauge,
+  KeyRound,
+  Layers,
+  Megaphone,
+  Network,
+  Target,
+  UserCheck,
+  UserPlus,
+  type LucideIcon,
+} from "lucide-react";
+
+/** One glyph per pillar component, keyed by its name in `scalability.ts`. */
+export const PILLAR_COMPONENT_ICONS: Readonly<Record<string, LucideIcon>> = {
+  "A.S.K.-Based Hiring": UserPlus,
+  "Role Clarity and Expectations": UserCheck,
+  "Empowerment and Authority": KeyRound,
+  "Performance Ecosystem": Gauge,
+  "Scientific Appraisals": ClipboardCheck,
+  "S.M.A.R.T. Goals": Target,
+  "Centralized Data and Automation": Database,
+  "Process Documentation and SOPs": FileText,
+  "The Meeting Rhythm": CalendarClock,
+  "AI Integration": Bot,
+  "The 80/20 Marketing Rule": Megaphone,
+  "Clear Positioning": Crosshair,
+  "Cross-Functional Optimization": Network,
+  "Offer and Pricing Strategy": Layers,
+};

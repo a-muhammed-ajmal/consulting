@@ -1,0 +1,81 @@
+import type { StaticImageData } from "next/image";
+import conversationChairs from "@/assets/photos/conversation-chairs.jpg";
+import deskOrganised from "@/assets/photos/desk-organised.jpg";
+import deskOverloaded from "@/assets/photos/desk-overloaded.jpg";
+import founderPortrait from "@/assets/photos/founder-portrait.jpg";
+import founderWide from "@/assets/photos/founder-wide.jpg";
+import keyRing from "@/assets/photos/key-ring.jpg";
+import notebookDesk from "@/assets/photos/notebook-desk.jpg";
+import officeSkyline from "@/assets/photos/office-skyline.jpg";
+import openOffice from "@/assets/photos/open-office.jpg";
+import recordsShelf from "@/assets/photos/records-shelf.jpg";
+import risingSteps from "@/assets/photos/rising-steps.jpg";
+import sectorContracting from "@/assets/photos/sector-contracting.jpg";
+import sectorProperty from "@/assets/photos/sector-property.jpg";
+import sectorTrading from "@/assets/photos/sector-trading.jpg";
+import skylineNight from "@/assets/photos/skyline-night.jpg";
+import strategyCards from "@/assets/photos/strategy-cards.jpg";
+import systemsLaptop from "@/assets/photos/systems-laptop.jpg";
+import threeColumns from "@/assets/photos/three-columns.jpg";
+
+/**
+ * Every photograph on the public site, in one register.
+ *
+ * Static imports, so each file carries its own dimensions, blur placeholder, and
+ * content-hashed URL. Apart from the two founder portraits, the scenes
+ * are AI-generated illustrations: none shows a client, a project, a result, or the
+ * practice's own premises, and no alt text or caption may say so.
+ */
+export interface Photo {
+  readonly image: StaticImageData;
+  /** What the picture shows. Never a claim about the business. */
+  readonly alt: string;
+  /** CSS object-position, for photographs whose subject sits off-centre. */
+  readonly position?: string;
+}
+
+export const PHOTOS = {
+  founderPortrait: { image: founderPortrait, alt: "Muhammed Ajmal, Business Consultant, Dubai" },
+  founderWide: { image: founderWide, alt: "Muhammed Ajmal, Business Consultant, Dubai", position: "50% 0%" },
+  officeSkyline: { image: officeSkyline, alt: "A bright meeting table beside tall windows overlooking the Dubai skyline" },
+  skylineNight: { image: skylineNight, alt: "The Dubai skyline at night", position: "70% 72%" },
+  deskOverloaded: { image: deskOverloaded, alt: "A desk late at night, crowded with stacked folders, loose papers, and cables" },
+  deskOrganised: { image: deskOrganised, alt: "An orderly desk in morning light with a laptop, a row of folders, and a planning board" },
+  risingSteps: { image: risingSteps, alt: "A white staircase rising in even steps to an open doorway and blue sky" },
+  notebookDesk: { image: notebookDesk, alt: "An open notebook and pen beside a stack of books at a window" },
+  threeColumns: { image: threeColumns, alt: "Three tall columns holding up one roof against a deep blue sky" },
+  openOffice: { image: openOffice, alt: "An open-plan office with tidy desks and tall windows" },
+  systemsLaptop: { image: systemsLaptop, alt: "A laptop showing a simple workflow of connected blocks" },
+  strategyCards: { image: strategyCards, alt: "Two hands arranging blue and yellow cards into a path beside a compass and notebook" },
+  sectorTrading: { image: sectorTrading, alt: "A warehouse aisle with boxes on tall racks and a yellow pallet jack" },
+  sectorProperty: { image: sectorProperty, alt: "White residential buildings with glass balconies and palm trees" },
+  sectorContracting: { image: sectorContracting, alt: "Steel pipework with a yellow safety helmet and work gloves in front" },
+  conversationChairs: { image: conversationChairs, alt: "Two armchairs facing each other across a small table with coffee and a notebook" },
+  keyRing: { image: keyRing, alt: "One ring holding every key, left on a desk in an empty office" },
+  recordsShelf: { image: recordsShelf, alt: "Blue record binders on a shelf beside a locked cabinet" },
+} as const satisfies Record<string, Photo>;
+
+/** One photograph per pillar, keyed by the pillar's anchor id. */
+export const PILLAR_PHOTOS: Readonly<Record<string, Photo>> = {
+  "committed-competent-teams": PHOTOS.openOffice,
+  "simple-sustainable-ai-systems": PHOTOS.systemsLaptop,
+  "profitable-magnetic-strategies": PHOTOS.strategyCards,
+};
+
+const ARTICLE_COVERS: Readonly<Record<string, Photo>> = {
+  "building-a-successful-and-scalable-business": PHOTOS.risingSteps,
+  "building-beyond-founder-dependency": PHOTOS.keyRing,
+};
+
+/** An article's cover. A new article without its own cover still gets a picture. */
+export function articleCover(slug: string): Photo {
+  return ARTICLE_COVERS[slug] ?? PHOTOS.notebookDesk;
+}
+
+const CATEGORY_COVERS: Readonly<Record<string, Photo>> = {
+  "founder-led-operations": PHOTOS.deskOrganised,
+};
+
+export function categoryCover(slug: string): Photo {
+  return CATEGORY_COVERS[slug] ?? PHOTOS.notebookDesk;
+}

@@ -7,11 +7,13 @@ import { ArticleToc, type TocItem } from "@/components/insights/ArticleToc";
 import { BookConversationButton } from "@/components/layout/ConversationCta";
 import { CardGrid, CardGridItem } from "@/components/ui/CardGrid";
 import { CTABand } from "@/components/ui/CTABand";
+import { PhotoFrame } from "@/components/ui/PhotoFrame";
 import { Section } from "@/components/ui/Section";
 import { Surface, SectionHeader } from "@/components/ui/Surface";
 import { articleBreadcrumbJsonLd, articleJsonLd, jsonLdScript } from "@/lib/jsonLd";
 import { AUTHOR_HEADSHOT, pageMetadata } from "@/lib/metadata";
 import { ARTICLES, getArticle, getReadingTime } from "@/lib/articles";
+import { articleCover } from "@/lib/photos";
 import { formatDate } from "@/lib/utils";
 
 /** Section anchors come from the headings, so every article gets its own. */
@@ -89,6 +91,12 @@ export default async function InsightArticlePage({ params }: { params: Promise<{
         <p className="eyebrow mb-3">{article.category}</p>
         <h1 className="font-heading text-[length:var(--step-5)] font-extrabold leading-tight">{article.title}</h1>
         <p className="mt-5 font-body text-[length:var(--step-0)] text-muted">By {article.author.name} · {article.author.role} · {published} · {getReadingTime(article)} min read</p>
+        <PhotoFrame
+          photo={articleCover(article.slug)}
+          preload
+          sizes="(min-width: 816px) 768px, calc(100vw - 48px)"
+          className="mt-8 rounded-3xl shadow-2 md:aspect-[2/1]"
+        />
       </Section>
 
       <section className="relative overflow-hidden border-y border-line bg-canvas-light px-6 py-12 md:py-16">
@@ -147,6 +155,13 @@ export default async function InsightArticlePage({ params }: { params: Promise<{
                   <Surface
                     interactive
                     className="h-full"
+                    media={
+                      <PhotoFrame
+                        photo={articleCover(other.slug)}
+                        sizes="(min-width: 1024px) 325px, (min-width: 640px) 50vw, calc(100vw - 48px)"
+                        className="rounded-none"
+                      />
+                    }
                     header={
                       <span className="font-body text-[length:var(--step--1)] font-medium uppercase text-brand-ink">
                         {other.category}

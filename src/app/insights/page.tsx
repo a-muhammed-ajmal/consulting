@@ -5,11 +5,13 @@ import { NewsletterForm } from '@/components/newsletter/NewsletterForm';
 import { CardGrid, CardGridItem } from '@/components/ui/CardGrid';
 import { Chip } from '@/components/ui/Chip';
 import { PageHero } from '@/components/ui/PageHero';
+import { PhotoFrame } from '@/components/ui/PhotoFrame';
 import { Section } from '@/components/ui/Section';
 import { Surface, SectionHeader } from '@/components/ui/Surface';
 import { pageMetadata } from '@/lib/metadata';
 import { formatDate } from '@/lib/utils';
 import { ARTICLES, CATEGORIES, getReadingTime, type Article } from '@/lib/articles';
+import { PHOTOS, articleCover, categoryCover } from '@/lib/photos';
 
 export const metadata = pageMetadata({
   title: 'Insights for Founder-Led UAE SMEs | Muhammed Ajmal Consulting',
@@ -31,17 +33,20 @@ function FeaturedCard({ article }: { article: Article }) {
   return (
     <Link
       href={`/insights/${article.slug}`}
-      className="card-interactive group block rounded-2xl border border-line bg-white p-6 shadow-1 md:p-8"
+      className="card-interactive group block overflow-hidden rounded-2xl border border-line bg-white shadow-1"
     >
-      <div className="grid gap-6 md:grid-cols-12 md:items-center">
-        <div className="md:col-span-8">
+      <div className="grid md:grid-cols-12">
+        <PhotoFrame
+          photo={articleCover(article.slug)}
+          sizes="(min-width: 1024px) 512px, (min-width: 768px) 50vw, calc(100vw - 48px)"
+          className="rounded-none md:col-span-6 md:aspect-auto md:min-h-80"
+        />
+        <div className="p-6 md:col-span-6 md:self-center md:p-8">
           <Chip>{article.category}</Chip>
           <h2 className="mb-3 mt-4 font-heading text-[length:var(--step-3)] font-extrabold text-ink">{article.title}</h2>
           <p className="mb-3 font-body text-[length:var(--step-0)] leading-relaxed text-muted">{article.excerpt}</p>
           <ArticleMeta article={article} />
-        </div>
-        <div className="md:col-span-4 md:justify-self-end">
-          <span className="inline-flex items-center gap-2 font-heading text-[length:var(--step-0)] font-bold text-brand-ink">
+          <span className="mt-6 inline-flex items-center gap-2 font-heading text-[length:var(--step-0)] font-bold text-brand-ink">
             Read the article
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
           </span>
@@ -58,6 +63,13 @@ function ArticleCard({ article }: { article: Article }) {
       <Surface
         interactive
         className="h-full"
+        media={
+          <PhotoFrame
+            photo={articleCover(article.slug)}
+            sizes="(min-width: 1024px) 325px, (min-width: 640px) 50vw, calc(100vw - 48px)"
+            className="rounded-none"
+          />
+        }
         header={
           <span className="font-body text-[length:var(--step--1)] font-medium uppercase text-brand-ink">
             {article.category}
@@ -92,6 +104,7 @@ export default function InsightsPage() {
         eyebrow="Practical thinking"
         title="Insights"
         lead="Practical insight on building a successful and scalable business — teams, systems, AI implementation, and strategy."
+        photo={PHOTOS.notebookDesk}
       />
 
       {/*
@@ -137,10 +150,17 @@ export default function InsightsPage() {
               <CardGridItem key={cat.slug} scrollReveal>
                 <Link
                   href={`/insights/category/${cat.slug}`}
-                  className="card-interactive block h-full rounded-2xl border border-line bg-white p-5 shadow-1"
+                  className="card-interactive block h-full overflow-hidden rounded-2xl border border-line bg-white shadow-1"
                 >
-                  <h3 className="mb-2 font-heading text-[length:var(--step-1)] font-bold text-ink">{cat.name}</h3>
-                  <p className="font-body text-[length:var(--step-0)] leading-relaxed text-muted">{cat.desc}</p>
+                  <PhotoFrame
+                    photo={categoryCover(cat.slug)}
+                    sizes="(min-width: 640px) 488px, calc(100vw - 48px)"
+                    className="aspect-[16/9] rounded-none"
+                  />
+                  <div className="p-5">
+                    <h3 className="mb-2 font-heading text-[length:var(--step-1)] font-bold text-ink">{cat.name}</h3>
+                    <p className="font-body text-[length:var(--step-0)] leading-relaxed text-muted">{cat.desc}</p>
+                  </div>
                 </Link>
               </CardGridItem>
             ))}
@@ -151,8 +171,13 @@ export default function InsightsPage() {
       {/* Stays on a light band: NewsletterForm carries its own muted privacy line
           and error text, which are built for light ground. */}
       <Section tone="tint" width="wide" orbs>
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
-          <div className="lg:col-span-6">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <PhotoFrame
+            photo={PHOTOS.deskOrganised}
+            sizes="(min-width: 1024px) 36vw, calc(100vw - 48px)"
+            className="rounded-3xl shadow-2 lg:col-span-5"
+          />
+          <div className="lg:col-span-7">
             <p className="eyebrow mb-3">Newsletter</p>
             <h2 className="heading-reveal font-heading text-[length:var(--step-4)] font-extrabold text-ink">
               Get insights delivered
@@ -160,9 +185,9 @@ export default function InsightsPage() {
             <p className="mt-4 font-body text-[length:var(--step-0)] leading-relaxed text-muted">
               Practical operating insight for founder-led UAE SMEs. Delivered when there is something worth sending.
             </p>
-          </div>
-          <div className="lg:col-span-6">
-            <NewsletterForm />
+            <div className="mt-6">
+              <NewsletterForm />
+            </div>
             <p className="mt-4 font-body text-xs text-muted">No spam. Unsubscribe anytime.</p>
           </div>
         </div>

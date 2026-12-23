@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BookConversationButton } from "@/components/layout/ConversationCta";
 import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
+import { PHOTOS } from "@/lib/photos";
 
 /**
  * The 404 fallback. WEB §4 registers it below the route register as a
@@ -21,7 +22,7 @@ export default function NotFound() {
     <PageHero
       eyebrow="404"
       tone="tint"
-      spokeArc
+      photo={PHOTOS.officeSkyline}
       title="This page isn&rsquo;t here."
       lead="The link may be out of date, or the page may have moved."
       actions={

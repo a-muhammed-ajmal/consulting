@@ -4,11 +4,13 @@ import { BookConversationButton, ConversationCTABand } from "@/components/layout
 import { Accordion } from "@/components/ui/Accordion";
 import { StageRail } from "@/components/ui/StageRail";
 import { PageHero } from "@/components/ui/PageHero";
+import { PhotoFrame } from "@/components/ui/PhotoFrame";
 import { Section } from "@/components/ui/Section";
-import { SectionHeader } from "@/components/ui/Surface";
+import { SectionHeader, Surface } from "@/components/ui/Surface";
 import { cn } from "@/lib/utils";
 import { ABOUT_PORTRAIT, pageMetadata } from "@/lib/metadata";
 import { jsonLdScript, personAndServiceJsonLd } from "@/lib/jsonLd";
+import { PHOTOS } from "@/lib/photos";
 import { POSITIONING, PUBLIC_TITLE } from "@/lib/scalability";
 
 export const metadata = pageMetadata({
@@ -28,9 +30,9 @@ const credentials = [
 ];
 
 const principles = [
-  ["Simple", "Use operating structures people can understand and apply."],
-  ["Practical", "Prioritize changes that fit the reality of the business."],
-  ["Sustainable", "Build systems the team can maintain after implementation."],
+  { title: "Simple", body: "Use operating structures people can understand and apply.", photo: PHOTOS.deskOrganised },
+  { title: "Practical", body: "Prioritize changes that fit the reality of the business.", photo: PHOTOS.sectorTrading },
+  { title: "Sustainable", body: "Build systems the team can maintain after implementation.", photo: PHOTOS.openOffice },
 ];
 
 /* ANCHOR §5 — core capability. Each is common alone; the combination inside a
@@ -109,6 +111,11 @@ export default function AboutPage() {
           </div>
           <div className="space-y-5 font-body text-[length:var(--step-0)] leading-relaxed text-muted lg:col-span-7">
             <p>The work is grounded in business management, systems thinking, and practical execution. Applied AI is used as an enabling capability—where it improves capacity, speed, or visibility—not as a product in itself.</p>
+            <PhotoFrame
+              photo={PHOTOS.strategyCards}
+              sizes="(min-width: 1024px) 50vw, calc(100vw - 48px)"
+              className="rounded-3xl shadow-2 lg:aspect-[16/9]"
+            />
           </div>
         </div>
       </Section>
@@ -121,25 +128,36 @@ export default function AboutPage() {
         {/* Staggered offsets rather than three equal columns — the row of identical
             cards is the single strongest "template" signal on a page like this. */}
         <ol className="mt-12 grid gap-5 md:grid-cols-3">
-          {principles.map(([title, body], index) => (
-            <li
-              key={title}
-              className={cn(
-                "stage-reveal card-interactive rounded-2xl border border-line bg-white p-6 shadow-1",
-                PRINCIPLE_OFFSET[index],
-              )}
-            >
-              <span className="font-mono text-xs text-accent-ink">0{index + 1}</span>
-              <h3 className="mt-4 font-heading text-[length:var(--step-1)] font-bold text-ink">{title}</h3>
-              <p className="mt-3 font-body text-[length:var(--step-0)] leading-relaxed text-muted">{body}</p>
+          {principles.map(({ title, body, photo }, index) => (
+            <li key={title} className={cn("stage-reveal", PRINCIPLE_OFFSET[index])}>
+              <Surface
+                interactive
+                className="h-full"
+                media={
+                  <PhotoFrame photo={photo} sizes="(min-width: 768px) 31vw, calc(100vw - 48px)" className="rounded-none" />
+                }
+              >
+                <span className="font-mono text-xs text-accent-ink">0{index + 1}</span>
+                <h3 className="mt-3 font-heading text-[length:var(--step-1)] font-bold text-ink">{title}</h3>
+                <p className="mt-3 font-body text-[length:var(--step-0)] leading-relaxed text-muted">{body}</p>
+              </Surface>
             </li>
           ))}
         </ol>
       </Section>
 
-      <Section tone="tint" width="narrow" orbs>
+      <Section tone="tint" width="wide" orbs>
         <SectionHeader eyebrow="How I work" title="Four capabilities, applied in order." />
-        <StageRail className="mt-12" stages={howIWork} />
+        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <PhotoFrame
+            photo={PHOTOS.systemsLaptop}
+            sizes="(min-width: 1024px) 36vw, calc(100vw - 48px)"
+            className="rounded-3xl shadow-2 lg:col-span-5 lg:aspect-[5/4]"
+          />
+          <div className="lg:col-span-7">
+            <StageRail stages={howIWork} />
+          </div>
+        </div>
       </Section>
 
       <Section tone="light" width="wide">
@@ -158,6 +176,11 @@ export default function AboutPage() {
               View credential record
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
             </a>
+            <PhotoFrame
+              photo={PHOTOS.notebookDesk}
+              sizes="(min-width: 1024px) 36vw, calc(100vw - 48px)"
+              className="mt-6 rounded-3xl shadow-2"
+            />
           </div>
           <ul className="grid gap-3 lg:col-span-7">
             {credentials.map((credential) => (

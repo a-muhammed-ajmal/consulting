@@ -226,17 +226,19 @@ Shadows are real utilities: `shadow-1` hairline, `shadow-2` card, `shadow-3` mod
 
 ## 4. Shared primitives
 
-Eight exist in `src/components/ui/`, across seven files — `SectionHeader` is a named export of `Surface.tsx`, not its own file. Use them instead of re-deriving the recipe.
+Nine exist in `src/components/ui/`, across eight files — `SectionHeader` is a named export of `Surface.tsx`, not its own file. Use them instead of re-deriving the recipe.
 
 **`<Section>`** — the full-bleed band every section is built from. `tone` of white · light · tint · dark; `width` of prose · narrow · default · wide; `orbs` for ambient radials; `compact` for utility bands; `divided` when a white band follows another white band. It owns the padding, banding, clipping, and orb placement. Do not hand-roll `px-6 py-16 md:py-24` on a new section.
 
-**`<PageHero>`** — the page opener. Takes `eyebrow` / `title` / `lead` / `actions` / `note` / `aside`, plus `tone` and `accent`. Deliberately asymmetric: 7/5 with an aside, 8-of-12 without. It offers no centered variant on purpose — a centered hero on every page is what makes a site read as one template. Two opt-in extras, both off by default: `spokeArc` for the decorative hero figure, and `signals` for a 3-up row of glass cards under the actions — a separate slot from `aside`, not a replacement for it.
+**`<PageHero>`** — the page opener. Takes `eyebrow` / `title` / `lead` / `actions` / `note` / `aside`, plus `tone` and `accent`. Deliberately asymmetric: 7/5 with an aside, 8-of-12 without. It offers no centered variant on purpose — a centered hero on every page is what makes a site read as one template. Two opt-in extras, both off by default: `spokeArc` for the decorative hero figure, and `signals` for a 3-up row of glass cards under the actions — a separate slot from `aside`, not a replacement for it. `photo` places a hero photograph: from 1024px it fills the right half of the band and fades out before the copy; below that it is a framed picture under the actions, and any `aside` sits on top of it.
 
 **`<Button>`** — variants `primary` · `secondary` · `quiet` · `accent` · `danger`, plus `fullWidth`. Renders a `next/link` for `href`, a plain anchor for `href` + `external`, a `<button>` otherwise. Focus ring, disabled state, the 200ms hover lift, and the 44px floor are built in.
 
-**`<Surface>`** — card container; `tone` of default · muted · accent · glass, and `interactive` to add `.card-interactive`. `raised` upgrades `interactive` to the 6px variant — marketing card grids only. Optional `header` renders a tinted header strip — a `--color-brand-tint` band with a hairline bottom edge above a white body. Supplying it moves the padding off the card onto the two regions and clips the corners; omitting it renders exactly as before. There is no separate `Card` component and none is to be created.
+**`<Surface>`** — card container; `tone` of default · muted · accent · glass, and `interactive` to add `.card-interactive`. `raised` upgrades `interactive` to the 6px variant — marketing card grids only. Optional `header` renders a tinted header strip — a `--color-brand-tint` band with a hairline bottom edge above a white body. Supplying it moves the padding off the card onto the two regions and clips the corners; omitting it renders exactly as before. Optional `media` puts an edge-to-edge picture above both. There is no separate `Card` component and none is to be created.
 
 **`<SectionHeader>`** — `eyebrow` / `title` / `description`, with `align`.
+
+**`<PhotoFrame>`** — the one way a photograph is placed. Takes a `photo` from the register in `src/lib/photos.ts`, a required `sizes`, and `preload` for above-the-fold pictures only. Children are laid over the picture; text on a photograph needs a scrim. Scenes are illustrative: never caption one as a client, a project, or a result.
 
 **`<Input>` / `<Select>` / `<Textarea>` / `<Label>` / `<FieldError>`** — form controls, in `Field.tsx`.
 44px floor (textarea 92px), `--radius-1`, `--color-line` border going `--color-brand` on focus,
@@ -274,7 +276,7 @@ re-deriving a section.
 | `<SectionNav>` | `.article-toc` above 1024px, a `<Chip>` row below it. The navigation changes shape rather than disappearing |
 | `<Accordion>` | Single-open. Animates `grid-template-rows: 0fr → 1fr` — the one sanctioned layout-property animation, because `height` cannot transition from `auto` |
 | `<Carousel>` | Stepped 3-up, `translate3d`. Never auto-advances |
-| `<CTABand>` | The closing dark band. `.eyebrow` resolves to amber inside `.bg-canvas-dark` unaided |
+| `<CTABand>` | The closing dark band, over the night skyline under a scrim. `.eyebrow` resolves to amber inside `.bg-canvas-dark` unaided |
 | `<TrustMarquee>` | Not used on any current page. Its Home and Diagnostic uses were removed |
 
 ## 5. Layout and motion

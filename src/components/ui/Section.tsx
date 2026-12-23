@@ -38,6 +38,8 @@ type SectionProps = {
   compact?: boolean;
   /** Adds a top hairline. Use when this white band follows another white band. */
   divided?: boolean;
+  /** A full-bleed layer behind the content, normally a photograph with its scrim. */
+  backdrop?: ReactNode;
   id?: string;
   "aria-label"?: string;
   className?: string;
@@ -52,6 +54,7 @@ export function Section({
   orbs = false,
   compact = false,
   divided = false,
+  backdrop,
   id,
   className,
   innerClassName,
@@ -69,6 +72,7 @@ export function Section({
         className,
       )}
     >
+      {backdrop ? <div className="absolute inset-0">{backdrop}</div> : null}
       {orbs ? <Orbs tone={tone} /> : null}
       <div className={cn("relative z-10 mx-auto", widthClasses[width], innerClassName)}>
         {children}

@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { PhotoFrame } from "@/components/ui/PhotoFrame";
 import { Section } from "@/components/ui/Section";
+import type { Photo } from "@/lib/photos";
 
 /**
  * The page-opening hero.
@@ -20,6 +22,12 @@ type PageHeroProps = {
   note?: string;
   /** The right-hand 5 columns. A visual, a glass panel, a form. */
   aside?: ReactNode;
+  /**
+   * The hero photograph. From 1024px it fills the right half of the band edge to
+   * edge and fades into the band colour behind the copy; below that it is a framed
+   * picture under the actions. With `aside`, the aside sits on top of it.
+   */
+  photo?: Photo;
   tone?: "white" | "light" | "tint";
   /** Eyebrow colour. Amber is the accent voice; blue is the default. */
   accent?: "brand" | "amber";
@@ -44,6 +52,7 @@ export function PageHero({
   actions,
   note,
   aside,
+  photo,
   tone = "white",
   accent = "brand",
   orbs = true,
@@ -56,10 +65,12 @@ export function PageHero({
       <div
         className={cn(
           "grid items-center gap-12",
-          aside ? "lg:grid-cols-12 lg:gap-16" : "lg:grid-cols-12",
+          "lg:grid-cols-12",
+          (aside || photo) && "lg:gap-16",
+          photo && (aside ? "lg:min-h-[28rem]" : "lg:min-h-[20rem]"),
         )}
       >
-        <div className={aside ? "lg:col-span-7" : "lg:col-span-8"}>
+        <div className={photo ? "relative z-10 lg:col-span-6" : aside ? "lg:col-span-7" : "lg:col-span-8"}>
           <span
             className={cn(
               "reveal eyebrow mb-4 block",
@@ -92,7 +103,19 @@ export function PageHero({
             </ul>
           ) : null}
         </div>
-        {aside ? <div className="lg:col-span-5">{aside}</div> : null}
+        {photo ? (
+          <div className="lg:col-span-6 lg:self-end">
+            <PhotoFrame
+              photo={photo}
+              preload
+              sizes="(min-width: 1024px) 60vw, calc(100vw - 48px)"
+              className="hero-photo rounded-3xl shadow-2 lg:absolute lg:-inset-y-24 lg:left-[42%] lg:right-[calc(50%-50vw)] lg:aspect-auto lg:rounded-none lg:bg-transparent lg:shadow-none"
+            />
+            {aside}
+          </div>
+        ) : aside ? (
+          <div className="lg:col-span-5">{aside}</div>
+        ) : null}
       </div>
     </Section>
   );

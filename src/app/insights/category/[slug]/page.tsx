@@ -6,6 +6,7 @@ import { BookConversationButton, ConversationCTABand } from '@/components/layout
 import { Button } from '@/components/ui/Button';
 import { CardGrid, CardGridItem } from '@/components/ui/CardGrid';
 import { PageHero } from '@/components/ui/PageHero';
+import { PhotoFrame } from '@/components/ui/PhotoFrame';
 import { Section } from '@/components/ui/Section';
 import { Surface } from '@/components/ui/Surface';
 import {
@@ -15,6 +16,7 @@ import {
   type Article,
 } from '@/lib/articles';
 import { pageMetadata } from '@/lib/metadata';
+import { articleCover, categoryCover } from '@/lib/photos';
 import { formatDate } from '@/lib/utils';
 
 export function generateStaticParams() {
@@ -44,6 +46,13 @@ function ArticleCard({ article }: { article: Article }) {
       <Surface
         interactive
         className="h-full"
+        media={
+          <PhotoFrame
+            photo={articleCover(article.slug)}
+            sizes="(min-width: 1024px) 325px, (min-width: 640px) 50vw, calc(100vw - 48px)"
+            className="rounded-none"
+          />
+        }
         header={
           <span className="font-body text-[length:var(--step--1)] font-medium uppercase text-brand-ink">
             {article.category}
@@ -76,6 +85,7 @@ export default async function CategoryPage({
         title={category.name}
         lead={category.desc}
         accent="amber"
+        photo={categoryCover(category.slug)}
         actions={
           <Button href="/insights" variant="quiet">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
