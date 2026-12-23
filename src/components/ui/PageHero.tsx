@@ -109,7 +109,7 @@ export function PageHero({
               photo={photo}
               preload
               sizes="(min-width: 1024px) 60vw, calc(100vw - 48px)"
-              className="hero-photo rounded-3xl shadow-2 lg:absolute lg:-inset-y-24 lg:left-[42%] lg:right-[calc(50%-50vw)] lg:aspect-auto lg:rounded-none lg:bg-transparent lg:shadow-none"
+              className="rounded-3xl shadow-2 lg:absolute lg:-inset-y-24 lg:left-[42%] lg:right-[calc(50%-50vw)] lg:aspect-auto lg:rounded-none lg:bg-transparent lg:shadow-none lg:[mask-image:linear-gradient(to_right,transparent_4%,black_44%)]"
             />
             {aside}
           </div>
