@@ -24,7 +24,7 @@ import { StageRail } from "@/components/ui/StageRail";
 import { Surface, SectionHeader } from "@/components/ui/Surface";
 import { pageMetadata } from "@/lib/metadata";
 import { jsonLdScript, personAndServiceJsonLd } from "@/lib/jsonLd";
-import { PHOTOS, PILLAR_PHOTOS } from "@/lib/photos";
+import { PHOTOS, PILLARS_SCENE, PILLAR_PHOTOS } from "@/lib/photos";
 import {
   CORE_OBJECTIVE,
   GUIDING_PRINCIPLE,
@@ -76,8 +76,7 @@ export default function HomePage() {
       {/* 1. Hero */}
       <PageHero
         eyebrow={`${PUBLIC_TITLE} · Dubai, UAE`}
-        photo={PHOTOS.threePillars}
-        tall
+        scene={PILLARS_SCENE}
         title={
           <>
             Build a <span className="brand-gradient-text">successful and scalable business.</span>

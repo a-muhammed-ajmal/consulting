@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
+import { getImageProps } from "next/image";
 import { cn } from "@/lib/utils";
 import { PhotoFrame } from "@/components/ui/PhotoFrame";
 import { Section } from "@/components/ui/Section";
-import type { Photo } from "@/lib/photos";
+import type { Photo, Scene } from "@/lib/photos";
 
 /**
  * The page-opening hero.
@@ -28,8 +29,11 @@ type PageHeroProps = {
    * picture under the actions. With `aside`, the aside sits on top of it.
    */
   photo?: Photo;
-  /** A taller photo at every width, for the home page. */
-  tall?: boolean;
+  /**
+   * A picture that fills the whole band behind the copy, for the home page. Below
+   * 1024px the copy sits in its sky and the subject stands underneath.
+   */
+  scene?: Scene;
   tone?: "white" | "light" | "tint";
   /** Eyebrow colour. Amber is the accent voice; blue is the default. */
   accent?: "brand" | "amber";
@@ -55,7 +59,7 @@ export function PageHero({
   note,
   aside,
   photo,
-  tall = false,
+  scene,
   tone = "white",
   accent = "brand",
   orbs = true,
@@ -63,17 +67,27 @@ export function PageHero({
   signals,
 }: PageHeroProps) {
   return (
-    <Section tone={tone} width="wide" orbs={orbs} className="py-16 md:py-24">
+    <Section
+      tone={tone}
+      width="wide"
+      orbs={orbs && !scene}
+      backdrop={scene ? <SceneBackdrop scene={scene} /> : undefined}
+      className={cn(
+        "py-16 md:py-24",
+        scene && "bg-brand-tint pb-[92vw] pt-12 sm:pb-[23rem] md:pb-[23rem] md:pt-20 lg:py-24",
+      )}
+    >
       {spokeArc ? <SpokeArc /> : null}
       <div
         className={cn(
           "grid items-center gap-12",
           "lg:grid-cols-12",
           (aside || photo) && "lg:gap-16",
-          photo && (tall || aside ? "lg:min-h-[28rem]" : "lg:min-h-[20rem]"),
+          photo && (aside ? "lg:min-h-[28rem]" : "lg:min-h-[20rem]"),
+          scene && "lg:min-h-[28rem]",
         )}
       >
-        <div className={photo ? "relative z-10 lg:col-span-6" : aside ? "lg:col-span-7" : "lg:col-span-8"}>
+        <div className={photo || scene ? "relative z-10 lg:col-span-6" : aside ? "lg:col-span-7" : "lg:col-span-8"}>
           <span
             className={cn(
               "reveal eyebrow mb-4 block",
@@ -89,7 +103,7 @@ export function PageHero({
             <p
               className={cn(
                 "reveal mt-6 max-w-2xl font-body text-[length:var(--step-0)] leading-relaxed text-muted",
-                photo && "lg:max-w-lg",
+                (photo || scene) && "lg:max-w-lg",
               )}
             >
               {lead}
@@ -117,10 +131,7 @@ export function PageHero({
               photo={photo}
               preload
               sizes="(min-width: 1024px) 60vw, calc(100vw - 48px)"
-              className={cn(
-                "rounded-3xl shadow-2 lg:absolute lg:-inset-y-24 lg:left-[42%] lg:right-[calc(50%-50vw)] lg:aspect-auto lg:rounded-none lg:bg-transparent lg:shadow-none lg:[mask-image:linear-gradient(to_right,transparent_2%,black_24%)]",
-                tall && "aspect-[5/4] sm:aspect-[3/2]",
-              )}
+              className="rounded-3xl shadow-2 lg:absolute lg:-inset-y-24 lg:left-[42%] lg:right-[calc(50%-50vw)] lg:aspect-auto lg:rounded-none lg:bg-transparent lg:shadow-none lg:[mask-image:linear-gradient(to_right,transparent_2%,black_24%)]"
             />
             {aside}
           </div>
@@ -129,6 +140,34 @@ export function PageHero({
         ) : null}
       </div>
     </Section>
+  );
+}
+
+/** The full-band picture, with a light veil on the side the copy sits on. */
+function SceneBackdrop({ scene }: { scene: Scene }) {
+  const common = { alt: scene.alt, loading: "eager", fetchPriority: "high" } as const;
+  const { props: wide } = getImageProps({
+    ...common,
+    src: scene.wide,
+    sizes: "(min-width: 1024px) 2048px, 1475px",
+  });
+  const { props: narrow } = getImageProps({ ...common, src: scene.narrow, sizes: "100vw" });
+
+  return (
+    <>
+      <picture>
+        <source media="(min-width: 640px)" srcSet={wide.srcSet} sizes={wide.sizes} />
+        <img
+          {...narrow}
+          alt={scene.alt}
+          className="absolute inset-x-0 bottom-0 h-auto w-full sm:h-[26rem] sm:object-cover sm:object-right lg:h-[80%] xl:h-full"
+        />
+      </picture>
+      <div
+        className="absolute inset-0 bg-gradient-to-b from-white/60 via-white/25 to-transparent lg:bg-gradient-to-r lg:from-white/70 lg:via-white/40 lg:via-35% lg:to-transparent lg:to-60%"
+        aria-hidden="true"
+      />
+    </>
   );
 }
 
