@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import {
   ArrowRight,
   Banknote,
@@ -12,7 +11,6 @@ import {
   UserRound,
   Users,
 } from "lucide-react";
-import { SequenceRail } from "@/components/home/Graphics";
 import { BookConversationButton, ConversationCTABand } from "@/components/layout/ConversationCta";
 import { Button } from "@/components/ui/Button";
 import { CardGrid, CardGridItem } from "@/components/ui/CardGrid";
@@ -47,6 +45,9 @@ export const metadata = pageMetadata({
 
 /* ANCHOR §9 — the objective, in the source order. */
 const objectiveIcons = [TrendingUp, Users, BarChart3];
+
+/* ANCHOR §10.2 — the three steps, named for the heading. */
+const [owner, system, team] = GUIDING_PRINCIPLE.steps;
 
 /** Two-up cards from 768px, full width below. */
 const HALF_WIDTH = "(min-width: 1280px) 600px, (min-width: 768px) 47vw, calc(100vw - 48px)";
@@ -166,33 +167,38 @@ export default function HomePage() {
       <Section tone="light" width="wide" divided>
         <SectionHeader
           eyebrow="Guiding principle"
-          title={GUIDING_PRINCIPLE.steps.map((step, index) => (
-            <Fragment key={step.name}>
-              {index > 0 ? " → " : null}
-              {/* Each name holds together, so none breaks at its hyphen. */}
-              <span className="whitespace-nowrap">{step.name}</span>
-            </Fragment>
-          ))}
+          className="lg:max-w-none"
+          title={
+            // One line on a desktop, two on a phone. The size gives way a little below 393px so it never needs three.
+            <span className="text-[length:min(1em,5.6vw)]">
+              <span className="whitespace-nowrap">
+                {owner.name} → {system.name}
+              </span>{" "}
+              <span className="whitespace-nowrap">→ {team.name}</span>
+            </span>
+          }
         />
-        {/* One picture, three stages: each card sits under the part of the scene it explains. */}
-        <PhotoFrame
-          photo={PHOTOS.ownerToTeam}
-          sizes="(min-width: 1280px) 1200px, calc(100vw - 48px)"
-          className="mt-12 aspect-[2/1] rounded-3xl shadow-2"
-        />
-        <ol className="mt-5 grid gap-5 md:grid-cols-3">
-          {GUIDING_PRINCIPLE.steps.map((step, index) => (
-            <li key={step.name} className="stage-reveal rounded-2xl border border-line bg-white p-5 shadow-1">
-              <div className="flex items-center gap-3">
-                <IconTile variant="numeral">0{index + 1}</IconTile>
-                <h3 className="font-heading text-[length:var(--step-1)] font-bold text-ink">{step.name}</h3>
-              </div>
-              <p className="mt-3 font-body text-[length:var(--step-0)] leading-relaxed text-muted">{step.line}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-12">
-          <SequenceRail steps={GUIDING_PRINCIPLE.sequence} label={GUIDING_PRINCIPLE.sequence.join(" → ")} />
+        {/* From `lg` the steps stand beside the picture, so the whole section shows on one screen. */}
+        <div className="mt-12 grid gap-5 lg:mt-8 lg:grid-cols-12 lg:gap-6">
+          <PhotoFrame
+            photo={PHOTOS.ownerToTeam}
+            sizes="(min-width: 1280px) 954px, (min-width: 1024px) 64vw, calc(100vw - 48px)"
+            className="aspect-[2/1] rounded-3xl shadow-2 lg:col-span-8 lg:self-center xl:col-span-9"
+          />
+          <ol className="grid gap-5 md:grid-cols-3 lg:col-span-4 lg:grid-cols-1 lg:gap-4 xl:col-span-3">
+            {GUIDING_PRINCIPLE.steps.map((step, index) => (
+              <li
+                key={step.name}
+                className="stage-reveal flex flex-col justify-center rounded-2xl border border-line bg-white p-5 shadow-1 md:justify-start lg:justify-center"
+              >
+                <div className="flex items-center gap-3">
+                  <IconTile variant="numeral">0{index + 1}</IconTile>
+                  <h3 className="font-heading text-[length:var(--step-1)] font-bold text-ink">{step.name}</h3>
+                </div>
+                <p className="mt-3 font-body text-[length:var(--step-0)] leading-relaxed text-muted">{step.line}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </Section>
 

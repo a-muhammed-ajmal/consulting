@@ -1,4 +1,3 @@
-import { SequenceRail } from "@/components/home/Graphics";
 import { BookConversationButton, ConversationCTABand } from "@/components/layout/ConversationCta";
 import { ComponentVisual } from "@/components/services/ComponentVisual";
 import { IconTile } from "@/components/ui/IconTile";
@@ -152,10 +151,27 @@ export default function ServicesPage() {
           />
           <div className="lg:col-span-7">
             <SectionHeader eyebrow="Getting started" title="How we start" />
-            <div className="mt-10">
-              <SequenceRail steps={HOW_WE_START} label={HOW_WE_START.join(" → ")} />
+            {/* The numbers match the three panels of the picture. */}
+            <ol className="mt-6 divide-y divide-line rounded-2xl border border-line bg-white px-5 shadow-1">
+              {HOW_WE_START.map((step, index) => (
+                <li
+                  key={step}
+                  className="flex items-center gap-4 py-4 font-heading text-[length:var(--step-0)] font-bold text-ink"
+                >
+                  <span
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent font-mono text-[length:var(--step-0)]"
+                    aria-hidden="true"
+                  >
+                    {index + 1}
+                  </span>
+                  {step}
+                </li>
+              ))}
+            </ol>
+            <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+              <BookConversationButton />
+              <p className="font-heading text-[length:var(--step-0)] font-bold text-ink">{PRICING_LINE}</p>
             </div>
-            <h3 className="mt-10 font-heading text-[length:var(--step-2)] font-bold text-ink">{PRICING_LINE}</h3>
           </div>
         </div>
       </Section>

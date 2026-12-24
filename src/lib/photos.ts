@@ -10,6 +10,7 @@ import insightEnvelope from "@/assets/photos/insight-envelope.jpg";
 import keyRing from "@/assets/photos/key-ring.jpg";
 import notebookDesk from "@/assets/photos/notebook-desk.jpg";
 import officeSkyline from "@/assets/photos/office-skyline.jpg";
+import oneButton from "@/assets/photos/one-button.jpg";
 import ownerToTeam from "@/assets/photos/owner-to-team.jpg";
 import pillarsNarrow from "@/assets/photos/pillars-narrow.jpg";
 import pillarsWide from "@/assets/photos/pillars-wide.jpg";
@@ -27,7 +28,6 @@ import servicesNarrow from "@/assets/photos/services-narrow.jpg";
 import servicesWide from "@/assets/photos/services-wide.jpg";
 import skylineNight from "@/assets/photos/skyline-night.jpg";
 import threeStands from "@/assets/photos/three-stands.jpg";
-import untangled from "@/assets/photos/untangled.jpg";
 
 /**
  * Every photograph and illustration on the public site, in one register.
@@ -53,7 +53,7 @@ export const PHOTOS = {
   deskOrganised: { image: deskOrganised, alt: "An orderly desk in morning light with a laptop, a row of folders, and a planning board" },
   risingSteps: { image: risingSteps, alt: "A white staircase rising in even steps to an open doorway and blue sky" },
   notebookDesk: { image: notebookDesk, alt: "An open notebook and pen beside a stack of books at a window" },
-  untangled: { image: untangled, alt: "A tangled blue cord that runs out into one straight line" },
+  oneButton: { image: oneButton, alt: "A finger pressing one blue button with a check mark" },
   exactFit: { image: exactFit, alt: "A hand pressing a yellow piece into the last matching gap of a wooden puzzle" },
   caredFor: { image: caredFor, alt: "Four hands watering, planting, and supporting one young tree" },
   insightEnvelope: { image: insightEnvelope, alt: "A paper envelope opening to a yellow light bulb, a chart, a gear, and a paper plane" },

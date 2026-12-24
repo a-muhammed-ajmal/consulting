@@ -31,7 +31,7 @@ const credentials = [
 ];
 
 const principles = [
-  { title: "Simple", body: "Use operating structures people can understand and apply.", photo: PHOTOS.untangled },
+  { title: "Simple", body: "Use operating structures people can understand and apply.", photo: PHOTOS.oneButton },
   { title: "Practical", body: "Prioritize changes that fit the reality of the business.", photo: PHOTOS.exactFit },
   { title: "Sustainable", body: "Build systems the team can maintain after implementation.", photo: PHOTOS.caredFor },
 ];
