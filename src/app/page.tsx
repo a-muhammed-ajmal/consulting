@@ -76,7 +76,8 @@ export default function HomePage() {
       {/* 1. Hero */}
       <PageHero
         eyebrow={`${PUBLIC_TITLE} · Dubai, UAE`}
-        photo={PHOTOS.teamMeeting}
+        photo={PHOTOS.threePillars}
+        tall
         title={
           <>
             Build a <span className="brand-gradient-text">successful and scalable business.</span>

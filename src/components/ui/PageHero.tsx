@@ -28,6 +28,8 @@ type PageHeroProps = {
    * picture under the actions. With `aside`, the aside sits on top of it.
    */
   photo?: Photo;
+  /** A taller photo at every width, for the home page. */
+  tall?: boolean;
   tone?: "white" | "light" | "tint";
   /** Eyebrow colour. Amber is the accent voice; blue is the default. */
   accent?: "brand" | "amber";
@@ -53,6 +55,7 @@ export function PageHero({
   note,
   aside,
   photo,
+  tall = false,
   tone = "white",
   accent = "brand",
   orbs = true,
@@ -67,7 +70,7 @@ export function PageHero({
           "grid items-center gap-12",
           "lg:grid-cols-12",
           (aside || photo) && "lg:gap-16",
-          photo && (aside ? "lg:min-h-[28rem]" : "lg:min-h-[20rem]"),
+          photo && (tall || aside ? "lg:min-h-[28rem]" : "lg:min-h-[20rem]"),
         )}
       >
         <div className={photo ? "relative z-10 lg:col-span-6" : aside ? "lg:col-span-7" : "lg:col-span-8"}>
@@ -114,7 +117,10 @@ export function PageHero({
               photo={photo}
               preload
               sizes="(min-width: 1024px) 60vw, calc(100vw - 48px)"
-              className="rounded-3xl shadow-2 lg:absolute lg:-inset-y-24 lg:left-[42%] lg:right-[calc(50%-50vw)] lg:aspect-auto lg:rounded-none lg:bg-transparent lg:shadow-none lg:[mask-image:linear-gradient(to_right,transparent_2%,black_24%)]"
+              className={cn(
+                "rounded-3xl shadow-2 lg:absolute lg:-inset-y-24 lg:left-[42%] lg:right-[calc(50%-50vw)] lg:aspect-auto lg:rounded-none lg:bg-transparent lg:shadow-none lg:[mask-image:linear-gradient(to_right,transparent_2%,black_24%)]",
+                tall && "aspect-[5/4] sm:aspect-[3/2]",
+              )}
             />
             {aside}
           </div>

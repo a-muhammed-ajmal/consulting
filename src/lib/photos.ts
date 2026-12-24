@@ -15,18 +15,16 @@ import sectorTrading from "@/assets/photos/sector-trading.jpg";
 import skylineNight from "@/assets/photos/skyline-night.jpg";
 import strategyCards from "@/assets/photos/strategy-cards.jpg";
 import systemsLaptop from "@/assets/photos/systems-laptop.jpg";
-import teamMeeting from "@/assets/photos/team-meeting.jpg";
 import threeColumns from "@/assets/photos/three-columns.jpg";
+import threePillars from "@/assets/photos/three-pillars.jpg";
 
 /**
  * Every photograph on the public site, in one register.
  *
  * Static imports, so each file carries its own dimensions, blur placeholder, and
- * content-hashed URL. `founderWide` is the founder. `teamMeeting` is
- * a licensed stock photograph (Pexels 3182812, free for commercial use, no credit
- * required), with its plain wall extended on the left for the hero fade. Every other scene is AI-generated. None shows a client, a colleague, a
- * project, a result, or the practice's own premises, and no alt text or caption may
- * say so.
+ * content-hashed URL. `founderWide` is the founder; every other scene is
+ * AI-generated. None shows a client, a project, a result, or the practice's own
+ * premises, and no alt text or caption may say so.
  */
 export interface Photo {
   readonly image: StaticImageData;
@@ -38,7 +36,11 @@ export interface Photo {
 
 export const PHOTOS = {
   founderWide: { image: founderWide, alt: "Muhammed Ajmal, Business Consultant, Dubai", position: "50% 0%" },
-  teamMeeting: { image: teamMeeting, alt: "Five colleagues smiling around a laptop at a wooden table", position: "100% 50%" },
+  threePillars: {
+    image: threePillars,
+    alt: "A white building rising in steps on three blue pillars marked with people, a gear, and a target, with a golden arrow climbing over its roof",
+    position: "100% 50%",
+  },
   officeSkyline: { image: officeSkyline, alt: "A bright meeting table beside tall windows overlooking the Dubai skyline" },
   skylineNight: { image: skylineNight, alt: "The Dubai skyline at night", position: "70% 72%" },
   deskOverloaded: { image: deskOverloaded, alt: "A desk late at night, crowded with stacked folders, loose papers, and cables" },
