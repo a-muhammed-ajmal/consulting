@@ -80,6 +80,8 @@ export interface Scene {
   readonly wide: StaticImageData;
   readonly narrow: StaticImageData;
   readonly alt: string;
+  /** Size the band to the screen, so the whole hero is seen without scrolling. */
+  readonly fitScreen?: boolean;
 }
 
 /** Home. Both files start at `--color-brand-tint`, so the band runs into the sky. */
@@ -87,6 +89,7 @@ export const PILLARS_SCENE: Scene = {
   wide: pillarsWide,
   narrow: pillarsNarrow,
   alt: "Three blue pillars named Teams, Systems, and Strategies hold up a business as it grows: a small shop marked Start, an office marked Grow, and a tall tower marked Scale, under a rising golden arrow",
+  fitScreen: true,
 };
 
 /** Services. Three meshed gears: when one sticks, all of them stop. */

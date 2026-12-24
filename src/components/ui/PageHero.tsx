@@ -74,7 +74,11 @@ export function PageHero({
       backdrop={scene ? <SceneBackdrop scene={scene} /> : undefined}
       className={cn(
         "py-16 md:py-24",
-        scene && "bg-brand-tint pb-[92vw] pt-12 sm:pb-[23rem] md:pb-[23rem] md:pt-20 lg:py-24",
+        scene && "bg-brand-tint",
+        scene && !scene.fitScreen && "pb-[92vw] pt-12 sm:pb-[23rem] md:pb-[23rem] md:pt-20 lg:py-24",
+        // On a phone the picture takes the height the copy leaves free (27.5rem is the header plus the copy).
+        scene?.fitScreen &&
+          "pb-(--scene-h) pt-8 [--scene-h:clamp(14rem,calc(100svh-27.5rem),18rem)] sm:[--scene-h:21.5rem] md:pb-(--scene-h) md:pt-16 lg:py-16",
       )}
     >
       {spokeArc ? <SpokeArc /> : null}
@@ -84,7 +88,8 @@ export function PageHero({
           "lg:grid-cols-12",
           (aside || photo) && "lg:gap-16",
           photo && (aside ? "lg:min-h-[28rem]" : "lg:min-h-[20rem]"),
-          scene && "lg:min-h-[28rem]",
+          scene && !scene.fitScreen && "lg:min-h-[28rem]",
+          scene?.fitScreen && "lg:min-h-[clamp(23rem,calc(100svh-14rem),28rem)]",
         )}
       >
         <div className={photo || scene ? "relative z-10 lg:col-span-6" : aside ? "lg:col-span-7" : "lg:col-span-8"}>
@@ -155,7 +160,7 @@ function SceneBackdrop({ scene }: { scene: Scene }) {
     src: scene.wide,
     sizes: "(min-width: 1024px) 2048px, 1475px",
   });
-  const { props: narrow } = getImageProps({ ...common, src: scene.narrow, sizes: "100vw" });
+  const { props: narrow } = getImageProps({ ...common, src: scene.narrow, sizes: scene.fitScreen ? "553px" : "100vw" });
 
   return (
     <>
@@ -164,7 +169,13 @@ function SceneBackdrop({ scene }: { scene: Scene }) {
         <img
           {...narrow}
           alt={scene.alt}
-          className="absolute inset-x-0 bottom-0 h-auto w-full sm:h-[26rem] sm:object-cover sm:object-right lg:h-[72%] xl:h-[94%] 2xl:h-full min-[2000px]:left-auto min-[2000px]:w-auto min-[2000px]:max-w-none min-[2000px]:[mask-image:linear-gradient(to_right,transparent,black_20%)]"
+          className={cn(
+            "absolute inset-x-0 bottom-0 w-full",
+            scene.fitScreen
+              ? // The offsets hold the subject just right of centre, beside the copy, at every width.
+                "h-(--scene-h) object-cover object-center sm:object-[right_min(0px,calc(50vw-27.25rem))_top_50%] lg:h-[72%] lg:object-[right_calc(50vw-48.5rem)_top_50%] xl:h-[92%] xl:object-[right_calc(50vw-58rem)_top_50%] min-[116rem]:left-auto min-[116rem]:right-[calc(50vw-58rem)] min-[116rem]:w-auto min-[116rem]:max-w-none min-[116rem]:object-center min-[116rem]:[mask-image:linear-gradient(to_right,transparent,black_20%,black_90%,transparent)]"
+              : "h-auto sm:h-[26rem] sm:object-cover sm:object-right lg:h-[72%] xl:h-[94%] 2xl:h-full min-[2000px]:left-auto min-[2000px]:w-auto min-[2000px]:max-w-none min-[2000px]:[mask-image:linear-gradient(to_right,transparent,black_20%)]",
+          )}
         />
       </picture>
       <div
