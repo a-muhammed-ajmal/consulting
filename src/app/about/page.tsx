@@ -31,9 +31,9 @@ const credentials = [
 ];
 
 const principles = [
-  { title: "Simple", body: "Use operating structures people can understand and apply.", photo: PHOTOS.deskOrganised },
-  { title: "Practical", body: "Prioritize changes that fit the reality of the business.", photo: PHOTOS.sectorTrading },
-  { title: "Sustainable", body: "Build systems the team can maintain after implementation.", photo: PHOTOS.openOffice },
+  { title: "Simple", body: "Use operating structures people can understand and apply.", photo: PHOTOS.untangled },
+  { title: "Practical", body: "Prioritize changes that fit the reality of the business.", photo: PHOTOS.exactFit },
+  { title: "Sustainable", body: "Build systems the team can maintain after implementation.", photo: PHOTOS.caredFor },
 ];
 
 /* ANCHOR §5 — core capability. Each is common alone; the combination inside a
@@ -113,9 +113,9 @@ export default function AboutPage() {
           <div className="space-y-5 font-body text-[length:var(--step-0)] leading-relaxed text-muted lg:col-span-7">
             <p>The work is grounded in business management, systems thinking, and practical execution. Applied AI is used as an enabling capability—where it improves capacity, speed, or visibility—not as a product in itself.</p>
             <PhotoFrame
-              photo={PHOTOS.strategyCards}
+              photo={PHOTOS.threeStands}
               sizes="(min-width: 1024px) 50vw, calc(100vw - 48px)"
-              className="rounded-3xl shadow-2 lg:aspect-[16/9]"
+              className="aspect-[16/9] rounded-3xl shadow-2"
             />
           </div>
         </div>
@@ -151,9 +151,9 @@ export default function AboutPage() {
         <SectionHeader eyebrow="How I work" title="Four capabilities, applied in order." />
         <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
           <PhotoFrame
-            photo={PHOTOS.systemsLaptop}
+            photo={PHOTOS.fourLayers}
             sizes="(min-width: 1024px) 36vw, calc(100vw - 48px)"
-            className="rounded-3xl shadow-2 lg:col-span-5 lg:aspect-[5/4]"
+            className="rounded-3xl shadow-2 lg:col-span-5"
           />
           <div className="lg:col-span-7">
             <StageRail stages={howIWork} />

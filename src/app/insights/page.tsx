@@ -173,7 +173,7 @@ export default function InsightsPage() {
       <Section tone="tint" width="wide" orbs>
         <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-16">
           <PhotoFrame
-            photo={PHOTOS.deskOrganised}
+            photo={PHOTOS.insightEnvelope}
             sizes="(min-width: 1024px) 36vw, calc(100vw - 48px)"
             className="rounded-3xl shadow-2 lg:col-span-5"
           />

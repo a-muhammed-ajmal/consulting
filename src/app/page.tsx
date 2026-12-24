@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import {
   ArrowRight,
   Banknote,
@@ -20,7 +21,6 @@ import { PageHero } from "@/components/ui/PageHero";
 import { PhotoFrame } from "@/components/ui/PhotoFrame";
 import { PILLAR_COMPONENT_ICONS } from "@/components/ui/pillarIcons";
 import { Section } from "@/components/ui/Section";
-import { StageRail } from "@/components/ui/StageRail";
 import { Surface, SectionHeader } from "@/components/ui/Surface";
 import { pageMetadata } from "@/lib/metadata";
 import { jsonLdScript, personAndServiceJsonLd } from "@/lib/jsonLd";
@@ -133,9 +133,9 @@ export default function HomePage() {
       <Section width="wide" orbs>
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
           <PhotoFrame
-            photo={PHOTOS.risingSteps}
+            photo={PHOTOS.runsItself}
             sizes="(min-width: 1024px) 36vw, calc(100vw - 48px)"
-            className="rounded-3xl shadow-2 lg:col-span-5 lg:aspect-[5/4]"
+            className="rounded-3xl shadow-2 lg:col-span-5"
           />
           <div className="lg:col-span-7">
             <p className="eyebrow mb-3">Core objective</p>
@@ -166,24 +166,31 @@ export default function HomePage() {
       <Section tone="light" width="wide" divided>
         <SectionHeader
           eyebrow="Guiding principle"
-          title={GUIDING_PRINCIPLE.steps.map((step) => step.name).join(" → ")}
+          title={GUIDING_PRINCIPLE.steps.map((step, index) => (
+            <Fragment key={step.name}>
+              {index > 0 ? " → " : null}
+              {/* Each name holds together, so none breaks at its hyphen. */}
+              <span className="whitespace-nowrap">{step.name}</span>
+            </Fragment>
+          ))}
         />
-        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
-          <div className="lg:col-span-7">
-            <StageRail
-              stages={GUIDING_PRINCIPLE.steps.map((step, index) => ({
-                marker: `0${index + 1}`,
-                title: step.name,
-                body: step.line,
-              }))}
-            />
-          </div>
-          <PhotoFrame
-            photo={PHOTOS.notebookDesk}
-            sizes="(min-width: 1024px) 36vw, calc(100vw - 48px)"
-            className="order-first rounded-3xl shadow-2 lg:order-none lg:col-span-5 lg:aspect-[5/4]"
-          />
-        </div>
+        {/* One picture, three stages: each card sits under the part of the scene it explains. */}
+        <PhotoFrame
+          photo={PHOTOS.ownerToTeam}
+          sizes="(min-width: 1280px) 1200px, calc(100vw - 48px)"
+          className="mt-12 aspect-[2/1] rounded-3xl shadow-2"
+        />
+        <ol className="mt-5 grid gap-5 md:grid-cols-3">
+          {GUIDING_PRINCIPLE.steps.map((step, index) => (
+            <li key={step.name} className="stage-reveal rounded-2xl border border-line bg-white p-5 shadow-1">
+              <div className="flex items-center gap-3">
+                <IconTile variant="numeral">0{index + 1}</IconTile>
+                <h3 className="font-heading text-[length:var(--step-1)] font-bold text-ink">{step.name}</h3>
+              </div>
+              <p className="mt-3 font-body text-[length:var(--step-0)] leading-relaxed text-muted">{step.line}</p>
+            </li>
+          ))}
+        </ol>
         <div className="mt-12">
           <SequenceRail steps={GUIDING_PRINCIPLE.sequence} label={GUIDING_PRINCIPLE.sequence.join(" → ")} />
         </div>

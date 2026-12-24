@@ -238,7 +238,9 @@ Nine exist in `src/components/ui/`, across eight files — `SectionHeader` is a 
 
 **`<SectionHeader>`** — `eyebrow` / `title` / `description`, with `align`.
 
-**`<PhotoFrame>`** — the one way a photograph is placed. Takes a `photo` from the register in `src/lib/photos.ts`, a required `sizes`, and `preload` for above-the-fold pictures only. Children are laid over the picture; text on a photograph needs a scrim. Scenes are illustrative: never caption one as a client, a project, or a result.
+**`<PhotoFrame>`** — the one way a photograph is placed. Takes a `photo` from the register in `src/lib/photos.ts`, a required `sizes`, and `preload` for above-the-fold pictures only. Children are laid over the picture; text on a photograph needs a scrim. Scenes are illustrative: never caption one as a client, a project, or a result. Explainer pictures carry lettered names, so show each at its own ratio, uncropped; and give every section a different kind of picture.
+
+**`<ComponentVisual>`** — the small picture inside each pillar component card on `/services` (`src/components/services/`), keyed by the component name in `scalability.ts`. Built in HTML from the source text's own words, and hidden from screen readers because the card says the same in full. A new component needs its own visual, in a form no other one uses.
 
 **`<Input>` / `<Select>` / `<Textarea>` / `<Label>` / `<FieldError>`** — form controls, in `Field.tsx`.
 44px floor (textarea 92px), `--radius-1`, `--color-line` border going `--color-brand` on focus,

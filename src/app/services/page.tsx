@@ -1,5 +1,6 @@
 import { SequenceRail } from "@/components/home/Graphics";
 import { BookConversationButton, ConversationCTABand } from "@/components/layout/ConversationCta";
+import { ComponentVisual } from "@/components/services/ComponentVisual";
 import { IconTile } from "@/components/ui/IconTile";
 import { PageHero } from "@/components/ui/PageHero";
 import { PhotoFrame } from "@/components/ui/PhotoFrame";
@@ -68,34 +69,41 @@ function PillarSection({ pillar, tone }: { pillar: Pillar; tone: (typeof PILLAR_
               <span className="stage-marker font-mono" aria-hidden="true">
                 0{index + 1}
               </span>
-              <div className="stage-card rounded-2xl bg-white p-6 shadow-1">
+              {/* The visual sits under the title on small screens, and beside the text from `xl`. */}
+              <div className="stage-card grid rounded-2xl bg-white p-6 shadow-1 xl:grid-cols-[minmax(0,1fr)_15rem] xl:grid-rows-[auto_1fr] xl:gap-x-6">
                 <div className="flex items-center gap-3">
                   <ComponentIcon name={component.name} />
                   <h3 className="font-heading text-[length:var(--step-2)] font-bold text-ink">{component.name}</h3>
                 </div>
-                {component.lead ? (
-                  <p className="mt-3 font-body text-[length:var(--step-0)] leading-relaxed text-ink">{component.lead}</p>
-                ) : null}
-                {component.points ? (
-                  <ul className="mt-3 space-y-2">
-                    {component.points.map((point) => (
-                      <li
-                        key={point}
-                        className="flex gap-2 font-body text-[length:var(--step-0)] leading-relaxed text-muted"
-                      >
-                        <span className="text-brand-ink" aria-hidden="true">
-                          →
-                        </span>
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-                {component.note ? (
-                  <p className="mt-4 border-t border-line pt-3 font-body text-[length:var(--step-0)] font-medium leading-relaxed text-ink">
-                    {component.note}
-                  </p>
-                ) : null}
+                <ComponentVisual
+                  name={component.name}
+                  className="mt-4 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:mt-0 xl:self-center"
+                />
+                <div>
+                  {component.lead ? (
+                    <p className="mt-3 font-body text-[length:var(--step-0)] leading-relaxed text-ink">{component.lead}</p>
+                  ) : null}
+                  {component.points ? (
+                    <ul className="mt-3 space-y-2">
+                      {component.points.map((point) => (
+                        <li
+                          key={point}
+                          className="flex gap-2 font-body text-[length:var(--step-0)] leading-relaxed text-muted"
+                        >
+                          <span className="text-brand-ink" aria-hidden="true">
+                            →
+                          </span>
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {component.note ? (
+                    <p className="mt-4 border-t border-line pt-3 font-body text-[length:var(--step-0)] font-medium leading-relaxed text-ink">
+                      {component.note}
+                    </p>
+                  ) : null}
+                </div>
               </div>
             </li>
           ))}
@@ -138,9 +146,9 @@ export default function ServicesPage() {
       <Section tone="light" width="wide" divided>
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
           <PhotoFrame
-            photo={PHOTOS.threeStopRoad}
+            photo={PHOTOS.startStoryboard}
             sizes="(min-width: 1024px) 36vw, calc(100vw - 48px)"
-            className="rounded-3xl shadow-2 lg:col-span-5"
+            className="rounded-md shadow-2 lg:col-span-5"
           />
           <div className="lg:col-span-7">
             <SectionHeader eyebrow="Getting started" title="How we start" />

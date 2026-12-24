@@ -1,16 +1,21 @@
 import type { StaticImageData } from "next/image";
+import caredFor from "@/assets/photos/cared-for.jpg";
 import conversationChairs from "@/assets/photos/conversation-chairs.jpg";
 import deskOrganised from "@/assets/photos/desk-organised.jpg";
 import deskOverloaded from "@/assets/photos/desk-overloaded.jpg";
+import exactFit from "@/assets/photos/exact-fit.jpg";
 import founderWide from "@/assets/photos/founder-wide.jpg";
+import fourLayers from "@/assets/photos/four-layers.jpg";
+import insightEnvelope from "@/assets/photos/insight-envelope.jpg";
 import keyRing from "@/assets/photos/key-ring.jpg";
 import notebookDesk from "@/assets/photos/notebook-desk.jpg";
 import officeSkyline from "@/assets/photos/office-skyline.jpg";
-import openOffice from "@/assets/photos/open-office.jpg";
+import ownerToTeam from "@/assets/photos/owner-to-team.jpg";
 import pillarsNarrow from "@/assets/photos/pillars-narrow.jpg";
 import pillarsWide from "@/assets/photos/pillars-wide.jpg";
 import recordsShelf from "@/assets/photos/records-shelf.jpg";
 import risingSteps from "@/assets/photos/rising-steps.jpg";
+import runsItself from "@/assets/photos/runs-itself.jpg";
 import sectorContracting from "@/assets/photos/sector-contracting.jpg";
 import sectorProperty from "@/assets/photos/sector-property.jpg";
 import sectorTrading from "@/assets/photos/sector-trading.jpg";
@@ -21,11 +26,11 @@ import serviceTeams from "@/assets/photos/service-teams.jpg";
 import servicesNarrow from "@/assets/photos/services-narrow.jpg";
 import servicesWide from "@/assets/photos/services-wide.jpg";
 import skylineNight from "@/assets/photos/skyline-night.jpg";
-import strategyCards from "@/assets/photos/strategy-cards.jpg";
-import systemsLaptop from "@/assets/photos/systems-laptop.jpg";
+import threeStands from "@/assets/photos/three-stands.jpg";
+import untangled from "@/assets/photos/untangled.jpg";
 
 /**
- * Every photograph on the public site, in one register.
+ * Every photograph and illustration on the public site, in one register.
  *
  * Static imports, so each file carries its own dimensions, blur placeholder, and
  * content-hashed URL. `founderWide` is the founder; every other scene is
@@ -48,17 +53,23 @@ export const PHOTOS = {
   deskOrganised: { image: deskOrganised, alt: "An orderly desk in morning light with a laptop, a row of folders, and a planning board" },
   risingSteps: { image: risingSteps, alt: "A white staircase rising in even steps to an open doorway and blue sky" },
   notebookDesk: { image: notebookDesk, alt: "An open notebook and pen beside a stack of books at a window" },
-  openOffice: { image: openOffice, alt: "An open-plan office with tidy desks and tall windows" },
-  systemsLaptop: { image: systemsLaptop, alt: "A laptop showing a simple workflow of connected blocks" },
-  strategyCards: { image: strategyCards, alt: "Two hands arranging blue and yellow cards into a path beside a compass and notebook" },
+  untangled: { image: untangled, alt: "A tangled blue cord that runs out into one straight line" },
+  exactFit: { image: exactFit, alt: "A hand pressing a yellow piece into the last matching gap of a wooden puzzle" },
+  caredFor: { image: caredFor, alt: "Four hands watering, planting, and supporting one young tree" },
+  insightEnvelope: { image: insightEnvelope, alt: "A paper envelope opening to a yellow light bulb, a chart, a gear, and a paper plane" },
   sectorTrading: { image: sectorTrading, alt: "A warehouse aisle with boxes on tall racks and a yellow pallet jack" },
   sectorProperty: { image: sectorProperty, alt: "White residential buildings with glass balconies and palm trees" },
   sectorContracting: { image: sectorContracting, alt: "Steel pipework with a yellow safety helmet and work gloves in front" },
-  /* Explainers: the names are lettered into the picture, so show them at 3:2, uncropped. */
-  crewRowing: { image: serviceTeams, alt: "Five rowers in one boat pulling in time, seen from above, named A.S.K. hiring, Role clarity, Authority, Performance, and Appraisals" },
-  paperworkMachine: { image: serviceSystems, alt: "A friendly machine turns a heap of loose papers into neat folders and a clear dashboard: fragmented data, then AI and automation, then clear dashboards" },
-  strategyFunnel: { image: serviceStrategies, alt: "A paper funnel draws people in at the top, marked Magnetic, and pours out gold coins, marked Profitable, through Marketing, Positioning, Optimizing, and Pricing" },
-  threeStopRoad: { image: serviceStart, alt: "A desert road with three numbered stops: book a conversation, agree what to fix first, work across the pillars" },
+  /* Explainers: the names are lettered into the picture, so show each one uncropped. All are
+     3:2 except `ownerToTeam` (2:1) and `threeStands` (16:9). */
+  ownerToTeam: { image: ownerToTeam, alt: "Left to right: an owner buried in paperwork alone at night, the work flowing into one clear system, and a team working together while the owner stands back. Owner-driven, system-driven, team-enabled" },
+  runsItself: { image: runsItself, alt: "A small company building with staff working on every floor and a rising arrow on the roof, the owner resting in a deck chair outside, and a gold key on a stand: grows predictably, runs without you, ready to hand over" },
+  threeStands: { image: threeStands, alt: "Three stands joined by flowing paths: a compass and plans for management, connected cubes for systems, and a rocket beside rising steps for execution" },
+  fourLayers: { image: fourLayers, alt: "A blueprint of one building in four layers, from the ground up: business management, systems thinking, execution, and applied AI on top" },
+  roleBoard: { image: serviceTeams, alt: "A team in front of a whiteboard with five cards: A.S.K. hiring, clear roles, decision rights, regular feedback, and fair appraisals" },
+  systemsCampus: { image: serviceSystems, alt: "Four stations wired to one central AI chip: S.M.A.R.T. goals, central data, meeting rhythm, and simple SOPs" },
+  strategyInstruments: { image: serviceStrategies, alt: "Four instruments on one golden line: a magnet for 80/20 marketing, a compass for clear positioning, three linked rings for cross-functional work, and rising blocks for tiered pricing" },
+  startStoryboard: { image: serviceStart, alt: "A three-panel comic: two people talking over coffee, the same two circling the first item on a list, and a team raising three pillars. Book a conversation, agree what to fix first, work across the pillars" },
   conversationChairs: { image: conversationChairs, alt: "Two armchairs facing each other across a small table with coffee and a notebook" },
   keyRing: { image: keyRing, alt: "One ring holding every key, left on a desk in an empty office" },
   recordsShelf: { image: recordsShelf, alt: "Blue record binders on a shelf beside a locked cabinet" },
@@ -87,9 +98,9 @@ export const GEARS_SCENE: Scene = {
 
 /** One picture per pillar, keyed by the pillar's anchor id. Each is a different kind of picture. */
 export const PILLAR_PHOTOS: Readonly<Record<string, Photo>> = {
-  "committed-competent-teams": PHOTOS.crewRowing,
-  "simple-sustainable-ai-systems": PHOTOS.paperworkMachine,
-  "profitable-magnetic-strategies": PHOTOS.strategyFunnel,
+  "committed-competent-teams": PHOTOS.roleBoard,
+  "simple-sustainable-ai-systems": PHOTOS.systemsCampus,
+  "profitable-magnetic-strategies": PHOTOS.strategyInstruments,
 };
 
 const ARTICLE_COVERS: Readonly<Record<string, Photo>> = {
