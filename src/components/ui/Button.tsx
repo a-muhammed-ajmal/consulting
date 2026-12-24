@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type ButtonVariant = "primary" | "secondary" | "quiet" | "accent" | "danger";
+type ButtonVariant = "primary" | "secondary" | "quiet" | "accent" | "danger" | "whatsapp";
 
 type ButtonBaseProps = {
   children: ReactNode;
@@ -36,6 +36,7 @@ const variantClasses: Record<ButtonVariant, string> = {
   quiet: "border border-line bg-white text-ink hover:border-brand hover:text-brand-ink",
   accent: "bg-accent text-canvas-dark shadow-1 hover:bg-accent-hover hover:shadow-glow-amber",
   danger: "bg-danger text-white hover:bg-danger/90",
+  whatsapp: "bg-whatsapp text-canvas-dark shadow-1 hover:bg-whatsapp-hover",
 };
 
 /* One flat string on purpose: the previous multi-line `"..." + "..."` form lost

@@ -1,5 +1,6 @@
 import { CalendlyWidget } from "@/components/contact/CalendlyWidget";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { Button } from "@/components/ui/Button";
 import { Surface } from "@/components/ui/Surface";
 import { WHATSAPP_LINK } from "@/lib/env";
@@ -74,7 +75,8 @@ export default function ContactPage() {
 
             {WHATSAPP_LINK && (
               <div className="mt-4">
-                <Button href={WHATSAPP_LINK} external variant="quiet" fullWidth>
+                <Button href={WHATSAPP_LINK} external variant="whatsapp" fullWidth>
+                  <WhatsAppIcon className="h-6 w-6 text-white" />
                   Message on WhatsApp
                 </Button>
               </div>

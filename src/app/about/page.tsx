@@ -12,6 +12,7 @@ import { ABOUT_PORTRAIT, pageMetadata } from "@/lib/metadata";
 import { jsonLdScript, personAndServiceJsonLd } from "@/lib/jsonLd";
 import { PHOTOS } from "@/lib/photos";
 import { POSITIONING, PUBLIC_TITLE } from "@/lib/scalability";
+import { LINKEDIN_URL } from "@/lib/social";
 
 export const metadata = pageMetadata({
   title: "About Muhammed Ajmal | Business Consultant",
@@ -168,7 +169,7 @@ export default function AboutPage() {
               Current learning and professional development
             </h2>
             <a
-              href="https://www.linkedin.com/in/muhammed-ajmal-consultant/"
+              href={LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 inline-flex min-h-11 items-center gap-2 font-body text-[length:var(--step-0)] font-medium text-brand-ink underline transition-colors hover:text-brand"

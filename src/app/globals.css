@@ -85,6 +85,12 @@
 
   --color-focus:        #0066FF;
 
+  /* ── Third-party ───────────────────────────────────────────────────────── */
+  /* WhatsApp's own green, for WhatsApp controls only. White text on it is
+     2:1, so labels take --color-canvas-dark (10:1); only the mark is white. */
+  --color-whatsapp:       #25D366;
+  --color-whatsapp-hover: #1EBE5A;
+
   /* ── Font sizes ────────────────────────────────────────────────────────── */
   /* `text-xs` is the sanctioned micro-copy utility — badges, table cells, meta
      lines, form errors, uppercase labels. Binding it to --step--1 keeps those

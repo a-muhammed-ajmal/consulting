@@ -1,5 +1,6 @@
 import { SITE_URL } from "./env";
 import { SITE_NAME, AUTHOR_HEADSHOT_URL } from "./metadata";
+import { LINKEDIN_URL } from "./social";
 import type { Article } from "./articles";
 
 /**
@@ -25,7 +26,7 @@ export function personAndServiceJsonLd() {
         url: `${SITE_URL}/about`,
         image: AUTHOR_HEADSHOT_URL,
         knowsLanguage: ["English", "Arabic", "Hindi", "Malayalam", "Tamil", "Kannada"],
-        sameAs: ["https://www.linkedin.com/in/muhammed-ajmal-consultant/"],
+        sameAs: [LINKEDIN_URL],
         worksFor: { "@id": `${SITE_URL}#service` },
       },
       {

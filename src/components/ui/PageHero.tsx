@@ -83,7 +83,12 @@ export function PageHero({
             {title}
           </h1>
           {lead ? (
-            <p className="reveal mt-6 max-w-2xl font-body text-[length:var(--step-0)] leading-relaxed text-muted">
+            <p
+              className={cn(
+                "reveal mt-6 max-w-2xl font-body text-[length:var(--step-0)] leading-relaxed text-muted",
+                photo && "lg:max-w-lg",
+              )}
+            >
               {lead}
             </p>
           ) : null}
@@ -91,7 +96,7 @@ export function PageHero({
             <div className="reveal mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">{actions}</div>
           ) : null}
           {note ? (
-            <p className="reveal mt-4 font-body text-xs text-muted">{note}</p>
+            <p className={cn("reveal mt-4 font-body text-xs text-muted", photo && "lg:max-w-lg")}>{note}</p>
           ) : null}
           {signals?.length ? (
             <ul className="mt-10 grid gap-4 sm:grid-cols-3">
@@ -109,7 +114,7 @@ export function PageHero({
               photo={photo}
               preload
               sizes="(min-width: 1024px) 60vw, calc(100vw - 48px)"
-              className="rounded-3xl shadow-2 lg:absolute lg:-inset-y-24 lg:left-[42%] lg:right-[calc(50%-50vw)] lg:aspect-auto lg:rounded-none lg:bg-transparent lg:shadow-none lg:[mask-image:linear-gradient(to_right,transparent_4%,black_44%)]"
+              className="rounded-3xl shadow-2 lg:absolute lg:-inset-y-24 lg:left-[42%] lg:right-[calc(50%-50vw)] lg:aspect-auto lg:rounded-none lg:bg-transparent lg:shadow-none lg:[mask-image:linear-gradient(to_right,transparent_2%,black_24%)]"
             />
             {aside}
           </div>

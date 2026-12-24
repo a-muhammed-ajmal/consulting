@@ -68,26 +68,6 @@ const sectors = [
   { photo: PHOTOS.sectorContracting, name: "Specialty contracting and technical services" },
 ];
 
-/** The founder's portrait, set over the hero skyline. */
-function FounderCard() {
-  return (
-    <div className="relative z-10 -mt-24 ml-auto mr-4 w-48 sm:w-56 lg:mr-0 lg:mt-0 lg:w-72">
-      <div className="absolute -left-3 -top-3 h-20 w-20 rounded-tl-3xl border-l-2 border-t-2 border-accent" aria-hidden="true" />
-      <PhotoFrame
-        photo={PHOTOS.founderPortrait}
-        preload
-        sizes="(min-width: 1024px) 288px, (min-width: 640px) 224px, 192px"
-        className="aspect-[4/5] rounded-3xl border-4 border-white shadow-3"
-      >
-        <div className="glass-panel absolute inset-x-2 bottom-2 rounded-2xl px-3 py-2.5">
-          <p className="font-heading text-[length:var(--step-0)] font-bold text-ink">Muhammed Ajmal</p>
-          <p className="font-body text-xs text-brand-ink">{PUBLIC_TITLE}</p>
-        </div>
-      </PhotoFrame>
-    </div>
-  );
-}
-
 export default function HomePage() {
   return (
     <>
@@ -96,8 +76,7 @@ export default function HomePage() {
       {/* 1. Hero */}
       <PageHero
         eyebrow={`${PUBLIC_TITLE} · Dubai, UAE`}
-        photo={PHOTOS.officeSkyline}
-        aside={<FounderCard />}
+        photo={PHOTOS.teamMeeting}
         title={
           <>
             Build a <span className="brand-gradient-text">successful and scalable business.</span>

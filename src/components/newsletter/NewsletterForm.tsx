@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { ArrowRight, CircleCheck } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 const newsletterSchema = z.object({ email: z.string().email() });
 type NewsletterFields = z.infer<typeof newsletterSchema>;
@@ -14,8 +15,11 @@ type NewsletterFields = z.infer<typeof newsletterSchema>;
  *
  * The field id comes from useId() because both instances can appear on the same page —
  * a fixed id would duplicate and leave each <label htmlFor> pointing at the wrong input.
+ *
+ * `compact` keeps the field and button on one row at every width. On phones the
+ * button is the arrow alone, with its name still read out.
  */
-export function NewsletterForm() {
+export function NewsletterForm({ compact = false }: { compact?: boolean }) {
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const fieldId = useId();
   const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<NewsletterFields>({
@@ -50,7 +54,7 @@ export function NewsletterForm() {
   );
 
   return (
-    <form onSubmit={handleSubmit(submit)} className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+    <form onSubmit={handleSubmit(submit)} className={cn("flex gap-3", compact ? "flex-row flex-wrap" : "flex-col sm:flex-row sm:flex-wrap")}>
       <label htmlFor={fieldId} className="sr-only">Email address</label>
       <input
         id={fieldId}
@@ -65,7 +69,7 @@ export function NewsletterForm() {
         disabled={isSubmitting}
         className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-brand px-6 py-3 font-heading text-[length:var(--step-0)] font-bold text-white transition-[background-color,transform] duration-200 ease-out hover:-translate-y-px hover:bg-brand-hover disabled:pointer-events-none disabled:opacity-50"
       >
-        {isSubmitting ? 'Subscribing…' : 'Subscribe'}
+        <span className={cn(compact && 'sr-only sm:not-sr-only')}>{isSubmitting ? 'Subscribing…' : 'Subscribe'}</span>
         {!isSubmitting && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
       </button>
       {errors.email && <p role="alert" className="mt-1 w-full text-xs text-danger">Enter a valid email address.</p>}

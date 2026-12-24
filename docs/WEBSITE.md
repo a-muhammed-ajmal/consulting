@@ -141,6 +141,8 @@ mobile.
 
 The footer repeats the core navigation, Privacy, the Book a Conversation
 CTA, and this descriptor: *Helping SMEs build a successful and scalable business — based in Dubai, United Arab Emirates.*
+It closes with two icon links, WhatsApp (where configured) and LinkedIn,
+over a decorative Dubai skyline.
 
 The footer newsletter is factual and opt-in. It must not imply a
 delivery frequency or content volume that has not been approved. A new
