@@ -43,7 +43,6 @@ src/
   components/
     ui/             # Section, PageHero, Button, Surface + SectionHeader
     layout/         # Navigation, Footer, ConversationCta (Book a Conversation)
-    home/           # SequenceRail
     contact/        # ContactForm, CalendlyWidget
     admin/          # AdminSignOut, FdiTestStatusForm
     newsletter/     # NewsletterForm
