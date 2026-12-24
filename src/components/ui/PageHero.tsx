@@ -143,7 +143,11 @@ export function PageHero({
   );
 }
 
-/** The full-band picture, with a light veil on the side the copy sits on. */
+/**
+ * The full-band picture, with a light veil on the side the copy sits on. From
+ * 2000px the band is wider than the picture, so the picture keeps its height and
+ * fades into the band on the left instead of being cropped.
+ */
 function SceneBackdrop({ scene }: { scene: Scene }) {
   const common = { alt: scene.alt, loading: "eager", fetchPriority: "high" } as const;
   const { props: wide } = getImageProps({
@@ -160,7 +164,7 @@ function SceneBackdrop({ scene }: { scene: Scene }) {
         <img
           {...narrow}
           alt={scene.alt}
-          className="absolute inset-x-0 bottom-0 h-auto w-full sm:h-[26rem] sm:object-cover sm:object-right lg:h-[80%] xl:h-full"
+          className="absolute inset-x-0 bottom-0 h-auto w-full sm:h-[26rem] sm:object-cover sm:object-right lg:h-[72%] xl:h-[94%] 2xl:h-full min-[2000px]:left-auto min-[2000px]:w-auto min-[2000px]:max-w-none min-[2000px]:[mask-image:linear-gradient(to_right,transparent,black_20%)]"
         />
       </picture>
       <div

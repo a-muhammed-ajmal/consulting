@@ -66,7 +66,7 @@ export interface Scene {
 export const PILLARS_SCENE: Scene = {
   wide: pillarsWide,
   narrow: pillarsNarrow,
-  alt: "Three blue pillars marked with people, a gear, and a target, holding up buildings that rise in three steps under a golden arrow",
+  alt: "Three blue pillars named Teams, Systems, and Strategies hold up a business as it grows: a small shop marked Start, an office marked Grow, and a tall tower marked Scale, under a rising golden arrow",
 };
 
 /** One photograph per pillar, keyed by the pillar's anchor id. */
