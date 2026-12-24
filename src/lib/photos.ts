@@ -2,7 +2,6 @@ import type { StaticImageData } from "next/image";
 import caredFor from "@/assets/photos/cared-for.jpg";
 import conversationChairs from "@/assets/photos/conversation-chairs.jpg";
 import deskOrganised from "@/assets/photos/desk-organised.jpg";
-import deskOverloaded from "@/assets/photos/desk-overloaded.jpg";
 import exactFit from "@/assets/photos/exact-fit.jpg";
 import founderWide from "@/assets/photos/founder-wide.jpg";
 import fourLayers from "@/assets/photos/four-layers.jpg";
@@ -49,7 +48,6 @@ export const PHOTOS = {
   founderWide: { image: founderWide, alt: "Muhammed Ajmal, Business Consultant, Dubai", position: "50% 0%" },
   officeSkyline: { image: officeSkyline, alt: "A bright meeting table beside tall windows overlooking the Dubai skyline" },
   skylineNight: { image: skylineNight, alt: "The Dubai skyline at night", position: "70% 72%" },
-  deskOverloaded: { image: deskOverloaded, alt: "A desk late at night, crowded with stacked folders, loose papers, and cables" },
   deskOrganised: { image: deskOrganised, alt: "An orderly desk in morning light with a laptop, a row of folders, and a planning board" },
   risingSteps: { image: risingSteps, alt: "A white staircase rising in even steps to an open doorway and blue sky" },
   notebookDesk: { image: notebookDesk, alt: "An open notebook and pen beside a stack of books at a window" },

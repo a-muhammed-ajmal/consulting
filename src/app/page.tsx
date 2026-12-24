@@ -1,11 +1,9 @@
 import {
-  ArrowRight,
   Banknote,
   BarChart3,
   CalendarClock,
   CircleCheck,
   MapPin,
-  Minus,
   Network,
   TrendingUp,
   UserRound,
@@ -15,6 +13,7 @@ import { BookConversationButton, ConversationCTABand } from "@/components/layout
 import { Button } from "@/components/ui/Button";
 import { CardGrid, CardGridItem } from "@/components/ui/CardGrid";
 import { IconTile } from "@/components/ui/IconTile";
+import { IntentShiftPath } from "@/components/ui/IntentShiftPath";
 import { PageHero } from "@/components/ui/PageHero";
 import { PhotoFrame } from "@/components/ui/PhotoFrame";
 import { PILLAR_COMPONENT_ICONS } from "@/components/ui/pillarIcons";
@@ -48,9 +47,6 @@ const objectiveIcons = [TrendingUp, Users, BarChart3];
 
 /* ANCHOR §10.2 — the three steps, named for the heading. */
 const [owner, system, team] = GUIDING_PRINCIPLE.steps;
-
-/** Two-up cards from 768px, full width below. */
-const HALF_WIDTH = "(min-width: 1280px) 600px, (min-width: 768px) 47vw, calc(100vw - 48px)";
 
 /* WEB §8 Home — the target profile is kept unchanged from the previous release. */
 const qualification = [
@@ -94,39 +90,11 @@ export default function HomePage() {
         }
       />
 
-      {/* 2. The intent shift — ANCHOR §10.1 */}
-      <Section tone="tint" width="wide" orbs>
-        <SectionHeader eyebrow="The intent shift" title={INTENT_SHIFT.lead} />
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
-          <Surface
-            className="stage-reveal"
-            media={<PhotoFrame photo={PHOTOS.deskOverloaded} sizes={HALF_WIDTH} className="aspect-[16/9] rounded-none" />}
-          >
-            <p className="eyebrow mb-4">From</p>
-            <ul className="space-y-3">
-              {INTENT_SHIFT.from.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 font-body text-[length:var(--step-0)] text-muted">
-                  <Minus className="mt-0.5 h-4 w-4 shrink-0 text-muted" strokeWidth={2.25} aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </Surface>
-          <Surface
-            className="stage-reveal border-brand"
-            media={<PhotoFrame photo={PHOTOS.deskOrganised} sizes={HALF_WIDTH} className="aspect-[16/9] rounded-none" />}
-          >
-            <p className="eyebrow mb-4">To</p>
-            <ul className="space-y-3">
-              {INTENT_SHIFT.to.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 font-body text-[length:var(--step-0)] font-medium text-ink">
-                  <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-brand" strokeWidth={2.25} aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </Surface>
-        </div>
+      {/* 2. The intent shift — ANCHOR §10.1. One picture carries both lists, so
+          the whole section shows on one screen. */}
+      <Section tone="tint" width="wide" orbs className="lg:py-16">
+        <SectionHeader eyebrow="The intent shift" title={INTENT_SHIFT.lead} className="lg:max-w-4xl" />
+        <IntentShiftPath className="mt-8" />
       </Section>
 
       {/* 3. The core objective — ANCHOR §9. An asymmetric 5/7 split: the picture

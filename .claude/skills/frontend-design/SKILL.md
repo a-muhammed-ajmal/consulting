@@ -274,6 +274,7 @@ re-deriving a section.
 | Component | Notes |
 | :---- | :---- |
 | `<CardGrid>` / `<CardGridItem>` | 4/3/2-up collapsing to 1-up. `.reveal` stagger is capped at five children by `globals.css`; `scrollReveal` switches to `.stage-reveal` for sections below the fold |
+| `<IntentShiftPath>` | Home only. The intent shift drawn as one line: a loop for each "from" word, then a climb through each "to" word. From `lg` the words sit on the line; below it, two plain lists. No axis and no values |
 | `<StageRail>` | Supplies the markup `.stage-rail` expects. Re-authors none of that CSS |
 | `<SectionNav>` | `.article-toc` above 1024px, a `<Chip>` row below it. The navigation changes shape rather than disappearing |
 | `<Accordion>` | Single-open. Animates `grid-template-rows: 0fr → 1fr` — the one sanctioned layout-property animation, because `height` cannot transition from `auto` |
