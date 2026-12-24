@@ -30,7 +30,7 @@ type PageHeroProps = {
    */
   photo?: Photo;
   /**
-   * A picture that fills the whole band behind the copy, for the home page. Below
+   * A picture that fills the whole band behind the copy, for Home and Services. Below
    * 1024px the copy sits in its sky and the subject stands underneath.
    */
   scene?: Scene;

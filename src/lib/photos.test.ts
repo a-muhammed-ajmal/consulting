@@ -14,6 +14,10 @@ describe('photo register', () => {
     for (const pillar of PILLARS) expect(PILLAR_PHOTOS[pillar.id]).toBeDefined();
   });
 
+  it('gives each pillar its own picture', () => {
+    expect(new Set(PILLARS.map((pillar) => PILLAR_PHOTOS[pillar.id])).size).toBe(PILLARS.length);
+  });
+
   it('gives every article and category a cover', () => {
     const covers = ARTICLES.map((article) => articleCover(article.slug));
     expect(new Set(covers).size).toBe(ARTICLES.length);

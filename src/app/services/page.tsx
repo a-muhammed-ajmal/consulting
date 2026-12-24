@@ -8,7 +8,7 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/Surface";
 import { pageMetadata } from "@/lib/metadata";
 import { jsonLdScript, serviceJsonLd } from "@/lib/jsonLd";
-import { PHOTOS, PILLAR_PHOTOS } from "@/lib/photos";
+import { GEARS_SCENE, PHOTOS, PILLAR_PHOTOS } from "@/lib/photos";
 import {
   HOW_WE_START,
   PILLARS,
@@ -48,7 +48,7 @@ function PillarSection({ pillar, tone }: { pillar: Pillar; tone: (typeof PILLAR_
     // `overflow-clip`, not hidden: a hidden ancestor would stop the left column sticking.
     <Section id={pillar.id} tone={tone} width="wide" orbs={tone === "tint"} className="overflow-clip">
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
+        <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
           <p className="eyebrow mb-3">Pillar {pillar.number}</p>
           <h2 className="heading-reveal font-heading text-[length:var(--step-4)] font-extrabold leading-tight text-ink">
             {pillar.name}
@@ -58,11 +58,11 @@ function PillarSection({ pillar, tone }: { pillar: Pillar; tone: (typeof PILLAR_
           ) : null}
           <PhotoFrame
             photo={PILLAR_PHOTOS[pillar.id]}
-            sizes="(min-width: 1024px) 30vw, calc(100vw - 48px)"
-            className="mt-8 rounded-3xl shadow-2 lg:aspect-[5/4]"
+            sizes="(min-width: 1024px) 36vw, calc(100vw - 48px)"
+            className="mt-8 rounded-3xl shadow-2"
           />
         </div>
-        <ol className="stage-rail lg:col-span-8">
+        <ol className="stage-rail lg:col-span-7">
           {pillar.components.map((component, index) => (
             <li key={component.name} className="stage-item">
               <span className="stage-marker font-mono" aria-hidden="true">
@@ -127,7 +127,7 @@ export default function ServicesPage() {
         title="The Three Core Pillars of Scalability."
         lead={`${PILLARS_LEAD} ${PILLARS_CLOSING}`}
         actions={<BookConversationButton />}
-        photo={PHOTOS.threeColumns}
+        scene={GEARS_SCENE}
       />
 
       {PILLARS.map((pillar, index) => (
@@ -138,7 +138,7 @@ export default function ServicesPage() {
       <Section tone="light" width="wide" divided>
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
           <PhotoFrame
-            photo={PHOTOS.conversationChairs}
+            photo={PHOTOS.threeStopRoad}
             sizes="(min-width: 1024px) 36vw, calc(100vw - 48px)"
             className="rounded-3xl shadow-2 lg:col-span-5"
           />
